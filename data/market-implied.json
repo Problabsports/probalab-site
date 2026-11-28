@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-28T20:50:58Z",
+  "generated_utc": "2026-11-28T23:21:34Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [],
   "games": [
@@ -126,17 +126,8 @@
       "away": "SEA",
       "home": "SF",
       "start_utc": "2026-11-29T21:25:00Z",
-      "market_home": 0.4692,
-      "market_away": 0.5308
-    },
-    {
-      "sport": "nfl",
-      "game_id": "401873086",
-      "away": "LV",
-      "home": "CLE",
-      "start_utc": "2026-11-30T01:20:00Z",
-      "market_home": 0.672,
-      "market_away": 0.328
+      "market_home": 0.4744,
+      "market_away": 0.5256
     },
     {
       "sport": "nfl",
@@ -153,9 +144,9 @@
       "away": "Liverpool",
       "home": "Everton",
       "start_utc": "2026-11-29T12:00:00Z",
-      "market_home": 0.2026,
-      "market_draw": 0.2409,
-      "market_away": 0.5565,
+      "market_home": 0.209,
+      "market_draw": 0.2413,
+      "market_away": 0.5497,
       "odds_game_id": "EPL_2627_20261129_EVE_LIV",
       "home_name": "Everton",
       "away_name": "Liverpool"
@@ -179,9 +170,9 @@
       "away": "Hull",
       "home": "Crystal Palace",
       "start_utc": "2026-11-29T14:05:00Z",
-      "market_home": 0.4938,
-      "market_draw": 0.2574,
-      "market_away": 0.2488,
+      "market_home": 0.4915,
+      "market_draw": 0.2603,
+      "market_away": 0.2483,
       "odds_game_id": "EPL_2627_20261129_CRY_HUL",
       "home_name": "Crystal Palace",
       "away_name": "Hull City"
@@ -192,9 +183,9 @@
       "away": "Bournemouth",
       "home": "Fulham",
       "start_utc": "2026-11-29T14:05:00Z",
-      "market_home": 0.3395,
-      "market_draw": 0.2767,
-      "market_away": 0.3838,
+      "market_home": 0.3277,
+      "market_draw": 0.2764,
+      "market_away": 0.3959,
       "odds_game_id": "EPL_2627_20261129_FUL_BOU",
       "home_name": "Fulham",
       "away_name": "AFC Bournemouth"
@@ -205,9 +196,9 @@
       "away": "Tottenham",
       "home": "Sunderland",
       "start_utc": "2026-11-29T14:05:00Z",
-      "market_home": 0.2263,
-      "market_draw": 0.2744,
-      "market_away": 0.4993,
+      "market_home": 0.2261,
+      "market_draw": 0.275,
+      "market_away": 0.4989,
       "odds_game_id": "EPL_2627_20261129_SUN_TOT",
       "home_name": "Sunderland",
       "away_name": "Tottenham Hotspur"
@@ -218,9 +209,9 @@
       "away": "Man City",
       "home": "Arsenal",
       "start_utc": "2026-11-29T16:30:00Z",
-      "market_home": 0.4799,
-      "market_draw": 0.2538,
-      "market_away": 0.2663,
+      "market_home": 0.4803,
+      "market_draw": 0.254,
+      "market_away": 0.2658,
       "odds_game_id": "EPL_2627_20261129_ARS_MCI",
       "home_name": "Arsenal",
       "away_name": "Manchester City"
@@ -283,9 +274,9 @@
       "away": "Leeds",
       "home": "Man City",
       "start_utc": "2026-12-02T19:30:00Z",
-      "market_home": 0.5953,
-      "market_draw": 0.2165,
-      "market_away": 0.1882,
+      "market_home": 0.594,
+      "market_draw": 0.217,
+      "market_away": 0.189,
       "odds_game_id": "EPL_2627_20261202_MCI_LEE",
       "home_name": "Manchester City",
       "away_name": "Leeds United"
