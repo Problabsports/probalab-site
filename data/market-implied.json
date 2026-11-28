@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-28T19:23:50Z",
+  "generated_utc": "2026-11-28T20:30:20Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [],
   "games": [
@@ -54,8 +54,8 @@
       "away": "NO",
       "home": "CIN",
       "start_utc": "2026-11-29T18:00:00Z",
-      "market_home": 0.8117,
-      "market_away": 0.1883
+      "market_home": 0.8087,
+      "market_away": 0.1913
     },
     {
       "sport": "nfl",
@@ -90,8 +90,8 @@
       "away": "TEN",
       "home": "JAX",
       "start_utc": "2026-11-29T18:00:00Z",
-      "market_home": 0.8757,
-      "market_away": 0.1243
+      "market_home": 0.8763,
+      "market_away": 0.1237
     },
     {
       "sport": "nfl",
@@ -108,8 +108,8 @@
       "away": "NE",
       "home": "LAC",
       "start_utc": "2026-11-29T21:05:00Z",
-      "market_home": 0.4115,
-      "market_away": 0.5885
+      "market_home": 0.415,
+      "market_away": 0.585
     },
     {
       "sport": "nfl",
@@ -117,8 +117,8 @@
       "away": "WSH",
       "home": "ARI",
       "start_utc": "2026-11-29T21:25:00Z",
-      "market_home": 0.2636,
-      "market_away": 0.7364
+      "market_home": 0.2625,
+      "market_away": 0.7375
     },
     {
       "sport": "nfl",
@@ -153,9 +153,9 @@
       "away": "Liverpool",
       "home": "Everton",
       "start_utc": "2026-11-29T12:00:00Z",
-      "market_home": 0.2009,
-      "market_draw": 0.2471,
-      "market_away": 0.5521,
+      "market_home": 0.2026,
+      "market_draw": 0.2409,
+      "market_away": 0.5565,
       "odds_game_id": "EPL_2627_20261129_EVE_LIV",
       "home_name": "Everton",
       "away_name": "Liverpool"
@@ -166,9 +166,9 @@
       "away": "Newcastle",
       "home": "Brighton",
       "start_utc": "2026-11-29T14:05:00Z",
-      "market_home": 0.6115,
-      "market_draw": 0.2119,
-      "market_away": 0.1766,
+      "market_home": 0.612,
+      "market_draw": 0.2116,
+      "market_away": 0.1764,
       "odds_game_id": "EPL_2627_20261129_BRI_NEW",
       "home_name": "Brighton & Hove Albion",
       "away_name": "Newcastle United"
@@ -205,9 +205,9 @@
       "away": "Tottenham",
       "home": "Sunderland",
       "start_utc": "2026-11-29T14:05:00Z",
-      "market_home": 0.235,
-      "market_draw": 0.2797,
-      "market_away": 0.4853,
+      "market_home": 0.2263,
+      "market_draw": 0.2744,
+      "market_away": 0.4993,
       "odds_game_id": "EPL_2627_20261129_SUN_TOT",
       "home_name": "Sunderland",
       "away_name": "Tottenham Hotspur"
@@ -218,9 +218,9 @@
       "away": "Man City",
       "home": "Arsenal",
       "start_utc": "2026-11-29T16:30:00Z",
-      "market_home": 0.4708,
-      "market_draw": 0.2635,
-      "market_away": 0.2657,
+      "market_home": 0.4799,
+      "market_draw": 0.2538,
+      "market_away": 0.2663,
       "odds_game_id": "EPL_2627_20261129_ARS_MCI",
       "home_name": "Arsenal",
       "away_name": "Manchester City"
