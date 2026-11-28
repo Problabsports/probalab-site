@@ -4828,5 +4828,20 @@
     "home_score": null,
     "away_score": null,
     "result": null
+  },
+  {
+    "id": "2026020476",
+    "date": "2026-12-06T20:00:00Z",
+    "home": "PIT",
+    "away": "SJS",
+    "home_pct": 46.16,
+    "away_pct": 53.84,
+    "pick": "away",
+    "pick_pct": 53.84,
+    "created_at": "2026-11-28T21:53:03Z",
+    "status": "pre",
+    "home_score": null,
+    "away_score": null,
+    "result": null
   }
 ]
