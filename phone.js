@@ -54,8 +54,9 @@
     if (document.getElementById("main")) appLists(); // the app's own game lists, every sport
     // Injury watch: the chip (or the card's More) opens the note inside the card; tap again to close
     document.addEventListener("click", function (e) {
+      // a locked game's chip (free-board.js sets aria-disabled) stays a label only until the board is unlocked
       var b = e.target.closest && e.target.closest("[data-pf-injtoggle]");
-      if (!b) return;
+      if (!b || b.getAttribute("aria-disabled") === "true") return;
       e.preventDefault();
       P.setInjuryOpen(b.closest(".pf-card"));
     });

@@ -53,6 +53,7 @@
     if (btn) {
       e.preventDefault();
       e.stopPropagation();
+      if (btn.getAttribute("aria-disabled") === "true") return; // locked game (free-board.js): no note until unlock
       if (openPop && openPop.btn === btn) { closeInjuryPop(); return; }
       openInjuryPop(btn);
       return;
@@ -67,7 +68,7 @@
   document.addEventListener("mouseover", function (e) {
     if (!canHover()) return;
     const btn = e.target.closest && e.target.closest(".injury-warn-btn");
-    if (!btn) return;
+    if (!btn || btn.getAttribute("aria-disabled") === "true") return;
     if (openPop && openPop.btn === btn) return;
     openInjuryPop(btn);
   });

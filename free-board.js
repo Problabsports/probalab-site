@@ -123,7 +123,15 @@
     ".pl-lock-card :is(.chip,.bv-tag,.tipflag,.pc,.bar,.prices dd),",
     ".pl-lock-row :is(.p,.chip-with-warn,.fp,.gap,.best-tag),",
     ".pl-lock-pf :is(.pf-lights,.pf-gauge,.pf-pick b,.pf-foot-r,.pf-tick),",
-    ".pl-lock-tick :is(b,.pc){filter:blur(6px) grayscale(1);-webkit-user-select:none;user-select:none;opacity:.8}",
+    ".pl-lock-tick :is(b,.pc),",
+    // Injury watch on a locked game: the note (player names + "Light not changed by this") blurs like the numbers
+    ".pl-lock-card .injury-watch-note,.pl-lock-row .injury-watch-note,.pl-lock-pf .pf-inj-detail{filter:blur(6px) grayscale(1);-webkit-user-select:none;user-select:none;opacity:.8}",
+    // ...while the ⚠ INJURY WATCH label stays as a muted, inert teaser and MORE is hidden until unlock
+    ".pl-lock-card .injury-watch,.pl-lock-row .injury-watch{border-color:var(--line-hi,#2a3150)!important;background:transparent!important;box-shadow:none!important;pointer-events:none!important}",
+    ".pl-lock-card .injury-watch-label,.pl-lock-row .injury-watch-label{text-shadow:none!important;opacity:.85}",
+    ".pl-lock-pf .pf-card-inj{pointer-events:none!important}",
+    "html.pf .pl-lock-pf .pf-injchip{border-color:var(--pf-line-hi,#343d5e)!important;background:transparent!important;cursor:default!important}",
+    ".pl-lock-card .injury-watch-more,.pl-lock-row .injury-watch-more,.pl-lock-pf .pf-inj-more{display:none!important}",
     ".pl-lock-card.tip,.pl-lock-card.super{border-color:var(--line-hi,#2a3150)!important;box-shadow:none!important}",
     ".pl-lock-card.tip::before,.pl-lock-card.super::before{display:none!important}",
     ".pl-lock-row.has-value{background:none!important}",
@@ -187,10 +195,28 @@
 
   var observer = null, timer = null, active = false;
   function visible(el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
+  // Injury watch controls on a locked game leave the tab order too (CSS pointer-events only stops taps/clicks).
+  var INJ_CTRL = ".injury-watch-more,.pf-injchip,.pf-inj-more";
+  function injuryTeaser(el, locked) {
+    if (!el.querySelectorAll) return;
+    el.querySelectorAll(INJ_CTRL).forEach(function (b) {
+      var mine = b.hasAttribute("data-pl-lock");
+      if (locked && !mine) {
+        b.setAttribute("data-pl-lock", b.hasAttribute("tabindex") ? b.getAttribute("tabindex") : "");
+        b.setAttribute("tabindex", "-1");
+        b.setAttribute("aria-disabled", "true");
+      } else if (!locked && mine) {
+        var prev = b.getAttribute("data-pl-lock");
+        if (prev) b.setAttribute("tabindex", prev); else b.removeAttribute("tabindex");
+        b.removeAttribute("aria-disabled");
+        b.removeAttribute("data-pl-lock");
+      }
+    });
+  }
   function clearLocks() {
     TYPES.forEach(function (t) {
       var cls = "pl-lock-" + t.id;
-      document.querySelectorAll("." + cls).forEach(function (el) { el.classList.remove(cls); });
+      document.querySelectorAll("." + cls).forEach(function (el) { el.classList.remove(cls); injuryTeaser(el, false); });
     });
   }
   function apply() {
@@ -201,12 +227,13 @@
     TYPES.forEach(function (t) {
       var cls = "pl-lock-" + t.id, free = {};
       document.querySelectorAll(t.sel).forEach(function (el) {
-        if (el.closest(".pl-unlock-wrap") || t.skip(el)) { el.classList.remove(cls); return; }
+        if (el.closest(".pl-unlock-wrap") || t.skip(el)) { el.classList.remove(cls); injuryTeaser(el, false); return; }
         var sp = t.sport(el) || "x", k = t.key(el) || "";
         var list = free[sp] || (free[sp] = []);
         if (list.indexOf(k) < 0 && list.length < FREE_PER_SPORT) list.push(k);
         var locked = list.indexOf(k) < 0;
         el.classList.toggle(cls, locked);
+        injuryTeaser(el, locked);
         if (locked && t.card !== false && !firstLocked && visible(el)) firstLocked = el;
       });
     });

@@ -186,7 +186,8 @@ assert.match(js, /P\.cardListHtml\(top, \{ sort: "asc", by: "day" \}\)/, "Home")
 assert.match(js, /gameLists\(main\)/, "sport pages");
 assert.match(js, /gameLists\(\$\("main"\)\)/, "every other server page with game rows (/<sport>/today, team, game, record pages)");
 assert.match(js, /\$\$\("\[data-sport\]\[data-start\]", mainEl\)/, "app lists, every sport");
-assert.match(js, /closest\("\[data-pf-injtoggle\]"\)[\s\S]{0,80}P\.setInjuryOpen\(b\.closest\("\.pf-card"\)\)/, "chip / More toggle the note in their card");
+assert.match(js, /closest\("\[data-pf-injtoggle\]"\)[\s\S]{0,160}P\.setInjuryOpen\(b\.closest\("\.pf-card"\)\)/, "chip / More toggle the note in their card");
+assert.match(js, /closest\("\[data-pf-injtoggle\]"\);\s*if \(!b \|\| b\.getAttribute\("aria-disabled"\) === "true"\) return;/, "a locked game's chip (free-board gate) does not open");
 assert.ok(!/P\.cardHtml\(/.test(js), "phone.js draws cards only through the shared list");
 assert.match(js, /txt\(\$\("span\.r", el\)\)/, "result comes from the row's span.r, never an app card's away team box (div.team.r)");
 const listCode = js.slice(js.indexOf("// ---- every game list → the shared game card".replace("---- ", "------------------------------------------------------------------ ")), js.indexOf("// ------------------------------------------------------------------ stacked lights keys"));
