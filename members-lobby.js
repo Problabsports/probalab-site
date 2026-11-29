@@ -259,24 +259,30 @@
           location.replace(nextPath() || "/members");
         });
       });
-      // Whop buyers have an account but no password yet: a one-time sign-in link (existing accounts only).
-      const lb = $("memberLinkBtn");
-      if (lb) lb.addEventListener("click", function () {
-        const msg = $("memberLoginMsg");
-        const email = $("memberEmail").value.trim();
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = "Enter the email you used at checkout first."; $("memberEmail").focus(); return; }
-        lb.disabled = true;
-        msg.textContent = "Sending your sign-in link…";
-        sb.auth.signInWithOtp({
-          email,
-          options: { shouldCreateUser: false, emailRedirectTo: location.origin + "/members" + (nextPath() ? "?next=" + encodeURIComponent(nextPath()) : "") }
-        }).then(() => {
-          // same reply whether or not the email has an account (no member lookup from this page)
-          msg.textContent = "If that email has a membership, a sign-in link is on its way. Check your inbox (and spam).";
-          lb.disabled = false;
-        }).catch(() => { msg.textContent = "Could not send the link. Please try again."; lb.disabled = false; });
-      });
     }
+    // Joined on Whop (no password yet) or forgot it: /api/password-setup emails a one-time link to /members/welcome.
+    const pf = $("pwSetupForm");
+    if (pf) pf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const msg = $("pwSetupMsg"), btn = $("pwSetupBtn");
+      const email = ($("memberEmail") ? $("memberEmail").value : "").trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.textContent = "Enter the email you used at checkout in the Email box above first.";
+        if ($("memberEmail")) $("memberEmail").focus();
+        return;
+      }
+      btn.disabled = true;
+      msg.textContent = "Sending…";
+      fetch("/api/password-setup", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email, website: pf.website ? pf.website.value : "" })
+      }).then((r) => r.json()).then((j) => {
+        msg.textContent = (j && (j.message || j.error)) || "Something went wrong. Please try again.";
+      }).catch(() => {
+        msg.textContent = "Something went wrong. Please try again.";
+      }).finally(() => { btn.disabled = false; });
+    });
   }
 
 

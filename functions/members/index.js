@@ -51,7 +51,7 @@ export async function onRequestGet() {
 
     <section class="panel" id="memberSignIn">
       <h2>Sign in</h2>
-      <p class="note">Use your members email and password to open the tipster lobby. No password yet? Enter your email and press <b>Email me a sign-in link</b>.</p>
+      <p class="note">Use your members email and password to open the tipster lobby.</p>
       <form id="memberLoginForm" class="login-box">
         <p class="whop-signin-note" id="whopSignInNote"><b>Already joined on Whop?</b> Sign in below with the exact email you used at checkout.</p>
         <label for="memberEmail">Email</label><br>
@@ -59,8 +59,15 @@ export async function onRequestGet() {
         <label for="memberPassword">Password</label><br>
         <input id="memberPassword" type="password" required autocomplete="current-password" style="width:100%;max-width:360px;background:var(--bg);color:var(--ink);border:1px solid var(--line-hi);padding:10px 12px;font:15px var(--f-body);margin:0 0 10px">
         <div><button class="btn" type="submit" style="display:inline-block;border:0;cursor:pointer;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#07080f;background:var(--cyan);padding:10px 18px">Open members</button>
-          <button type="button" id="memberLinkBtn" class="link-btn" style="margin-left:10px;border:0;background:none;color:var(--cyan);cursor:pointer;font:600 14px var(--f-body);text-decoration:underline;padding:10px 0">Email me a sign-in link</button></div>
+</div>
         <p id="memberLoginMsg" class="msg muted"></p>
+      </form>
+      <form id="pwSetupForm" class="pw-setup" action="/api/password-setup" method="post" novalidate>
+        <p class="pw-setup-q"><b>Joined on Whop or forgot password?</b></p>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" id="pwSetupBtn" class="link-btn">Send password setup link</button>
+        <p class="small muted">Uses the email above. The link sets your password, then opens the members desks.</p>
+        <p id="pwSetupMsg" class="msg" role="status" aria-live="polite"></p>
       </form>
     </section>
 
@@ -137,6 +144,11 @@ export async function onRequestGet() {
     .whop-cta .whop-cta-btn { display: inline-block; min-height: 48px; box-sizing: border-box; padding: 13px 20px; border-radius: 10px; background: var(--magenta, #ff2fc0); color: #fff; font-family: var(--f-display); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; box-shadow: 0 0 22px rgba(255,47,192,.45); }
     .whop-cta .whop-cta-btn:focus-visible { outline: 2px solid var(--cyan, #19e3ff); outline-offset: 2px; }
     .whop-signin-note { margin: 0 0 10px; padding: 8px 10px; border-left: 3px solid var(--cyan, #19e3ff); background: rgba(25,227,255,.07); font-size: 14px; }
+    .pw-setup { margin: 16px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line-hi, #2a3150); }
+    .pw-setup-q { margin: 0 0 6px; }
+    .pw-setup .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .pw-setup .link-btn { min-height: 44px; border: 1px solid var(--cyan, #19e3ff); border-radius: 8px; background: none; color: var(--cyan, #19e3ff); cursor: pointer; font: 600 14px var(--f-body); padding: 10px 16px; }
+    .pw-setup .link-btn:disabled { opacity: .6; cursor: progress; }
     @media (max-width: 480px) { .whop-cta .whop-cta-btn { display: block; text-align: center; } }
   </style>
   <link rel="stylesheet" href="/members-tips.css">

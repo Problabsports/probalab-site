@@ -22,13 +22,15 @@ assert.match(pub, /rel="noopener noreferrer"/);
 const note = "Already joined on Whop?</b> Sign in below with the exact email you used at checkout.";
 assert.ok(pub.includes(note), "Whop sign-in note");
 assert.ok(pub.indexOf(note) < pub.indexOf('id="memberEmail"'), "the note is right above the login input");
-assert.ok(pub.includes('id="memberLinkBtn"') && pub.includes("Email me a sign-in link"));
+assert.ok(pub.includes('id="pwSetupForm"') && pub.includes("Joined on Whop or forgot password?") && pub.includes("Send password setup link"));
+assert.ok(pub.indexOf('id="memberLoginForm"') < pub.indexOf('id="pwSetupForm"'), "setup link sits under the sign-in form");
 assert.ok(pub.includes('id="memberPassword"'), "password sign-in unchanged");
 
-// lobby: magic link for existing accounts only; inactive rows are not members
+// lobby: password sign-in unchanged; setup link goes through /api/password-setup; inactive rows are not members
 const lobby = read("members-lobby.js");
-assert.match(lobby, /signInWithOtp\(\{[\s\S]{0,80}shouldCreateUser: false/);
 assert.match(lobby, /signInWithPassword\(/, "password sign-in still there");
+assert.match(lobby, /fetch\("\/api\/password-setup"/);
+assert.ok(!/signInWithOtp/.test(lobby), "no Supabase OTP mail (all member mail goes through Resend)");
 for (const f of ["members-lobby.js", "members-tips-app.js"]) {
   assert.match(read(f), /select\("role, active"\)[\s\S]{0,80}if \(!allow \|\| allow\.active === false\) return false;/, f);
 }
