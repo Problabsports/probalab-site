@@ -809,8 +809,8 @@
   }
   async function ensureProfile(session) {
     const email = session.user.email;
-    const { data: allow } = await sb.from("member_allowlist").select("role").ilike("email", email).maybeSingle();
-    if (!allow) return false;
+    const { data: allow } = await sb.from("member_allowlist").select("role, active").ilike("email", email).maybeSingle();
+    if (!allow || allow.active === false) return false; // a Whop membership that ended keeps its row, inactive
     memberRole = allow.role;
     isOwner = M.isOwnerAccount(email, allow.role);
     await sb.from("member_profiles").upsert({ user_id: session.user.id, email, role: allow.role }, { onConflict: "user_id" });

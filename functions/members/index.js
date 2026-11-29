@@ -1,6 +1,6 @@
 // Members: sign in when logged out; tipster lobby when logged in. Waitlist is secondary.
 import { shell, html } from "../_shared/site.js";
-import { offerLineHtml, OFFER_SWAP_JS } from "../_shared/membership.js";
+import { offerLineHtml, OFFER_SWAP_JS, WHOP_FOUNDING_URL, WHOP_FOUNDING_LABEL } from "../_shared/membership.js";
 
 export async function onRequestGet() {
   const body = `
@@ -34,6 +34,15 @@ export async function onRequestGet() {
   <div id="publicPane" class="hidden">
     <h1>Sign in to ProbaLab members</h1>
     <p>Tipster desks are live. Sign in to open them, or <a href="/join">join as a member</a>. Public pages rate every game; members get access to tipsters who pick a tighter set with their own strategy.</p>
+
+    <section class="panel whop-cta" id="foundingPass" aria-labelledby="foundingPassTitle">
+      <p class="eyebrow">// ProbaLab All-Access · Founding Pass</p>
+      <h2 id="foundingPassTitle">Founding Pass: $29/mo, 10 spots</h2>
+      <p>Unlocks all 4 staked desks: <b>ProbaLab</b>, <b>John's Desk</b>, <b>NFL Totals</b> &amp; <b>Sniper Lays</b>, plus 60s Discord alerts.</p>
+      <p><a class="btn whop-cta-btn" href="${WHOP_FOUNDING_URL}" target="_blank" rel="noopener noreferrer" data-whop-cta="members">${WHOP_FOUNDING_LABEL}</a></p>
+      <p class="note">Checkout is on Whop. Your access is linked to the email you use there. No guaranteed winners. 18+. Cancel any time.</p>
+    </section>
+
     <aside class="trust-strip compact" aria-label="How we keep the record honest">
         <a class="trust-item" href="/results"><span class="trust-ico" aria-hidden="true">⏱</span><span>Every pick is timestamped before tip-off</span></a>
         <a class="trust-item" href="/results.csv"><span class="trust-ico" aria-hidden="true">⬇</span><span>Download the full results CSV — losses included</span></a>
@@ -42,13 +51,15 @@ export async function onRequestGet() {
 
     <section class="panel" id="memberSignIn">
       <h2>Sign in</h2>
-      <p class="note">Use your members email and password to open the tipster lobby.</p>
+      <p class="note">Use your members email and password to open the tipster lobby. No password yet? Enter your email and press <b>Email me a sign-in link</b>.</p>
       <form id="memberLoginForm" class="login-box">
+        <p class="whop-signin-note" id="whopSignInNote"><b>Already joined on Whop?</b> Sign in below with the exact email you used at checkout.</p>
         <label for="memberEmail">Email</label><br>
         <input id="memberEmail" type="email" required autocomplete="username" placeholder="you@example.com" style="width:100%;max-width:360px;background:var(--bg);color:var(--ink);border:1px solid var(--line-hi);padding:10px 12px;font:15px var(--f-body);margin:0 0 10px"><br>
         <label for="memberPassword">Password</label><br>
         <input id="memberPassword" type="password" required autocomplete="current-password" style="width:100%;max-width:360px;background:var(--bg);color:var(--ink);border:1px solid var(--line-hi);padding:10px 12px;font:15px var(--f-body);margin:0 0 10px">
-        <div><button class="btn" type="submit" style="display:inline-block;border:0;cursor:pointer;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#07080f;background:var(--cyan);padding:10px 18px">Open members</button></div>
+        <div><button class="btn" type="submit" style="display:inline-block;border:0;cursor:pointer;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#07080f;background:var(--cyan);padding:10px 18px">Open members</button>
+          <button type="button" id="memberLinkBtn" class="link-btn" style="margin-left:10px;border:0;background:none;color:var(--cyan);cursor:pointer;font:600 14px var(--f-body);text-decoration:underline;padding:10px 0">Email me a sign-in link</button></div>
         <p id="memberLoginMsg" class="msg muted"></p>
       </form>
     </section>
@@ -120,6 +131,14 @@ export async function onRequestGet() {
     </section>
   </div>
 
+  <style>
+    .whop-cta { border: 1px solid var(--magenta, #ff2fc0); background: linear-gradient(160deg, rgba(255,47,192,.10), rgba(25,227,255,.06) 70%); box-shadow: 0 0 28px rgba(255,47,192,.16); }
+    .whop-cta h2 { margin-top: 0; }
+    .whop-cta .whop-cta-btn { display: inline-block; min-height: 48px; box-sizing: border-box; padding: 13px 20px; border-radius: 10px; background: var(--magenta, #ff2fc0); color: #fff; font-family: var(--f-display); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; box-shadow: 0 0 22px rgba(255,47,192,.45); }
+    .whop-cta .whop-cta-btn:focus-visible { outline: 2px solid var(--cyan, #19e3ff); outline-offset: 2px; }
+    .whop-signin-note { margin: 0 0 10px; padding: 8px 10px; border-left: 3px solid var(--cyan, #19e3ff); background: rgba(25,227,255,.07); font-size: 14px; }
+    @media (max-width: 480px) { .whop-cta .whop-cta-btn { display: block; text-align: center; } }
+  </style>
   <link rel="stylesheet" href="/members-tips.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="/members-tips-model.js"></script>
@@ -129,7 +148,7 @@ export async function onRequestGet() {
 
   const page = shell({
     title: "Members | ProbaLab",
-    description: "Sign in to ProbaLab members. Live tipster desks, each with its own record. Founding price for the first 10 members.",
+    description: "Sign in to ProbaLab members, or join the All-Access Founding Pass ($29/mo, 10 spots). Live tipster desks, each with its own record.",
     path: "/members",
     body,
     noindex: false,

@@ -14,6 +14,10 @@ export const DISCORD_INVITE = DISCORD_INVITE_URL;
 export const DISCORD_LINK_URL = "https://probalabsports.com/members/discord";
 export const LOGO_URL = "https://probalabsports.com/icon-192.png";
 export const SUPABASE_URL = "https://zwdpsereqicvzbtfrrnd.supabase.co";
+// ProbaLab All-Access Founding Pass on Whop (US$29/month, 10 spots). Access is granted by the Supabase
+// whop-webhook function, keyed on the checkout email. free-board.js keeps its own copy of this URL.
+export const WHOP_FOUNDING_URL = "https://whop.com/probalab-sports/probalab-all-access-founding-pass";
+export const WHOP_FOUNDING_LABEL = "Join Founding Pass — $29/mo (10 Spots)";
 
 export const PRICES = {
   pl_founding_monthly: {

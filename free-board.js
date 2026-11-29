@@ -260,9 +260,67 @@
     if (observer) { observer.disconnect(); observer = null; }
     clearLocks();
     if (cardEl) cardEl.innerHTML = doneHtml();
+    showBridge();
+  }
+
+  // ------------------------------------------------------------------ upgrade bridge (home page only)
+  // Once the free board is unlocked by email on this device, a slim card above the home view compares the free
+  // board with the paid Founding Pass. Never shown to a signed-in member; dismissable (remembered on this device).
+  var WHOP_FOUNDING_URL = "https://whop.com/probalab-sports/probalab-all-access-founding-pass"; // = functions/_shared/membership.js
+  var BRIDGE_KEY = "pl_bridge_dismissed";
+  var BRIDGE_CSS = [
+    ".pl-bridge{position:relative;margin:14px 0 4px;padding:14px 44px 14px 16px;border:1px solid var(--line-hi,#2a3150);border-left:3px solid var(--magenta,#ff2fc0);border-radius:12px;",
+    "background:linear-gradient(120deg,rgba(255,47,192,.08),rgba(25,227,255,.05) 60%);color:var(--ink,#e8ecf5)}",
+    "main:has(#view-home[hidden]) .pl-bridge{display:none}",
+    ".pl-bridge .plb-title{margin:0 0 8px;font:700 16px/1.3 var(--f-display,inherit)}",
+    ".pl-bridge .plb-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}",
+    ".pl-bridge .plb-col{padding:8px 10px;border-radius:8px;background:rgba(7,8,15,.45);font-size:13.5px;line-height:1.4}",
+    ".pl-bridge .plb-col b{display:block;margin:0 0 2px;font:600 11px var(--f-mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#8a96ab)}",
+    ".pl-bridge .plb-col.plb-paid b{color:var(--magenta,#ff2fc0)}",
+    ".pl-bridge .plb-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}",
+    ".pl-bridge .plb-go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--magenta,#ff2fc0);color:#fff;font:700 14px var(--f-display,inherit);letter-spacing:.05em;text-transform:uppercase;text-decoration:none}",
+    ".pl-bridge .plb-more{color:var(--cyan,#19e3ff);font-size:14px}",
+    ".pl-bridge .plb-fine{margin:8px 0 0;font-size:12px;color:var(--muted,#8a96ab)}",
+    ".pl-bridge .plb-x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--muted,#8a96ab);font-size:20px;line-height:1;cursor:pointer}",
+    ".pl-bridge .plb-x:hover,.pl-bridge .plb-x:focus-visible{color:var(--ink,#fff);background:rgba(255,255,255,.06)}",
+    "@media (max-width:560px){.pl-bridge .plb-cols{grid-template-columns:1fr}.pl-bridge .plb-go{flex:1 1 100%;justify-content:center}}",
+  ].join("");
+  function bridgeHtml() {
+    return '<button type="button" class="plb-x" aria-label="Dismiss">×</button>' +
+      '<p class="plb-title">Free board unlocked. Want the staked desks?</p>' +
+      '<div class="plb-cols">' +
+      '<div class="plb-col"><b>Free board</b>H2H fair odds and win chances for every NBA, NFL &amp; NHL game.</div>' +
+      '<div class="plb-col plb-paid"><b>Paid members · Founding Pass</b>4 staked +EV desks (ProbaLab, John\'s Desk, NFL Totals, Sniper Lays) + 60s Discord alerts.</div>' +
+      "</div>" +
+      '<div class="plb-row"><a class="plb-go" href="' + WHOP_FOUNDING_URL + '" target="_blank" rel="noopener noreferrer" data-whop-cta="home-bridge">Join Founding Pass — $29/mo</a>' +
+      '<a class="plb-more" href="/members">See the members desks →</a></div>' +
+      '<p class="plb-fine">10 founding spots. No guaranteed winners. 18+.</p>';
+  }
+  function bridgeEligible() {
+    var p = location.pathname;
+    return (p === "/" || p === "/index.html") && store.get(KEY) === "1" && !memberSession() && store.get(BRIDGE_KEY) !== "1";
+  }
+  function showBridge() {
+    if (!bridgeEligible() || document.getElementById("plBridge")) return;
+    var home = document.getElementById("view-home");
+    if (!home || !home.parentNode) return;
+    if (!document.getElementById("pl-bridge-css")) {
+      var st = document.createElement("style");
+      st.id = "pl-bridge-css";
+      st.textContent = BRIDGE_CSS;
+      document.head.appendChild(st);
+    }
+    var b = document.createElement("aside");
+    b.id = "plBridge";
+    b.className = "pl-bridge";
+    b.setAttribute("aria-label", "ProbaLab members upgrade");
+    b.innerHTML = bridgeHtml();
+    b.querySelector(".plb-x").addEventListener("click", function () { store.set(BRIDGE_KEY, "1"); b.remove(); });
+    home.parentNode.insertBefore(b, home);
   }
 
   function start() {
+    showBridge();
     if (isUnlocked() || !PATH_OK.test(location.pathname)) return;
     var st = document.createElement("style");
     st.id = "pl-gate-css";
@@ -276,7 +334,7 @@
   }
 
   window.PLSignup = { submit: submit, loadTurnstile: loadTurnstile };
-  window.PLGate = { unlock: unlock, isUnlocked: isUnlocked, apply: function () { if (active) apply(); }, FREE_PER_SPORT: FREE_PER_SPORT, PATH_OK: PATH_OK };
+  window.PLGate = { unlock: unlock, isUnlocked: isUnlocked, apply: function () { if (active) apply(); }, FREE_PER_SPORT: FREE_PER_SPORT, PATH_OK: PATH_OK, bridgeEligible: bridgeEligible, showBridge: showBridge };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
