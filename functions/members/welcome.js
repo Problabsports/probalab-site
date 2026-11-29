@@ -21,7 +21,7 @@ export async function onRequestGet() {
       <div><button class="btn" type="submit" style="display:inline-block;border:0;cursor:pointer;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#07080f;background:var(--cyan);padding:10px 18px">Save password and continue</button></div>
       <p id="welcomeMsg" class="msg" role="status"></p>
     </form>
-    <p class="small">Already have a password? <a href="/members">Sign in</a>. Manage or cancel any time from <a href="/members/billing">Manage billing</a>.</p>
+    <p class="small">Already have a password? <a href="/members">Sign in</a>. Manage or cancel any time on <a href="https://whop.com/orders" target="_blank" rel="noopener noreferrer" data-billing="whop">Whop</a>.</p>
     <p class="small">18+. <a href="/responsible-gambling">Gamble responsibly</a>. <a href="/refund">Refunds</a>.</p>
   </section>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>

@@ -23,7 +23,7 @@ export async function onRequestGet() {
       <button type="button" id="dcSync" style="${BTN2}" class="hidden">Check again</button>
       <button type="button" id="dcUnlink" style="${BTN2}" class="hidden">Unlink</button>
     </div>
-    <p class="small">Not a member yet? <a href="/join">Join ProbaLab Members</a>. Manage or cancel from <a href="/members/billing">Manage billing</a>.</p>
+    <p class="small">Not a member yet? <a href="/join">Join ProbaLab Members</a>. Manage or cancel on <a href="https://whop.com/orders" target="_blank" rel="noopener noreferrer" data-billing="whop">Whop</a>.</p>
   </section>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script>

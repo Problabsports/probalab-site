@@ -99,8 +99,8 @@
       + liveCard({
         id: "probalab",
         name: "ProbaLab",
-        focus: "NBA · NFL · NHL · EPL",
-        pitch: "Tips the site's green and Best value picks (about 65%+) across NBA, NFL, NHL and EPL.",
+        focus: "NBA · NFL · NHL",
+        pitch: "Tips the site's green and Best value picks (about 65%+) across NBA, NFL & NHL.",
         footnote: "Every green and Best value site pick counts, at the site's fair price.",
         href: "/members/tips/probalab",
         stats: probalab,

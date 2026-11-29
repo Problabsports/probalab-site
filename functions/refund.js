@@ -13,7 +13,7 @@ export function onRequestGet() {
 <section class="panel prose">
   <h2>How billing works</h2>
   <ul>
-    <li>Subscriptions are priced in US dollars and billed through Stripe.</li>
+    <li>Subscriptions are priced in US dollars. Checkout and recurring billing are processed by Whop. We do not store full card numbers.</li>
     <li>The founding price of US$24/month or US$240/year is for the first 10 members and stays locked for as long as that subscription remains active.</li>
     <li>After those 10 founding subscriptions, new members are offered the standard prices of US$39/month or US$390/year.</li>
     <li>If a founding member cancels and later rejoins after the founding offer has closed, the standard price applies.</li>
@@ -21,7 +21,7 @@ export function onRequestGet() {
 </section>
 <section class="panel prose">
   <h2>Cancellation</h2>
-  <p>You can cancel at any time from <a href="/members/billing">Manage billing</a>, or by emailing <a href="mailto:hello@probalabsports.com">hello@probalabsports.com</a>. Cancellation takes effect at the end of the period you have already paid for. You keep access until then. We do not prorate unused time, except where the Australian Consumer Law requires otherwise.</p>
+  <p>You can cancel at any time on <a href="https://whop.com/orders" target="_blank" rel="noopener noreferrer" data-billing="whop">Whop</a> (your Whop orders page), or by emailing <a href="mailto:hello@probalabsports.com">hello@probalabsports.com</a>. Cancellation takes effect at the end of the period you have already paid for. You keep access until then. We do not prorate unused time, except where the Australian Consumer Law requires otherwise.</p>
 </section>
 <section class="panel prose">
   <h2>Refunds</h2>
