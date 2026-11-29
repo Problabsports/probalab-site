@@ -1890,6 +1890,83 @@
       "right": "The model had the Warriors at 75% and they won, by 19. Going in, the Warriors rated stronger on team strength (85.6 to 81.1), and recent form favoured the Warriors (-3.3 a game against -12.1).",
       "missed": "The Warriors shot better (49 of 92 to 41 of 87), which is what the model needed. Domantas Sabonis still scored 27 for the Kings.",
       "why": "A 75% chance is not a certainty, and this one went the way the model expected. It counts as a hit."
+    },
+    "401909326": {
+      "updated_utc": "2026-11-29T06:15:00Z",
+      "happened": "The Heat beat the Knicks 108–105 on the road. Heat made 39 of 90 shots; Knicks made 37 of 79. From three, Heat were 11 of 45 and Knicks 8 of 32. Jalen Brunson had the most points in the game, 27 for the Knicks.",
+      "right": "The pick leaned on recent form (about +7.7 a game against +2.5), as the Heat had the better team strength rating (98.9 to 88.1).",
+      "missed": "The model was wrong here: it had the Knicks at 64% and they lost.",
+      "why": "A 64% chance still loses about 4 times in 10, and this was one of those. It counts as a miss."
+    },
+    "401909327": {
+      "updated_utc": "2026-11-29T06:15:00Z",
+      "happened": "The Pistons beat the Bucks 113–98 at home. Pistons made 40 of 93 shots; Bucks made 38 of 87. From three, Pistons were 16 of 47 and Bucks 12 of 40. Brayden Burries had the most points in the game, 23 for the Bucks.",
+      "right": "The pick was right: the Pistons won. Both inputs leaned the Pistons' way: team strength (84.3 to 84.1) and recent form (about +5.4 a game against −9.9).",
+      "missed": "Nothing in the numbers we can show points to a clear miss here; the model's main reasons held up.",
+      "why": "An 85% chance is not a certainty, and the margin was comfortable, though a pick at this level still loses roughly 2 in 10."
+    },
+    "401909329": {
+      "updated_utc": "2026-11-29T06:15:00Z",
+      "happened": "The Raptors beat the Nets 124–100 at home. Raptors made 41 of 84 shots; Nets made 35 of 75. From three, Raptors were 12 of 34 and Nets 12 of 35. Scottie Barnes had the most points in the game, 34 for the Raptors.",
+      "right": "The pick was right: the Raptors won. Both inputs leaned the Raptors' way: team strength (88.6 to 84) and recent form (about −1.4 a game against −9.0).",
+      "missed": "Nothing in the numbers we can show points to a clear miss here; the model's main reasons held up.",
+      "why": "A 78% chance is not a certainty, and the margin was comfortable, though a pick at this level still loses roughly 2 in 10."
+    },
+    "401909328": {
+      "updated_utc": "2026-11-29T06:15:00Z",
+      "happened": "The 76ers beat the Pacers 111–87 on the road. 76ers made 41 of 83 shots; Pacers made 30 of 86. From three, 76ers were 15 of 37 and Pacers 5 of 37. LeBron James had the most points in the game, 21 for the 76ers.",
+      "right": "The pick was right: the 76ers won. Both inputs leaned the 76ers' way: team strength (94.4 to 90.9) and recent form (about +0.0 a game against −4.0).",
+      "missed": "Nothing in the numbers we can show points to a clear miss here; the model's main reasons held up.",
+      "why": "A 62% chance is not a certainty, and the margin was comfortable, though a pick at this level still loses roughly 4 in 10."
+    },
+    "401909330": {
+      "updated_utc": "2026-11-29T06:15:00Z",
+      "happened": "The Hawks beat the Celtics 87–86 on the road. Hawks made 30 of 81 shots; Celtics made 32 of 78. From three, Hawks were 11 of 45 and Celtics 11 of 37. Jalen Johnson had the most points in the game, 24 for the Hawks.",
+      "right": "The pick leaned on recent form (about +9.2 a game against +2.4), as the Hawks had the better team strength rating (90.7 to 90.4).",
+      "missed": "The model was wrong here: it had the Celtics at 65% and they lost.",
+      "why": "A 65% chance still loses about 4 times in 10, and this was one of those. It counts as a miss."
+    },
+    "401909331": {
+      "updated_utc": "2026-11-29T06:15:00Z",
+      "happened": "The Grizzlies beat the Timberwolves 114–109 on the road. Grizzlies made 44 of 93 shots; Timberwolves made 42 of 75. From three, Grizzlies were 13 of 35 and Timberwolves 11 of 24. Ayo Dosunmu had the most points in the game, 27 for the Timberwolves.",
+      "right": "The pick leaned on recent form (about +7.0 a game against +6.0), as the Grizzlies had the better team strength rating (92.1 to 85.2).",
+      "missed": "The model was wrong here: it had the Timberwolves at 60% and they lost.",
+      "why": "A 60% chance still loses about 4 times in 10, and this was one of those. It counts as a miss."
+    },
+    "401909332": {
+      "updated_utc": "2026-11-29T06:15:00Z",
+      "happened": "The Mavericks beat the Suns 113–109 on the road. Mavericks made 44 of 93 shots; Suns made 41 of 86. From three, Mavericks were 9 of 30 and Suns 15 of 40. Cooper Flagg had the most points in the game, 34 for the Mavericks.",
+      "right": "Both inputs leaned the Suns' way: team strength (89.3 to 87.4) and recent form (about +0.3 a game against +0.2).",
+      "missed": "The model was wrong here: it had the Suns at 63% and they lost.",
+      "why": "A 63% chance still loses about 4 times in 10, and this was one of those. It counts as a miss."
+    },
+    "401909333": {
+      "updated_utc": "2026-11-29T06:15:00Z",
+      "happened": "The Spurs beat the Lakers 99–96 at home. Spurs made 40 of 86 shots; Lakers made 37 of 86. From three, Spurs were 10 of 29 and Lakers 12 of 42. Stephon Castle scored 26 for the Spurs.",
+      "right": "The pick was right: the Spurs won. The pick leaned on recent form (about +10.7 a game against +4.7), as the Lakers had the better team strength rating (96.4 to 96.1).",
+      "missed": "The model's reasons were not all one-sided here, and the result does not show which input mattered most. The box score gives us no clean way to tell.",
+      "why": "A 66% chance is not a certainty, and this was a close game, so it could easily have gone the other way."
+    },
+    "401909334": {
+      "updated_utc": "2026-11-29T06:15:00Z",
+      "happened": "The Nuggets beat the Jazz 120–107 on the road. Nuggets made 43 of 91 shots; Jazz made 40 of 83. From three, Nuggets were 10 of 24 and Jazz 14 of 44. Jamal Murray had the most points in the game, 36 for the Nuggets.",
+      "right": "The pick was right: the Nuggets won. Both inputs leaned the Nuggets' way: team strength (97.2 to 84.7) and recent form (about +0.7 a game against −6.7).",
+      "missed": "Nothing in the numbers we can show points to a clear miss here; the model's main reasons held up.",
+      "why": "A 76% chance is not a certainty, and the margin was comfortable, though a pick at this level still loses roughly 2 in 10."
+    },
+    "401909336": {
+      "updated_utc": "2026-11-29T06:15:00Z",
+      "happened": "The Trail Blazers beat the Warriors 116–94 at home. Trail Blazers made 41 of 96 shots; Warriors made 32 of 88. From three, Trail Blazers were 12 of 49 and Warriors 14 of 42. Deni Avdija had the most points in the game, 26 for the Trail Blazers.",
+      "right": "The pick was right: the Trail Blazers won. The pick leaned on recent form (about +5.6 a game against −1.7), as the Warriors had the better team strength rating (86.6 to 86.3).",
+      "missed": "The model's reasons were not all one-sided here, and the result does not show which input mattered most. The box score gives us no clean way to tell.",
+      "why": "A 67% chance is not a certainty, and the margin was comfortable, though a pick at this level still loses roughly 3 in 10."
+    },
+    "401909335": {
+      "updated_utc": "2026-11-29T06:15:00Z",
+      "happened": "The Pelicans beat the Clippers 105–104 on the road. Pelicans made 39 of 88 shots; Clippers made 36 of 91. From three, Pelicans were 7 of 30 and Clippers 13 of 45. Zion Williamson scored 25 for the Pelicans.",
+      "right": "The pick leaned on recent form (about −6.6 a game against −9.2), as the Pelicans had the better team strength rating (90.1 to 85.2).",
+      "missed": "The model was wrong here: it had the Clippers at 55% and they lost. The Pelicans shot better (39 of 88 to 36 of 91).",
+      "why": "A 55% chance still loses about 4 times in 10, and this was one of those. It counts as a miss."
     }
   }
 }
