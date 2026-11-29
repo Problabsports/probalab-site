@@ -19,7 +19,7 @@ export async function onRequestGet() {
     <p class="note">Tips go out on the desks and in Discord before game time. Each card below shows the desk&#39;s live W–L and units from the latest snapshot — wins and losses both.</p>
     <div class="tips-toolbar">
       <span id="who" class="muted"></span>
-      <a href="/members/billing">Manage billing</a>
+      <a href="https://whop.com/orders" target="_blank" rel="noopener noreferrer" data-billing="whop" title="Manage or cancel on Whop">Manage billing</a>
       <button type="button" id="signOut">Sign out</button>
     </div>
     <p id="lobbyMeta" class="subline"></p>
@@ -77,7 +77,7 @@ export async function onRequestGet() {
       <p>Sign in to open a desk. Each tipster keeps its own record, separate from the public board.</p>
       <ul class="desk-list">
         <li><button type="button" class="tipster-name-btn" data-tipster-info="john" aria-expanded="false" aria-haspopup="dialog"><b>John's Tips</b></button> — sports betting with laser-focused, data-driven analysis</li>
-        <li><button type="button" class="tipster-name-btn" data-tipster-info="probalab" aria-expanded="false" aria-haspopup="dialog"><b>ProbaLab</b></button> — site green and Best value picks across NBA, NFL, NHL and EPL</li>
+        <li><button type="button" class="tipster-name-btn" data-tipster-info="probalab" aria-expanded="false" aria-haspopup="dialog"><b>ProbaLab</b></button> — site green and Best value picks across NBA, NFL &amp; NHL</li>
         <li><button type="button" class="tipster-name-btn" data-tipster-info="sniper" aria-expanded="false" aria-haspopup="dialog"><b>Closing Line Sniper</b></button> — flat 1u head-to-head value backs: 65%+ model chance in NBA, NFL &amp; NHL, with at least a 3-point model edge.</li>
         <li><button type="button" class="tipster-name-btn" data-tipster-info="nfl-weather" aria-expanded="false" aria-haspopup="dialog"><b>NFL Totals</b></button> <span class="badge taken">Beta</span> — NFL game totals. Unders only · early sample. Flat 1 unit.</li>
       </ul>
