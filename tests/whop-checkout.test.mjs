@@ -25,6 +25,16 @@ assert.ok(pub.indexOf(note) < pub.indexOf('id="memberEmail"'), "the note is righ
 assert.ok(pub.includes('id="pwSetupForm"') && pub.includes("Joined on Whop or forgot password?") && pub.includes("Send password setup link"));
 assert.ok(pub.indexOf('id="memberLoginForm"') < pub.indexOf('id="pwSetupForm"'), "setup link sits under the sign-in form");
 assert.ok(pub.includes('id="memberPassword"'), "password sign-in unchanged");
+// only the Whop Founding Pass is offered: no Stripe price lines, no /join links, no offer-swap script
+assert.ok(!/US\$24|US\$240|US\$39|data-offer-line|membership-offer|href="\/join"/.test(page), "no Stripe offer on /members");
+assert.ok((page.match(new RegExp(WHOP.replace(/[.\/]/g, "\\$&"), "g")) || []).length >= 3, "every join CTA points at Whop");
+assert.match(pub, /data-tipster-info="nfl-weather"[^>]*><b>NFL Totals<\/b>/, "NFL Totals listed with the member desks");
+// lobby: the NFL Totals card and its snapshot load are for every member, not inside the owner block
+const lobbySrc = read("members-lobby.js");
+const ownerBlock = lobbySrc.indexOf('name: "NBA Price Gap"'); // first owner-only card
+assert.ok(lobbySrc.indexOf('id: "nfl-weather"') > 0 && lobbySrc.indexOf('id: "nfl-weather"') < ownerBlock, "NFL Totals card before the owner-only cards");
+assert.ok(!/Private — members cannot see this desk\. Flat 1u\./.test(lobbySrc), "no 'private' footnote on NFL Totals");
+assert.ok(lobbySrc.indexOf('for (const snapId of ["nfl-totals", "nfl-weather"])') < lobbySrc.search(/if \(isOwner\) \{\s+const hiddenFetch/), "NFL Totals snapshot loads for members");
 
 // lobby: password sign-in unchanged; setup link goes through /api/password-setup; inactive rows are not members
 const lobby = read("members-lobby.js");

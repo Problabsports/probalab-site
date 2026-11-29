@@ -105,21 +105,19 @@
         href: "/members/tips/probalab",
         stats: probalab,
       })
+      + liveCard({
+        id: "nfl-weather",
+        name: "NFL Totals",
+        focus: "NFL totals · overs and unders",
+        pitch: "NFL game totals — overs and unders, mostly unders. Flat 1u.",
+        footnote: "Every totals tip counts, flat 1 unit.",
+        href: "/members/tips/nfl-weather",
+        stats: weather,
+      })
       + propsCard();
     if (isOwner) {
       $("tipsterCards").innerHTML +=
         liveCard({
-          id: "nfl-weather",
-          name: "NFL Totals",
-          focus: "NFL totals · overs and unders",
-          pitch: "NFL game totals — overs and unders, mostly unders. Flat 1u.",
-          footnote: "Private — members cannot see this desk. Flat 1u.",
-          href: "/members/tips/nfl-weather",
-          stats: weather,
-          badge: "Private",
-          badgeClass: "warn",
-        })
-        + liveCard({
           id: "nba-price-gap",
           name: "NBA Price Gap",
           focus: "NBA moneylines",
@@ -170,15 +168,16 @@
     const { data: plRow } = await sb.from("tips_page_snapshot").select("payload").eq("id", "probalab").maybeSingle();
     if (plRow && plRow.payload) plPayload = plRow.payload;
     let weatherPayload = null, gapPayload = null, nhlPayload = null;
+    // NFL Totals is a member desk (29 Nov 2026): its snapshot row is readable by every active member (RLS).
+    for (const snapId of ["nfl-totals", "nfl-weather"]) {
+      const { data: wxRow } = await sb.from("tips_page_snapshot").select("payload").eq("id", snapId).maybeSingle();
+      if (wxRow && wxRow.payload) { weatherPayload = wxRow.payload; break; }
+    }
     if (isOwner) {
       const hiddenFetch = (url) => (window.MembersOwner
         ? MembersOwner.authFetch(url, { cache: "no-store" }, memberSession)
         : fetch(url, { cache: "no-store" }));
-      for (const snapId of ["nfl-totals", "nfl-weather"]) {
-        const { data: wxRow } = await sb.from("tips_page_snapshot").select("payload").eq("id", snapId).maybeSingle();
-        if (wxRow && wxRow.payload) { weatherPayload = wxRow.payload; break; }
-      }
-      if (!weatherPayload) {
+      if (!weatherPayload) { // owner-only static file fallback
         try {
           const j = await (await hiddenFetch("/data/tipsters/nfl-weather.json")).json();
           if (j && (Array.isArray(j.open_bets) || Array.isArray(j.results))) weatherPayload = j;

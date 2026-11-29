@@ -1,12 +1,13 @@
 // Members: sign in when logged out; tipster lobby when logged in. Waitlist is secondary.
 import { shell, html } from "../_shared/site.js";
-import { offerLineHtml, OFFER_SWAP_JS, WHOP_FOUNDING_URL, WHOP_FOUNDING_LABEL } from "../_shared/membership.js";
+import { WHOP_FOUNDING_URL, WHOP_FOUNDING_LABEL } from "../_shared/membership.js";
+// 29 Nov 2026: the Whop All-Access Founding Pass ($29/mo) is the only offer here; the old Stripe price lines are gone.
 
 export async function onRequestGet() {
   const body = `
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span>Members</span></nav>
   <p class="eyebrow">// members</p>
-  <p id="deniedNote" class="note" style="display:none;color:var(--orange)">That email isn't on the members list yet. <a href="/join">Join here</a>, or use the waitlist below.</p>
+  <p id="deniedNote" class="note" style="display:none;color:var(--orange)">That email doesn't have an active membership. <a href="#foundingPass">Join the Founding Pass</a>, or use the waitlist below.</p>
 
   <section id="bootPane" class="panel">
     <p class="muted">Checking your sign-in…</p>
@@ -33,7 +34,7 @@ export async function onRequestGet() {
 
   <div id="publicPane" class="hidden">
     <h1>Sign in to ProbaLab members</h1>
-    <p>Tipster desks are live. Sign in to open them, or <a href="/join">join as a member</a>. Public pages rate every game; members get access to tipsters who pick a tighter set with their own strategy.</p>
+    <p>Tipster desks are live. Sign in to open them, or <a href="#foundingPass">join with the Founding Pass</a>. Public pages rate every game; members get access to tipsters who pick a tighter set with their own strategy.</p>
 
     <section class="panel whop-cta" id="foundingPass" aria-labelledby="foundingPassTitle">
       <p class="eyebrow">// ProbaLab All-Access · Founding Pass</p>
@@ -78,9 +79,10 @@ export async function onRequestGet() {
         <li><button type="button" class="tipster-name-btn" data-tipster-info="john" aria-expanded="false" aria-haspopup="dialog"><b>John's Tips</b></button> — sports betting with laser-focused, data-driven analysis</li>
         <li><button type="button" class="tipster-name-btn" data-tipster-info="probalab" aria-expanded="false" aria-haspopup="dialog"><b>ProbaLab</b></button> — site greens and supers across NBA, NFL, NHL and EPL</li>
         <li><button type="button" class="tipster-name-btn" data-tipster-info="sniper" aria-expanded="false" aria-haspopup="dialog"><b>Closing Line Sniper</b></button> — fewer shots. When the market agrees, the Sniper takes aim with crosshair focus on strong closing-line value (CLV).</li>
+        <li><button type="button" class="tipster-name-btn" data-tipster-info="nfl-weather" aria-expanded="false" aria-haspopup="dialog"><b>NFL Totals</b></button> — NFL game totals, overs and unders (mostly unders). Flat 1 unit.</li>
       </ul>
       <p>Tips go out on the desks and in Discord before game time. Each desk keeps its own live record — W–L and units, with CLV when we have a price, wins and losses both.</p>
-      <p>${offerLineHtml()} <a href="/join">Join now</a>.</p>
+      <p>All 4 desks are in the Founding Pass: $29/mo, 10 spots. <a href="${WHOP_FOUNDING_URL}" target="_blank" rel="noopener noreferrer" data-whop-cta="members-desks">Join on Whop</a>.</p>
       <p class="note">No guaranteed winners. 18+. Cancel any time. Losses stay on the record.</p>
     </section>
 
@@ -109,14 +111,14 @@ export async function onRequestGet() {
         <p>Picks are timestamped before the start and frozen when the game begins. Finished results stay on the public <a href="/results">Results</a> page and in the downloadable CSV — nothing is deleted after a loss.</p>
       </details>
       <details class="faq-item"><summary>Can I cancel? How do payments work?</summary>
-        <p>Yes. Join on the <a href="/join">join page</a>. ${offerLineHtml()} Cancel any time from <a href="/members/billing">Manage billing</a>. Access continues until the end of the period you have paid for. See <a href="/refund">Refunds</a>.</p>
+        <p>Yes. Join with the <a href="#foundingPass">Founding Pass</a> ($29/mo, 10 spots); checkout and billing are on Whop. Cancel any time from your Whop account. Access continues until the end of the period you have paid for. See <a href="/refund">Refunds</a>.</p>
       </details>
     </section>
 
     <section class="panel" id="joinMembers">
       <h2>Not a member yet?</h2>
-      <p>You can join now. ${offerLineHtml()}</p>
-      <p><a class="btn" href="/join">Join ProbaLab Members</a></p>
+      <p>Join with the Founding Pass: all 4 desks plus 60s Discord alerts, $29/mo, 10 spots.</p>
+      <p><a class="btn" href="${WHOP_FOUNDING_URL}" target="_blank" rel="noopener noreferrer" data-whop-cta="members-bottom">${WHOP_FOUNDING_LABEL}</a></p>
       <p class="note">18+ only. Cancel any time. <a href="/refund">Refunds</a> · <a href="/responsible-gambling">Gamble responsibly</a>.</p>
     </section>
 
@@ -155,8 +157,7 @@ export async function onRequestGet() {
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="/members-tips-model.js"></script>
   <script src="/members-owner.js"></script>
-  <script src="/members-lobby.js"></script>
-  <script>${OFFER_SWAP_JS}</script>`;
+  <script src="/members-lobby.js"></script>`;
 
   const page = shell({
     title: "Members | ProbaLab",

@@ -11,7 +11,7 @@ export async function onRequestGet(ctx) {
     { loc: "/nfl", pri: "0.9", freq: "hourly" }, { loc: "/nfl/today", pri: "0.9", freq: "hourly" }, { loc: "/nfl/team", pri: "0.75", freq: "daily" },
     { loc: "/nhl", pri: "0.9", freq: "hourly" }, { loc: "/nhl/team", pri: "0.75", freq: "daily" },
     // /epl, /championship and /tennis redirect home (29 Nov 2026), so they are not listed.
-    { loc: "/privacy", pri: "0.2", freq: "yearly" }, { loc: "/terms", pri: "0.2", freq: "yearly" }, { loc: "/refund", pri: "0.2", freq: "yearly" }, { loc: "/join", pri: "0.6", freq: "weekly" }, { loc: "/contact", pri: "0.2", freq: "yearly" },
+    { loc: "/privacy", pri: "0.2", freq: "yearly" }, { loc: "/terms", pri: "0.2", freq: "yearly" }, { loc: "/refund", pri: "0.2", freq: "yearly" }, { loc: "/contact", pri: "0.2", freq: "yearly" },
   ];
   for (const sport of ["nba", "nfl"]) {
     try {
