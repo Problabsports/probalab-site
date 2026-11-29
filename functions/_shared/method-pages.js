@@ -1,7 +1,7 @@
 // Shared copy and figures for /how-it-works and /backtest.
 // Every backtest figure traces to a file listed in FIGURE_SOURCES. Do not invent replacements.
 import { shell, ORIGIN, chip } from "./site.js";
-import { greenSummary, orangeSummary, labelLong, bestValueMinP } from "./lights.js";
+import { keyGreenSummary, keyOrangeSummary, labelLong, bestValueMinP } from "./lights.js";
 
 export const FIGURE_SOURCES = {
   nbaWalk: "betting/models/nba/elo_netrtg/v2/backtest_predictions_v2.csv joined to v1/backtest_predictions.csv (results). Walk-forward v2 (H2).",
@@ -50,21 +50,16 @@ export function renderHowItWorksPage() {
     <h3>Premier League</h3>
     <p>The model keeps attack and defence ratings from results and shots on target, and starts newly promoted sides a little below average. It publishes three chances — home, draw and away — and the pick is the most likely of those three. The settings were chosen on 2021–22 and 2022–23; later seasons are a clean test, as the <a href="/backtest">backtest page</a> sets out.</p>
 
-    <h3>Championship</h3>
-    <p>The same settings as the Premier League model, never retuned on Championship results. 2019–20 is used only to warm up the ratings. Again the pick is the most likely of home, draw and away.</p>
-
-    <h3>Tennis</h3>
-    <p>Every player has a rating that moves after each match, overall and on each surface (hard, clay, grass), built from more than 100,000 ATP and WTA results since 2005. Beating a strong player moves it more than beating a weak one; a retirement counts for half. The win chance blends the two players’ overall and surface ratings, their ranking, and whether the match is best of five. Picks refresh until the first serve. The final step of the model was fitted on 2009–2020 and was not shown the 2021–2026 matches used in the backtest.</p>
   </section>
 
   <section class="panel prose">
     <h2>How the lights work</h2>
     <p>Every pick gets a coloured light so you can see, at a glance, how strongly the model rates its own call. The cut-offs are not the same in every sport, and that is deliberate. We do not move them to chase a short run of results. The short page — <a href="/lights">How the lights work</a> — is the reference. In brief:</p>
     <div class="lights">
-      <div><span>${chip("GREEN")}</span><p>${greenSummary()} (in football a draw is possible). An NBA green pick can also carry a small <span class="bv-tag">Best value</span> tag; it stays green.</p></div>
+      <div><span>${chip("GREEN")}</span><p>${keyGreenSummary()} (in football a draw is possible). An NBA green pick can also carry a small <span class="bv-tag">Best value</span> tag; it stays green.</p></div>
       <div><span>${chip("SUPER")}</span><p>${labelLong("SUPER")}. NBA only, below the green range. A value flag, not a higher-confidence green.</p></div>
-      <div><span>${chip("ORANGE")}</span><p>A lean: ${orangeSummary()}.</p></div>
-      <div><span>${chip("RED")}</span><p>Below that. In a two-way sport this is close to a coin flip; in tennis a red light is a genuinely tight match.</p></div>
+      <div><span>${chip("ORANGE")}</span><p>A lean: ${keyOrangeSummary()}.</p></div>
+      <div><span>${chip("RED")}</span><p>Below that. In a two-way sport this is close to a coin flip; in football a draw is a real third result.</p></div>
     </div>
     <p>Best value is different. An NBA pick only gets Best value when the model is at least ${Math.round(bestValueMinP() * 100)}% on the side, that chance is at least 3 points above the sharp market’s no-margin price, and the best Australian bookmaker price is at least 3% better than our fair price. Best value is an NBA pick where the bookmaker's price beats our fair price. Green comes first: if that pick is already in the green range it shows green with a Best value tag and counts in the green record, not the Best value record.</p>
     <p>If key players are listed as uncertain, a value pick is held back. It keeps its normal confidence light — so a 63% pick stays orange — and we add a note that it would have been Best value except for those injuries. We do not promote a held pick to Best value, because the Best value test knew the real line-ups.</p>
@@ -72,7 +67,7 @@ export function renderHowItWorksPage() {
 
   <section class="panel prose">
     <h2>When picks are published</h2>
-    <p>Every pick is timestamped before the start and can still update until then, as injuries, quarterbacks or prices change. It is frozen when the game begins (at first serve in tennis). The frozen chance is the one that goes on the record. Lights are not changed after the result.</p>
+    <p>Every pick is timestamped before the start and can still update until then, as injuries, quarterbacks or prices change. It is frozen when the game begins. The frozen chance is the one that goes on the record. Lights are not changed after the result.</p>
     <p>The price we show next to a finished pick is the best Australian bookmaker price at our last check before the start — by 7am Sydney time on the day, and at least an hour before. “Vs close” compares that price with the fair closing price (the sharp market’s last price, with the margin removed). Above zero means the price you could get beat the market’s final view.</p>
   </section>
 
@@ -96,7 +91,7 @@ export function renderHowItWorksPage() {
 
   return shell({
     title: "How it works | ProbaLab",
-    description: "How ProbaLab’s models work in the NBA, NFL, NHL, Premier League, Championship and tennis; how the lights are set; and how picks are timestamped, frozen and graded.",
+    description: "How ProbaLab’s models work in the NBA, NFL and NHL, plus the Premier League (beta); how the lights are set; and how picks are timestamped, frozen and graded.",
     path: "/how-it-works",
     body,
     jsonld: { "@context": "https://schema.org", "@type": "WebPage", name: "How it works", url: `${ORIGIN}/how-it-works`, description: "How ProbaLab’s prediction models, lights and public record work." },

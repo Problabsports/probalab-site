@@ -1,7 +1,7 @@
 // /faq: short FAQ aligned with /lights. No betting advice.
 import { shell, html, ORIGIN } from "./_shared/site.js";
 import { offerLineHtml, OFFER_SWAP_JS } from "./_shared/membership.js";
-import { greenSummary, labelLong } from "./_shared/lights.js";
+import { keyGreenSummary, labelLong } from "./_shared/lights.js";
 import { DISCORD_INVITE_URL } from "./_shared/discord.js";
 
 export function onRequestGet() {
@@ -16,7 +16,7 @@ export function onRequestGet() {
 </section>
 <section class="panel prose">
   <h2>What do the lights mean?</h2>
-  <p>Green, orange and red show how strongly the model leans. Cut-offs differ by sport: green is ${greenSummary()}. <a href="/lights">How the lights work</a> explains each scale. <a href="/how-it-works">How it works</a> covers the models themselves.</p>
+  <p>Green, orange and red show how strongly the model leans. Cut-offs differ by sport: green is ${keyGreenSummary()}. <a href="/lights">How the lights work</a> explains each scale. <a href="/how-it-works">How it works</a> covers the models themselves.</p>
 </section>
 <section class="panel prose">
   <h2>What is ${labelLong("SUPER")}?</h2>

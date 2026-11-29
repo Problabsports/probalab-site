@@ -10,8 +10,10 @@ const read = (p) => readFileSync(new URL(p, root), "utf8");
 // ---------------------------------------------------------------- paused sports
 for (const sp of ["tennis", "championship"]) {
   const src = read(`functions/${sp}/[[path]].js`);
-  assert.match(src, /pausedSportPage\(ctx, "/, `${sp}: paused notice`);
+  // 29 Nov 2026: paused sport pages redirect home (no stale boards); /results and /record still go to the record.
+  assert.match(src, /Response\.redirect\(new URL\("\/", ctx\.request\.url\)\.toString\(\), 302\)/, `${sp}: redirects home`);
   assert.match(src, /handleSportRecordRequest/, `${sp}: past results still redirect`);
+  assert.ok(src.indexOf("handleSportRecordRequest(ctx") < src.indexOf("Response.redirect"), `${sp}: record redirect runs first`);
 }
 const paused = read("functions/_shared/paused.js");
 assert.match(paused, /noindex: true/);

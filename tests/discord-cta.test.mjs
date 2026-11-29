@@ -19,16 +19,17 @@ assert.equal(empty.discordInviteConfigured(), false);
 assert.equal(empty.discordNavLink(), "");
 assert.match(empty.xNavLink(), /probalabsports/);
 assert.match(empty.xHeroCta(), /Follow @probalabsports on X/);
-assert.match(empty.socialHeroStack(), /x-cta-hero/);
-assert.doesNotMatch(empty.socialHeroStack(), /closingline/i);
+// 29 Nov 2026: social CTAs point to Discord only. With no invite there is nothing to show (no X fallback).
+assert.equal(empty.socialHeroStack(), "");
+assert.equal(empty.socialFooterStack(), "");
 
 const ok = await loadWithUrl("https://discord.gg/abc123");
 assert.equal(ok.discordInviteConfigured(), true);
 assert.match(ok.discordNavLink(), /Join free Discord/);
 assert.match(ok.socialHeroStack(), /discord-cta-hero/);
-assert.match(ok.socialHeroStack(), /x-cta-hero/);
+assert.doesNotMatch(ok.socialHeroStack(), /x-cta|x\.com/);
 assert.match(ok.socialFooterStack(), /discord-cta-footer/);
-assert.match(ok.socialFooterStack(), /x-cta-footer/);
+assert.doesNotMatch(ok.socialFooterStack(), /x-cta|x\.com/);
 assert.equal(ok.X_PROFILE_URL, "https://x.com/probalabsports");
 
 const webhook = await loadWithUrl("https://discord.com/api/webhooks/1/x");

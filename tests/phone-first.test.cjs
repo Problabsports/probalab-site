@@ -103,7 +103,9 @@ assert.match(pr, /chip GREEN/);
 assert.ok(!/\$|tip|unit|edge|fair/i.test(pr), "props rows carry no price, tip, units, edge or fair price");
 
 // ---------------------------------------------------------------- bottom tab bar
-assert.deepEqual(P.TAB_BAR.map((t) => t[0]), ["home", "today", "props", "results", "members"]);
+// 29 Nov 2026: props are paused (/props* redirects home), so no Props tab or tiles.
+assert.equal(P.PROPS_PAUSED, true);
+assert.deepEqual(P.TAB_BAR.map((t) => t[0]), ["home", "today", "results", "members"]);
 assert.equal(P.activeTab("/", ""), "home");
 assert.equal(P.activeTab("/", "#game-1"), "today");
 assert.equal(P.activeTab("/", "#nba-record"), "");
@@ -113,7 +115,8 @@ assert.equal(P.activeTab("/props/nba", ""), "props");
 assert.equal(P.activeTab("/props/results", ""), "results");
 assert.equal(P.activeTab("/results", ""), "results");
 assert.equal(P.activeTab("/members/tips/john", ""), "members");
-assert.deepEqual(P.HOME_TILES.map((t) => t[2]), ["Today's games", "Tips", "Props", "NFL props", "NHL props", "Results", "Tipsters", "Account"]);
+assert.deepEqual(P.HOME_TILES.map((t) => t[2]), ["Today's games", "Tips", "Results", "Tipsters", "Account"]);
+assert.ok(!P.HOME_TILES.concat(P.TAB_BAR).some((t) => /^\/props/.test(t[1])), "no tab or tile links to /props");
 
 // ---------------------------------------------------------------- service worker: never stores member data
 const O = "https://probalabsports.com";

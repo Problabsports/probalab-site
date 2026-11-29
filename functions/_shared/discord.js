@@ -57,15 +57,15 @@ export function xFooterCta() {
   return `<a class="x-cta x-cta-footer" href="${xHrefAttr()}" target="_blank" rel="noopener noreferrer">${X_ICON}<span><b>Follow @probalabsports on X</b></span></a>`;
 }
 
-/** Hero stack: Discord then X. */
+/** Hero stack: Discord only (29 Nov 2026: social CTAs point to Discord; the X helpers stay exported but unused). */
 export function socialHeroStack() {
-  const parts = [discordHeroCta(), xHeroCta()].filter(Boolean);
+  const parts = [discordHeroCta()].filter(Boolean);
   return parts.length ? `<div class="social-cta-stack">${parts.join("")}</div>` : "";
 }
 
-/** Footer stack: Discord then X. */
+/** Footer stack: Discord only. */
 export function socialFooterStack() {
-  const parts = [discordFooterCta(), xFooterCta()].filter(Boolean);
+  const parts = [discordFooterCta()].filter(Boolean);
   return parts.length ? `<div class="social-cta-stack social-footer">${parts.join("")}</div>` : "";
 }
 

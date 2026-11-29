@@ -108,8 +108,8 @@ function makeLights(data) {
     return gs.map(function (g) { return g[0] + "%+ in " + names(g[1]); }).join("; ");
   }
   /** "55–64% in the NBA, NFL and NHL; 45–54% in the Premier League and Championship; 60–69% in tennis". */
-  function orangeSummary() {
-    var gs = groups(function (c) { return pct(c.orange_min) + DASH + (pct(c.green_min) - 1) + "%"; });
+  function orangeSummary(opts) {  // opts.sports: only these sports, as in greenSummary
+    var gs = groups(function (c) { return pct(c.orange_min) + DASH + (pct(c.green_min) - 1) + "%"; }, opts && opts.sports);
     return gs.map(function (g) { return g[0] + " in " + names(g[1]); }).join("; ");
   }
   function isTip(l) { var k = norm(l); return k === "SUPER" || k === "GREEN"; }

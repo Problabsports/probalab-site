@@ -11,8 +11,10 @@ assert.match(how, /NBA/);
 assert.match(how, /NFL/);
 assert.match(how, /NHL/);
 assert.match(how, /Premier League/);
-assert.match(how, /Championship/);
-assert.match(how, /Tennis/);
+// 29 Nov 2026: Championship and tennis are paused, so How it works covers the core sports + EPL only.
+// Their past-season tests stay on /backtest (checked below).
+assert.doesNotMatch(how, /Championship/);
+assert.doesNotMatch(how, /Tennis/);
 assert.match(how, /held back/);
 assert.match(how, /stays orange/);
 assert.match(how, /timestamped/);

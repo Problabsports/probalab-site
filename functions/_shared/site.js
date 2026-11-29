@@ -13,7 +13,7 @@ import { injuryBadge, applyInjuryPreviewDemo } from "./injury-warning.js";
 import { phoneAttrs, weekLabel } from "./phone-row.js";
 import { labelLong, scaleText, shownLight, bestValueTag, isTip as isTipLight, chanceText } from "./lights.js";
 import { enrichGamesWithInjuries } from "./injury-enrich.js";
-import { discordJoin, discordNavLink, socialFooterStack, xFooterCta, X_PROFILE_URL, discordCta } from "./discord.js";
+import { discordJoin, discordNavLink, socialFooterStack, discordCta } from "./discord.js";
 export const ORIGIN = "https://probalabsports.com";
 const FEED = "https://zwdpsereqicvzbtfrrnd.supabase.co/functions/v1/probalab-feed";
 const TTL = 90;
@@ -224,18 +224,16 @@ export const AMAZON_DISCLOSURE = `As an Amazon Associate I earn from qualifying 
 export const NAV_LINKS = [
   ["/today", "Today"],
   ["/results", "Results"],
-  ["/props/results", "Props Results"],
   ["/members", "Members"],
 ];
 
+// Core sports only (29 Nov 2026). Player props are paused: /props* redirects home (functions/props/_middleware.js).
+// Championship and tennis are paused (functions/_shared/paused.js). EPL stays while its live feed runs (beta).
 export const NAV_SPORTS = [
   ["/nba", "NBA"],
-  ["/props/nba", "Player props", "nav-sub"],
   ["/nfl", "NFL"],
-  ["/props/nfl", "Player props", "nav-sub"],
   ["/nhl", "NHL"],
-  ["/props/nhl", "Player props", "nav-sub"],
-  ["/epl", "EPL"],
+  ["/epl", "EPL (beta)"],
 ];
 
 // Overflow tabs, kept in the More dropdown (and the drawer on phones).
@@ -270,8 +268,7 @@ export function renderHeader(path = "/") {
     return `<a href="${href}"${on ? ' aria-current="page"' : ""}>${label}</a>`;
   });
   links.push(navDropdown("nav-sports-menu", "Sports", NAV_SPORTS, path));
-  const x = `<a href="${X_PROFILE_URL}" role="menuitem" target="_blank" rel="noopener noreferrer">X · @probalabsports</a>`;
-  links.push(navDropdown("nav-more-menu", "More", NAV_MORE, path, x));
+  links.push(navDropdown("nav-more-menu", "More", NAV_MORE, path));
   const discord = discordNavLink();
   if (discord) links.push(discord);
   return `<header class="top site-head"><div class="wrap">
@@ -336,7 +333,7 @@ ${body}
 </main>
 <footer><div class="wrap">
   ${signup ? signupForm(path === "/" ? "home" : path.split("/")[1] || "page") : ""}
-  ${signup ? `<div class="social-cta-stack social-footer">${xFooterCta()}</div>` : socialFooterStack()}
+  ${signup ? "" : socialFooterStack()}
   <p><b>Predictions for entertainment, not advice.</b></p>
   <p class="small"><b>18+ only. Gamble responsibly.</b> <a href="/responsible-gambling">Responsible gambling</a>. For free and confidential support call <a href="tel:1800858858">1800 858 858</a> or visit <a href="https://www.gamblinghelponline.org.au" rel="noopener" target="_blank">gamblinghelponline.org.au</a>.</p>
   <p class="small">${AMAZON_DISCLOSURE}</p>
