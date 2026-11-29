@@ -1,4 +1,7 @@
-// /members/welcome — after Stripe Checkout, set a password and continue to the lobby.
+// /members/welcome — set a password and continue to the lobby. Two ways in:
+//   ?session_id=cs_...  after Stripe Checkout (POST /api/membership-activate)
+//   a Supabase password-setup link (Whop welcome email or "Send password setup link" on /members): the link signs
+//   the member in, then supabase.auth.updateUser({ password }) saves the password.
 import { shell, html } from "../_shared/site.js";
 
 export async function onRequestGet() {
@@ -6,7 +9,7 @@ export async function onRequestGet() {
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/members">Members</a> › <span>Welcome</span></nav>
   <p class="eyebrow">// welcome</p>
   <h1>Welcome to ProbaLab Members</h1>
-  <p>Set a password for the email you used at checkout, then open the members desks. You will see John, ProbaLab and Sniper.</p>
+  <p id="welcomeLede">Set a password for the email you used at checkout, then open the members desks. You will see John, ProbaLab and Sniper.</p>
   <section class="panel">
     <form id="welcomeForm">
       <input type="hidden" id="welcomeSession" name="session_id">
@@ -31,8 +34,29 @@ export async function onRequestGet() {
     document.getElementById("welcomeSession").value = sessionId;
     var f = document.getElementById("welcomeForm");
     var m = document.getElementById("welcomeMsg");
-    if (!sessionId) {
-      m.textContent = "This welcome link needs a checkout session. If you just paid, go back from Stripe, or sign in from the members page.";
+    var hash = new URLSearchParams(location.hash.replace(/^#/, ""));
+    var EXPIRED = "This password setup link has expired or was already used. Request a new one on the members page: press Send password setup link under Sign in.";
+    // Password-setup link (Whop / forgot password): supabase-js reads the tokens from the URL and signs the member in.
+    var linkMode = !sessionId;
+    var sb = null, linkSession = null;
+    var ready = Promise.resolve();
+    if (linkMode) {
+      if (hash.get("error") || hash.get("error_code")) {
+        m.innerHTML = EXPIRED.replace("members page", '<a href="/members#memberSignIn">members page</a>');
+      } else if (!window.supabase) {
+        m.textContent = "Could not load sign-in. Please refresh the page.";
+      } else {
+        sb = window.supabase.createClient(SB_URL, SB_ANON, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+        ready = sb.auth.getSession().then(function (r) {
+          linkSession = r && r.data && r.data.session;
+          if (linkSession) {
+            document.getElementById("welcomeLede").textContent = "Set a password for " + linkSession.user.email + ", then open the members desks: ProbaLab, John's Desk, NFL Totals and Sniper Lays.";
+            if (history.replaceState) history.replaceState(null, "", location.pathname); // drop the tokens from the address bar
+          } else {
+            m.innerHTML = EXPIRED.replace("members page", '<a href="/members#memberSignIn">members page</a>');
+          }
+        });
+      }
     }
     f.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -41,6 +65,19 @@ export async function onRequestGet() {
       if (p1 !== p2) { m.textContent = "Those passwords do not match."; return; }
       if (p1.length < 12) { m.textContent = "Use a password of at least 12 characters."; return; }
       var b = f.querySelector("button[type=submit]");
+      if (linkMode) {
+        ready.then(function () {
+          if (!sb || !linkSession) { m.innerHTML = EXPIRED.replace("members page", '<a href="/members#memberSignIn">members page</a>'); return; }
+          b.disabled = true;
+          m.textContent = "Saving…";
+          return sb.auth.updateUser({ password: p1 }).then(function (res) {
+            if (res.error) { m.textContent = res.error.message || "Could not save that password."; b.disabled = false; return; }
+            m.textContent = "Password saved — opening the members desks…";
+            location.replace("/members");
+          });
+        }).catch(function () { m.textContent = "Could not save that password. Please try again."; b.disabled = false; });
+        return;
+      }
       b.disabled = true;
       m.textContent = "Saving…";
       fetch("/api/membership-activate", {

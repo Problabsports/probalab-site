@@ -24,13 +24,14 @@ export async function verifyMember(request) {
     const email = String((user && user.email) || "").trim();
     if (!email) return null;
     const q = new URL(`${SUPABASE_URL}/rest/v1/member_allowlist`);
-    q.searchParams.set("select", "role");
+    q.searchParams.set("select", "role,active");
     q.searchParams.set("email", "ilike." + email);
     const allowRes = await fetch(q.toString(), {
       headers: { apikey: SUPABASE_ANON, authorization: `Bearer ${token}` },
     });
     const rows = allowRes.ok ? await allowRes.json() : [];
-    const row = Array.isArray(rows) && rows[0] ? rows[0] : null;
+    // a Whop membership that ended keeps its row with active = false: not a member
+    const row = Array.isArray(rows) && rows[0] && rows[0].active !== false ? rows[0] : null;
     const role = (row && row.role) || "";
     const owner = isOwnerAccount(email, role);
     if (!row && !owner) return null;

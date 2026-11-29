@@ -105,21 +105,19 @@
         href: "/members/tips/probalab",
         stats: probalab,
       })
+      + liveCard({
+        id: "nfl-weather",
+        name: "NFL Totals",
+        focus: "NFL totals · overs and unders",
+        pitch: "NFL game totals — overs and unders, mostly unders. Flat 1u.",
+        footnote: "Every totals tip counts, flat 1 unit.",
+        href: "/members/tips/nfl-weather",
+        stats: weather,
+      })
       + propsCard();
     if (isOwner) {
       $("tipsterCards").innerHTML +=
         liveCard({
-          id: "nfl-weather",
-          name: "NFL Totals",
-          focus: "NFL totals · overs and unders",
-          pitch: "NFL game totals — overs and unders, mostly unders. Flat 1u.",
-          footnote: "Private — members cannot see this desk. Flat 1u.",
-          href: "/members/tips/nfl-weather",
-          stats: weather,
-          badge: "Private",
-          badgeClass: "warn",
-        })
-        + liveCard({
           id: "nba-price-gap",
           name: "NBA Price Gap",
           focus: "NBA moneylines",
@@ -146,8 +144,8 @@
 
   async function ensureProfile(session) {
     const email = session.user.email;
-    const { data: allow } = await sb.from("member_allowlist").select("role").ilike("email", email).maybeSingle();
-    if (!allow) return false;
+    const { data: allow } = await sb.from("member_allowlist").select("role, active").ilike("email", email).maybeSingle();
+    if (!allow || allow.active === false) return false; // a Whop membership that ended keeps its row, inactive
     memberRole = allow.role;
     isOwner = M.isOwnerAccount(email, allow.role);
     await sb.from("member_profiles").upsert({ user_id: session.user.id, email, role: allow.role }, { onConflict: "user_id" });
@@ -170,15 +168,16 @@
     const { data: plRow } = await sb.from("tips_page_snapshot").select("payload").eq("id", "probalab").maybeSingle();
     if (plRow && plRow.payload) plPayload = plRow.payload;
     let weatherPayload = null, gapPayload = null, nhlPayload = null;
+    // NFL Totals is a member desk (29 Nov 2026): its snapshot row is readable by every active member (RLS).
+    for (const snapId of ["nfl-totals", "nfl-weather"]) {
+      const { data: wxRow } = await sb.from("tips_page_snapshot").select("payload").eq("id", snapId).maybeSingle();
+      if (wxRow && wxRow.payload) { weatherPayload = wxRow.payload; break; }
+    }
     if (isOwner) {
       const hiddenFetch = (url) => (window.MembersOwner
         ? MembersOwner.authFetch(url, { cache: "no-store" }, memberSession)
         : fetch(url, { cache: "no-store" }));
-      for (const snapId of ["nfl-totals", "nfl-weather"]) {
-        const { data: wxRow } = await sb.from("tips_page_snapshot").select("payload").eq("id", snapId).maybeSingle();
-        if (wxRow && wxRow.payload) { weatherPayload = wxRow.payload; break; }
-      }
-      if (!weatherPayload) {
+      if (!weatherPayload) { // owner-only static file fallback
         try {
           const j = await (await hiddenFetch("/data/tipsters/nfl-weather.json")).json();
           if (j && (Array.isArray(j.open_bets) || Array.isArray(j.results))) weatherPayload = j;
@@ -260,6 +259,29 @@
         });
       });
     }
+    // Joined on Whop (no password yet) or forgot it: /api/password-setup emails a one-time link to /members/welcome.
+    const pf = $("pwSetupForm");
+    if (pf) pf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const msg = $("pwSetupMsg"), btn = $("pwSetupBtn");
+      const email = ($("memberEmail") ? $("memberEmail").value : "").trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.textContent = "Enter the email you used at checkout in the Email box above first.";
+        if ($("memberEmail")) $("memberEmail").focus();
+        return;
+      }
+      btn.disabled = true;
+      msg.textContent = "Sending…";
+      fetch("/api/password-setup", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email, website: pf.website ? pf.website.value : "" })
+      }).then((r) => r.json()).then((j) => {
+        msg.textContent = (j && (j.message || j.error)) || "Something went wrong. Please try again.";
+      }).catch(() => {
+        msg.textContent = "Something went wrong. Please try again.";
+      }).finally(() => { btn.disabled = false; });
+    });
   }
 
 

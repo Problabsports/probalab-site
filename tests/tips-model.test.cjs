@@ -55,5 +55,7 @@ assert.equal(M.canViewDesk('nhl-value', false), false);
 assert.equal(M.canViewDesk('nhl-value', true), true);
 assert.equal(M.isOwnerAccount('jwcobley@gmail.com', 'member'), true);
 assert.equal(M.isOwnerAccount('other@example.com', 'member'), false);
-assert.deepEqual(M.desksFor(false), ['john', 'probalab', 'sniper']);
+assert.deepEqual(M.desksFor(false), ['john', 'probalab', 'sniper', 'nfl-weather']);
+assert.equal(M.canViewDesk('nfl-totals', false), true, 'NFL Totals is a member desk (Founding Pass)');
+assert.equal(M.canViewDesk('nba-price-gap', false), false);
 console.log('Tips model visibility helpers: ok');

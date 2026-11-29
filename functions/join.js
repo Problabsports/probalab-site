@@ -1,6 +1,12 @@
-// /join — ProbaLab Members pricing and checkout. Preview only until John says "make live".
+// /join: since 29 Nov 2026 members join through the Whop All-Access Founding Pass ($29/mo) on /members, so /join
+// redirects there (old links, Discord posts, props CTAs keep working). The Stripe pricing page below is kept,
+// unrouted, as renderStripeJoinPage for a return to Stripe checkout.
 import { shell, html } from "./_shared/site.js";
 import { currentOffer, FOUNDING_CAP, offerFromUsedCount } from "./_shared/membership.js";
+
+export async function onRequestGet(ctx) {
+  return Response.redirect(new URL("/members#foundingPass", ctx.request.url).toString(), 302);
+}
 
 function offerOrFallback(env) {
   return currentOffer(env).catch((err) => {
@@ -9,7 +15,7 @@ function offerOrFallback(env) {
   });
 }
 
-export async function onRequestGet(ctx) {
+export async function renderStripeJoinPage(ctx) {
   const offer = await offerOrFallback(ctx.env || {});
   const founding = offer.foundingOpen;
   const remaining = offer.foundingRemaining;

@@ -179,10 +179,11 @@ async function recordRoleState(env, email, result) {
     { prefer: "return=minimal" });
 }
 
+// The service key bypasses RLS, so check the active flag here (Whop deactivations keep the row with active = false).
 export async function isActiveMember(env, email) {
   const rows = await supabaseAdmin(env, "GET",
-    `/rest/v1/member_allowlist?select=role&email=ilike.${encodeURIComponent(normalizeEmail(email))}`);
-  return Array.isArray(rows) && rows.length > 0;
+    `/rest/v1/member_allowlist?select=role,active&email=ilike.${encodeURIComponent(normalizeEmail(email))}`);
+  return Array.isArray(rows) && rows.some((r) => r && r.active !== false);
 }
 
 // Save a link. One Discord account maps to one membership email: re-linking moves it.

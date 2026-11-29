@@ -223,8 +223,9 @@
   }
   // Visibility: members see MEMBER_DESKS only. OWNER_ONLY_DESKS stay on for John.
   // Move a desk id from OWNER_ONLY_DESKS into MEMBER_DESKS to show it to members again.
-  const MEMBER_DESKS = ['john', 'probalab', 'sniper'];
-  const OWNER_ONLY_DESKS = ['nhl-value', 'nba-price-gap', 'nfl-weather'];
+  // 29 Nov 2026: NFL Totals is a member desk (same as functions/_shared/members-desks.js and Supabase RLS).
+  const MEMBER_DESKS = ['john', 'probalab', 'sniper', 'nfl-weather'];
+  const OWNER_ONLY_DESKS = ['nhl-value', 'nba-price-gap'];
   const OWNER_EMAILS = ['jwcobley@gmail.com'];
   function canonicalDeskId(id) {
     const t = String(id || 'john').toLowerCase();
