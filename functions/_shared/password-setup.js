@@ -30,7 +30,7 @@ export function fillPasswordSetupEmail({ link, kind = "reset" }) {
   const subject = welcome ? "You're in! Set your ProbaLab Members password 🎉" : "Set your ProbaLab Members password";
   const headline = welcome ? "Welcome to ProbaLab All-Access 🎉" : "Set your members password";
   const opening = welcome
-    ? "Your Founding Pass is live. Set a password for this email, then open the members desks: ProbaLab, John's Desk, NFL Totals and Sniper Lays."
+    ? "Your Founding Pass is live. Set a password for this email, then open the members desks: ProbaLab, John's Desk, Sniper and NFL Totals (Beta)."
     : "Someone (hopefully you) asked to set or reset the password for this ProbaLab Members email. If it wasn't you, ignore this email: nothing changes.";
   const text = `${headline}
 

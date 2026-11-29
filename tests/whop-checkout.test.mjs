@@ -17,7 +17,10 @@ const page = await (await membersGet()).text();
 const pub = page.slice(page.indexOf('id="publicPane"'));
 assert.ok(pub.includes(`href="${WHOP}"`) && pub.includes(WHOP_FOUNDING_LABEL), "primary Whop CTA in the logged-out view");
 assert.ok(pub.indexOf('id="foundingPass"') < pub.indexOf('id="memberSignIn"'), "CTA card sits above the sign-in form");
-assert.match(pub, /ProbaLab<\/b>, <b>John's Desk<\/b>, <b>NFL Totals<\/b> &amp; <b>Sniper Lays<\/b>, plus 60s Discord alerts/);
+assert.match(pub, /Unlocks 3 core desks \(<b>ProbaLab<\/b>, <b>John's Desk<\/b> &amp; <b>Sniper<\/b>\) \+ <b>NFL Totals \(Beta\)<\/b>, with Discord pick &amp; result alerts\./);
+// copy matches the live pipelines: Sniper backs (no lays), no blanket 60s-alert promise, no all-4-desks claim
+assert.ok(!/Sniper Lays|60s Discord|all 4 desks|4 staked/i.test(page), "no outdated Founding Pass claims on /members");
+assert.match(pub, /data-tipster-info="nfl-weather"[^>]*><b>NFL Totals<\/b><\/button> <span class="badge taken">Beta<\/span> — NFL game totals\. Unders only · early sample\./, "NFL Totals beta in the desk list");
 assert.match(pub, /rel="noopener noreferrer"/);
 const note = "Already joined on Whop?</b> Sign in below with the exact email you used at checkout.";
 assert.ok(pub.includes(note), "Whop sign-in note");
@@ -35,6 +38,19 @@ const ownerBlock = lobbySrc.indexOf('name: "NBA Price Gap"'); // first owner-onl
 assert.ok(lobbySrc.indexOf('id: "nfl-weather"') > 0 && lobbySrc.indexOf('id: "nfl-weather"') < ownerBlock, "NFL Totals card before the owner-only cards");
 assert.ok(!/Private — members cannot see this desk\. Flat 1u\./.test(lobbySrc), "no 'private' footnote on NFL Totals");
 assert.ok(lobbySrc.indexOf('for (const snapId of ["nfl-totals", "nfl-weather"])') < lobbySrc.search(/if \(isOwner\) \{\s+const hiddenFetch/), "NFL Totals snapshot loads for members");
+// lobby + desk copy matches the live pipelines
+const nflCard = lobbySrc.slice(lobbySrc.indexOf('id: "nfl-weather"'), ownerBlock);
+assert.match(nflCard, /focus: "NFL totals · Unders only · early sample"/);
+assert.match(nflCard, /badge: "Beta"/, "NFL Totals card carries the Beta badge");
+const modelSrc = read("members-tips-model.js");
+for (const [f, src] of [["members-lobby.js", lobbySrc], ["members-tips-model.js", modelSrc]]) {
+  assert.ok(!/green and super|crosshair|mostly unders/i.test(src), `${f}: no outdated desk wording`);
+  assert.match(src, /Flat 1u head-to-head value backs: 65%\+ model chance in NBA, NFL & NHL, with at least a 3-point model edge\./, `${f}: Sniper described as h2h value backs`);
+  assert.ok(!/55%\+ in EPL/.test(src), `${f}: Sniper copy is NBA/NFL/NHL only`);
+  assert.match(src, /green and Best value picks/, `${f}: ProbaLab uses Best value`);
+}
+assert.match(read("functions/_shared/members-tips-desk.js"), /safe === "nfl-weather" \|\| safe === "nfl-totals" \? ' <span class="badge taken">Beta<\/span>'/, "desk header Beta badge");
+assert.match(read("members-tips-app.js"), /tipsterId === "nfl-weather"\) \{[\s\S]{0,120}b\.textContent = "Beta"/, "desk app keeps the Beta badge on re-render");
 
 // lobby: password sign-in unchanged; setup link goes through /api/password-setup; inactive rows are not members
 const lobby = read("members-lobby.js");
@@ -95,7 +111,8 @@ assert.equal(load().bridge, undefined, "not before the free board is unlocked");
 const on = load({ storage: { pl_free_unlocked: "1" } });
 assert.ok(on.bridge, "shown on / once pl_free_unlocked = 1");
 assert.match(on.bridge.html, /Free board<\/b>H2H fair odds/);
-assert.match(on.bridge.html, /4 staked \+EV desks \(ProbaLab, John's Desk, NFL Totals, Sniper Lays\) \+ 60s Discord alerts/);
+assert.match(on.bridge.html, /Unlocks 3 core desks \(ProbaLab, John's Desk &amp; Sniper\) \+ NFL Totals \(Beta\), with Discord pick &amp; result alerts\./);
+assert.ok(!/Sniper Lays|60s/.test(on.bridge.html), "no lays or blanket 60s alerts on the home bridge");
 assert.ok(on.bridge.html.includes(`href="${WHOP}"`) && on.bridge.html.includes('href="/members"'), "Whop CTA + /members link");
 assert.match(on.bridge.html, /No guaranteed winners\. 18\+\./);
 on.bridge.onX();

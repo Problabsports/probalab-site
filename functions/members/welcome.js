@@ -50,7 +50,7 @@ export async function onRequestGet() {
         ready = sb.auth.getSession().then(function (r) {
           linkSession = r && r.data && r.data.session;
           if (linkSession) {
-            document.getElementById("welcomeLede").textContent = "Set a password for " + linkSession.user.email + ", then open the members desks: ProbaLab, John's Desk, NFL Totals and Sniper Lays.";
+            document.getElementById("welcomeLede").textContent = "Set a password for " + linkSession.user.email + ", then open the members desks: ProbaLab, John's Desk, Sniper and NFL Totals (Beta).";
             if (history.replaceState) history.replaceState(null, "", location.pathname); // drop the tokens from the address bar
           } else {
             m.innerHTML = EXPIRED.replace("members page", '<a href="/members#memberSignIn">members page</a>');

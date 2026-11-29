@@ -792,7 +792,17 @@
         .replace(/\s*Record starts [^.]*\./gi, "").trim();
       rules.textContent = aboutText;
     }
-    const title = $("deskTitle"); if (title) title.textContent = tipster.name;
+    const title = $("deskTitle");
+    if (title) {
+      title.textContent = tipster.name;
+      // NFL Totals is a beta desk (unders only, early sample): keep the header's Beta badge.
+      if (tipsterId === "nfl-weather") {
+        const b = document.createElement("span");
+        b.className = "badge taken";
+        b.textContent = "Beta";
+        title.append(" ", b);
+      }
+    }
     const onote = $("openNote"); if (onote) onote.textContent = tipster.openNote;
     renderAttention();
     renderSummary();

@@ -4,11 +4,13 @@ export function tipsDeskBody(tipsterId = "john") {
   const known = { john: "John's Tips", sniper: "Closing Line Sniper", probalab: "ProbaLab", "nfl-weather": "NFL Totals", "nfl-totals": "NFL Totals", "nba-price-gap": "NBA Price Gap", "nhl-value": "NHL Value" };
   const safe = known[id] ? id : "john";
   const title = known[safe];
+  // NFL Totals is a beta desk (unders only, early sample): flag it on the desk header like its lobby card.
+  const betaBadge = safe === "nfl-weather" || safe === "nfl-totals" ? ' <span class="badge taken">Beta</span>' : "";
   return `
   <div class="tips-app" data-tipster="${safe}">
     <p class="eyebrow">// private · members · units only</p>
     <p class="crumbs tips-back"><a href="/members">← All tipsters</a></p>
-    <h1 id="deskTitle">${title}</h1>
+    <h1 id="deskTitle">${title}${betaBadge}</h1>
     <p class="note" id="deskPitch"></p>
     <p class="note">Units only. Bankroll never shown.</p>
 

@@ -91,7 +91,7 @@
         id: "sniper",
         name: "Closing Line Sniper",
         focus: "",
-        pitch: "Fewer shots. When the market agrees, the Sniper takes aim with crosshair focus on strong closing-line value (CLV).",
+        pitch: "Flat 1u head-to-head value backs: 65%+ model chance in NBA, NFL & NHL, with at least a 3-point model edge.",
         footnote: "Every tip that was sent counts, including ones John did not take.",
         href: "/members/tips/sniper",
         stats: sniper,
@@ -100,19 +100,21 @@
         id: "probalab",
         name: "ProbaLab",
         focus: "NBA · NFL · NHL · EPL",
-        pitch: "Tips the site's green and super picks (about 65%+) across NBA, NFL, NHL and EPL.",
-        footnote: "Every green and super site pick counts, at the site's fair price.",
+        pitch: "Tips the site's green and Best value picks (about 65%+) across NBA, NFL, NHL and EPL.",
+        footnote: "Every green and Best value site pick counts, at the site's fair price.",
         href: "/members/tips/probalab",
         stats: probalab,
       })
       + liveCard({
         id: "nfl-weather",
         name: "NFL Totals",
-        focus: "NFL totals · overs and unders",
-        pitch: "NFL game totals — overs and unders, mostly unders. Flat 1u.",
+        focus: "NFL totals · Unders only · early sample",
+        pitch: "NFL game totals, unders only. A beta desk on an early, small sample. Flat 1u.",
         footnote: "Every totals tip counts, flat 1 unit.",
         href: "/members/tips/nfl-weather",
         stats: weather,
+        badge: "Beta",
+        badgeClass: "taken",
       })
       + propsCard();
     if (isOwner) {
