@@ -553,7 +553,7 @@ export async function setMemberAccess(env, { email, grant }) {
     env,
     "POST",
     "/rest/v1/member_allowlist",
-    { email: e, role },
+    { email: e, role, active: true }, // re-activates a row a Whop deactivation left inactive
     { prefer: "resolution=merge-duplicates,return=minimal" },
   );
   await ensureAuthUser(env, e);
