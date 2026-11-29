@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-29T06:13:39Z",
+  "generated_utc": "2026-11-29T07:57:47Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [],
   "games": [
@@ -99,8 +99,8 @@
       "away": "NYJ",
       "home": "MIA",
       "start_utc": "2026-11-29T18:00:00Z",
-      "market_home": 0.3154,
-      "market_away": 0.6846
+      "market_home": 0.3104,
+      "market_away": 0.6896
     },
     {
       "sport": "nfl",
