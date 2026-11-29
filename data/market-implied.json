@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-29T14:52:56Z",
+  "generated_utc": "2026-11-29T18:26:29Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [],
   "games": [
@@ -99,8 +99,8 @@
       "away": "NO",
       "home": "CIN",
       "start_utc": "2026-11-29T18:00:00Z",
-      "market_home": 0.8033,
-      "market_away": 0.1967
+      "market_home": 0.8016,
+      "market_away": 0.1984
     },
     {
       "sport": "nfl",
@@ -126,8 +126,8 @@
       "away": "ATL",
       "home": "MIN",
       "start_utc": "2026-11-29T18:00:00Z",
-      "market_home": 0.7308,
-      "market_away": 0.2692
+      "market_home": 0.7286,
+      "market_away": 0.2714
     },
     {
       "sport": "nfl",
@@ -144,8 +144,8 @@
       "away": "BAL",
       "home": "HOU",
       "start_utc": "2026-11-29T18:00:00Z",
-      "market_home": 0.7193,
-      "market_away": 0.2807
+      "market_home": 0.7199,
+      "market_away": 0.2801
     },
     {
       "sport": "nfl",
