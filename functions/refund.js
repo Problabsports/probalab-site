@@ -13,10 +13,10 @@ export function onRequestGet() {
 <section class="panel prose">
   <h2>How billing works</h2>
   <ul>
-    <li>Subscriptions are priced in US dollars. Checkout and recurring billing are processed by Whop. We do not store full card numbers.</li>
-    <li>The founding price of US$24/month or US$240/year is for the first 10 members and stays locked for as long as that subscription remains active.</li>
-    <li>After those 10 founding subscriptions, new members are offered the standard prices of US$39/month or US$390/year.</li>
-    <li>If a founding member cancels and later rejoins after the founding offer has closed, the standard price applies.</li>
+    <li>Checkout and recurring billing are processed by Whop. We do not store full card numbers.</li>
+    <li>Current subscription pricing and billing currency are always displayed clearly at Whop checkout before you purchase.</li>
+    <li>The All-Access Founding Pass is $29/month, locked in for as long as your subscription stays active.</li>
+    <li>If you cancel and rejoin later, the price shown at Whop checkout at that time applies.</li>
   </ul>
 </section>
 <section class="panel prose">

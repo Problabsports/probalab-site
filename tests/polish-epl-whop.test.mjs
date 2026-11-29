@@ -70,4 +70,13 @@ const refund = await (await refundGet()).text();
 assert.match(refund, /Checkout and recurring billing are processed by Whop\./);
 assert.ok(refund.includes(`<a ${WHOP_LINK} data-billing="whop">Whop</a>`) && !/Stripe/.test(refund), "refund page → Whop");
 
+// ---------------------------------------------------------------- 4. Pricing on Terms / Refunds = live Founding Pass
+const OLD_TIERS = /US\$(24|240|39|390)\b|\$(24|240|39|390)\/(month|year)/;
+const CHECKOUT = "Current subscription pricing and billing currency are always displayed clearly at Whop checkout before you purchase.";
+for (const [name, txt] of [["terms", terms], ["refund", refund]]) {
+  assert.ok(!OLD_TIERS.test(txt), `${name}: old Stripe-era price tiers removed`);
+  assert.ok(txt.includes("$29/month, locked in for as long as your subscription stays active"), `${name}: live Founding Pass price`);
+  assert.ok(txt.includes(CHECKOUT), `${name}: pricing and currency shown at Whop checkout`);
+}
+
 console.log("polish-epl-whop.test.mjs ok");
