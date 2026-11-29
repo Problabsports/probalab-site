@@ -127,7 +127,7 @@ assert.ok(nbaH.includes('class="pp-sports') && !nbaH.includes("Best other"), "NB
 // ---- nav and empty-board text
 // 29 Nov 2026: props are paused, so no nav (generated or static) links to any /props page.
 assert.ok(!NAV_SPORTS.some(([h]) => h.startsWith("/props")));
-assert.deepEqual(NAV_SPORTS.map(([h]) => h), ["/nba", "/nfl", "/nhl", "/epl"]);
+assert.deepEqual(NAV_SPORTS.map(([h]) => h), ["/nba", "/nfl", "/nhl"]);
 for (const f of ["index.html", "404.html", "contact.html", "privacy.html", "terms.html"]) {
   const s = fs.readFileSync(new URL("../" + f, import.meta.url), "utf8");
   assert.ok(!s.includes('href="/props'), f + ": no /props nav links");

@@ -4,7 +4,7 @@ import { NHL_TEAMS } from "./_shared/teams.js";
 import { getInjuries, gameInjuriesHtml, INJ_CSS } from "./_shared/injuries.js";
 
 const asset = (ctx, p, d) => ctx.env.ASSETS.fetch(new URL(p, ctx.request.url)).then((r) => (r.ok ? r.json() : d)).catch(() => d);
-const SPORTS = [["nba", "NBA"], ["nfl", "NFL"], ["nhl", "NHL"], ["epl", "Premier League"]];
+const SPORTS = [["nba", "NBA"], ["nfl", "NFL"], ["nhl", "NHL"]]; // EPL hidden 29 Nov 2026
 const fmt = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 
 async function upcoming(ctx, sport) {

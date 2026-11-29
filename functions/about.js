@@ -38,7 +38,7 @@ export async function onRequestGet(ctx) {
 <section class="panel prose"><h2>How we check ourselves</h2>
 <p>Our <a href="/results">results page</a> shows every finished game. We also track calibration: if the model says 70%, those picks should win about 70% of the time. Past-season tests, kept separate from the live record, are on the <a href="/backtest">backtest page</a>. The method is explained on <a href="/how-it-works">How it works</a>.</p></section>
 <section class="panel prose"><h2>What we cover</h2>
-<p>NBA is our main focus, and every game is on the site with its own page. We also publish NFL, NHL, Premier League, Championship and tennis predictions.</p>
+<p>NBA is our main focus, and every game is on the site with its own page. We also publish NFL and NHL predictions.</p>
 <p>ProbaLab is free to use and is supported by advertising.</p></section>
 <section class="panel prose reading"><h2>Further reading</h2><ul>
 ${BOOKS.map(([t, a, u, b]) => `<li><a href="${esc(u)}" rel="sponsored nofollow noopener" target="_blank">${esc(t)}</a>, ${esc(a)} (paid link). ${esc(b)}</li>`).join("\n")}

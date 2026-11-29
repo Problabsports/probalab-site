@@ -1,9 +1,10 @@
-// /teams: every NBA, NFL, NHL and EPL team with its logo, linking to its team page.
+// /teams: every NBA, NFL and NHL team with its logo, linking to its team page.
 import { getFeed, gamesOf, shell, html, esc, NBA_TEAMS } from "./_shared/site.js";
 import { listTeams, teamPath, teamLogoHtml, nhlDataFromFiles, eplDataFromFiles, NHL_TEAMS } from "./_shared/teams.js";
 
 const asset = (ctx, p, d) => ctx.env.ASSETS.fetch(new URL(p, ctx.request.url)).then((r) => (r.ok ? r.json() : d)).catch(() => d);
-const SPORTS = [["nba", "NBA"], ["nfl", "NFL"], ["nhl", "NHL"], ["epl", "Premier League"]];
+// EPL teams hidden 29 Nov 2026 (/epl* redirects home); teamsFor() still handles "epl" for a return.
+const SPORTS = [["nba", "NBA"], ["nfl", "NFL"], ["nhl", "NHL"]];
 
 async function teamsFor(ctx, sport) {
   try {
@@ -37,6 +38,6 @@ export async function onRequestGet(ctx) {
   <p>Pick a team for its season results, recent form, stats, injuries and ProbaLab's predictions.</p>
   <p class="links">${SPORTS.map(([s, S]) => `<a href="#${s}">${esc(S)}</a>`).join(" · ")}</p>
   ${sections}`;
-  return html(shell({ title: "Teams: NBA, NFL, NHL and Premier League | ProbaLab", description: "Every NBA, NFL, NHL and Premier League team with season results, form and ProbaLab predictions.", path: "/teams", body }));
+  return html(shell({ title: "Teams: NBA, NFL and NHL | ProbaLab", description: "Every NBA, NFL and NHL team with season results, form and ProbaLab predictions.", path: "/teams", body }));
 }
 export const onRequestHead = async (ctx) => { const r = await onRequestGet(ctx); return new Response(null, { status: r.status, headers: r.headers }); };

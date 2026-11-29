@@ -1,5 +1,5 @@
 // Paused sports (2026-11-28): Championship and tennis are off on the backend while we focus on NBA, NFL and NHL
-// (Premier League in beta). /championship and /tennis show this notice (noindex) instead of stale picks.
+// Not routed since 29 Nov 2026 (/championship*, /tennis* and /epl* redirect home); kept for a sport's return.
 // /<sport>/results and /<sport>/record(.csv) still redirect to that sport's past results (handled before this).
 import { shell, esc } from "./site.js";
 
@@ -11,10 +11,10 @@ export function pausedSportPage(ctx, sport) {
   <p class="eyebrow">// paused</p>
   <h1>${esc(name)} predictions are paused</h1>
   <section class="panel paused-notice">
-    <p>We're focusing on <b>NBA, NFL and NHL</b> right now, with the Premier League in beta. ${esc(name)} picks are paused, so there are no new ${esc(name)} predictions on this page.</p>
+    <p>We're focusing on <b>NBA, NFL and NHL</b> right now. ${esc(name)} picks are paused, so there are no new ${esc(name)} predictions on this page.</p>
     <p>Every ${esc(name)} pick we posted stays on the record, wins and losses included.</p>
     <p class="cta"><a class="btn primary" href="/results?sport=${esc(sport)}&amp;light=all">Past ${esc(name)} results →</a> <a class="btn primary" href="/today">Today's games →</a></p>
-    <p class="small"><a href="/nba">NBA</a> · <a href="/nfl">NFL</a> · <a href="/nhl">NHL</a> · <a href="/epl">Premier League (beta)</a></p>
+    <p class="small"><a href="/nba">NBA</a> · <a href="/nfl">NFL</a> · <a href="/nhl">NHL</a></p>
   </section>`;
   return new Response(shell({
     title: `${name} Predictions Paused | ProbaLab`,

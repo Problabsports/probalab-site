@@ -6,9 +6,9 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const sportName = (s) => ({ nba: "NBA", nfl: "NFL", nhl: "NHL", epl: "Premier League", championship: "Championship", tennis: "Tennis" }[s] ?? String(s).toUpperCase());
 
 export const FILTER_SPORTS = ["nba", "nfl", "nhl", "epl", "championship", "tennis"];
-// Sport pills shown on the boards (29 Nov 2026): core sports plus EPL (beta). Championship and tennis are paused, so
-// they get no pill; ?sport=championship|tennis is still accepted (FILTER_SPORTS) so old record links keep working.
-export const PAUSED_FILTER_SPORTS = new Set(["championship", "tennis"]);
+// Sport pills shown on the boards (29 Nov 2026): NBA, NFL and NHL only. EPL, Championship and tennis are hidden, so
+// they get no pill; ?sport=epl|championship|tennis is still accepted (FILTER_SPORTS) so old record links keep working.
+export const PAUSED_FILTER_SPORTS = new Set(["epl", "championship", "tennis"]);
 export const PILL_SPORTS = FILTER_SPORTS.filter((s) => !PAUSED_FILTER_SPORTS.has(s));
 export const FILTER_LIGHTS = ["green", "all", "super", "orange", "red"];
 

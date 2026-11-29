@@ -149,7 +149,7 @@ const HOW_TO = `<section class="panel howto compact" id="how-to-read">
   <p class="legend-line" aria-label="How to read this">${chip("GREEN")} ${scaleText("nba").GREEN} · ${chip("SUPER")} NBA, below the green range · <span class="bv-tag">Best value</span> tag on a green pick: the price also beats our fair price · ${chip("ORANGE")} lean · ${chip("RED")} coin flip · <span class="injury-watch-label">⚠️ Injury watch</span> key players uncertain / may miss or play fewer minutes. <a href="/lights">How to read the lights →</a></p>
 </section>`;
 
-export const PAUSED_TODAY = new Set(["championship", "tennis"]);
+export const PAUSED_TODAY = new Set(["epl", "championship", "tennis"]); // EPL hidden 29 Nov 2026
 
 export async function onRequestGet(ctx) {
   const now = Date.now();
@@ -431,8 +431,8 @@ export async function onRequestGet(ctx) {
   <p class="note">Probabilities come from ProbaLab's own model. They are for entertainment, not advice.</p>`;
 
   return html(shell({
-    title: "Today's Predictions: NBA, NFL, NHL & EPL | ProbaLab",
-    description: "Win chances, fair prices and value % for every NBA, NFL and NHL game, plus the Premier League (beta), starting in the next 24 hours.",
+    title: "Today's Predictions: NBA, NFL & NHL | ProbaLab",
+    description: "Win chances, fair prices and value % for every NBA, NFL and NHL game starting in the next 24 hours.",
     path: "/today",
     body,
   }), 200, todayCachePlan(ctx.request.url).ttl); // default view: short shared cache; a filtered view: no-cache, always fresh
