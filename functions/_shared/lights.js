@@ -10,3 +10,9 @@ export const {
   rangeText, scaleText, keyText, greenSummary, orangeSummary, bestValueSports, bestValueMinP, bestValueText,
   propsText, isTip, pctText, shown, chanceText,
 } = L;
+
+// Sports named in public light-key copy (29 Nov 2026): core sports plus EPL (beta). Championship and tennis are paused,
+// so their cut-offs stay in lights.json (historical grading) but are not shown. Same list as phone-core.js KEY_SPORTS.
+export const KEY_SPORTS = ["nba", "nfl", "nhl", "epl"];
+export const keyGreenSummary = () => greenSummary({ sports: KEY_SPORTS });
+export const keyOrangeSummary = () => orangeSummary({ sports: KEY_SPORTS });

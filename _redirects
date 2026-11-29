@@ -1,3 +1,9 @@
 # /how-it-works is the real methodology page (functions/how-it-works.js).
 # Keep the old lights alias only.
 /how-the-lights-work /lights 301
+
+# Paused sections (29 Nov 2026) are served by Pages Functions, and _redirects rules are not applied to Functions
+# routes, so their fallbacks to / live in code, not here:
+#   /props*          -> /  functions/props/_middleware.js (+ [[path]].js for /props and unknown paths)
+#   /tennis*         -> /  functions/tennis/[[path]].js        (/tennis/results and /record(.csv) still go to the record)
+#   /championship*   -> /  functions/championship/[[path]].js  (same)

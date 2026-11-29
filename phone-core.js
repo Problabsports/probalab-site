@@ -614,10 +614,11 @@
   }
 
   // ---------------------------------------------------------------- bottom tab bar
+  // 29 Nov 2026: player props are paused (/props* redirects home), so there is no Props tab, tile or match-view tab.
+  var PROPS_PAUSED = true;
   var TAB_BAR = [
     ["home", "/", "Home"],
     ["today", "/today", "Today"],
-    ["props", "/props/nba", "Props"],
     ["results", "/results", "Results"],
     ["members", "/members", "Members"],
   ];
@@ -636,9 +637,6 @@
   var HOME_TILES = [
     ["today", "/today", "Today's games", "Every game, next 24 hours"],
     ["tips", "/members/tips/probalab", "Tips", "Members tip desk"],
-    ["props", "/props/nba", "Props", "NBA player predictions"],
-    ["nflprops", "/props/nfl", "NFL props", "Prices and player form"],
-    ["nhlprops", "/props/nhl", "NHL props", "Prices and player form"],
     ["results", "/results", "Results", "Every pick, wins and losses"],
     ["tipsters", "/members", "Tipsters", "All members desks"],
     ["account", "/members/billing", "Account", "Billing and sign-in"],
@@ -646,7 +644,7 @@
 
   return {
     PHONE_MQ: PHONE_MQ, LIGHT_LABEL: LIGHT_LABEL, BANNED: BANNED, SPORT_NAME: SPORT_NAME,
-    MATCH_TABS: MATCH_TABS, TAB_BAR: TAB_BAR, HOME_TILES: HOME_TILES,
+    MATCH_TABS: MATCH_TABS, TAB_BAR: TAB_BAR, HOME_TILES: HOME_TILES, PROPS_PAUSED: PROPS_PAUSED,
     esc: esc, lightOf: lightOf, lightRank: lightRank, isGreen: isGreen, sortGreenFirst: sortGreenFirst, topGreens: topGreens,
     splitPick: splitPick, splitMatch: splitMatch, gameIdFromHref: gameIdFromHref, matchHref: matchHref, rowFromParts: rowFromParts,
     gaugeSvg: gaugeSvg, lightChip: lightChip, cardHtml: cardHtml, classifyPanel: classifyPanel,

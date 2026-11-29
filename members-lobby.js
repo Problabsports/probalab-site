@@ -55,7 +55,10 @@
   }
 
   // Player Props card: same card style as the desks, but no W–L or units (projections, not tips).
+  // 29 Nov 2026: props are paused (/props* redirects home), so the card is hidden. Set false to bring it back.
+  const PROPS_PAUSED = true;
   function propsCard() {
+    if (PROPS_PAUSED) return "";
     return '<a class="tipster-card live props-card" href="/props/nba">'
       + '<div class="tipster-card-top"><h2>Player Props</h2><span class="badge taken">New</span></div>'
       + '<p class="tipster-focus">NBA</p>'

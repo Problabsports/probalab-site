@@ -451,7 +451,9 @@ export function redirectToResults(ctx, { sport, csv = false } = {}) {
 }
 
 function filterNav(filters) {
-  const sportLinks = [["all", "All sports"], ...SPORT_ORDER.map((s) => [s, sportName(s)])]
+  // Paused sports (Championship, tennis) keep their rows and count in All sports, but get no filter link unless
+  // already selected (29 Nov 2026). ?sport=championship|tennis still works for old record links.
+  const sportLinks = [["all", "All sports"], ...SPORT_ORDER.filter((s) => !PAUSED_LINKLESS.has(s) || filters.sport === s).map((s) => [s, sportName(s)])]
     .map(([id, label]) => {
       const href = resultsHref({ sport: id, light: filters.light });
       const on = filters.sport === id;
@@ -509,7 +511,7 @@ function resultsGrowthChart(allRows, filters) {
     .slice()
     .sort((a, b) => String(a.start_utc).localeCompare(String(b.start_utc)));
   const withPrice = greens.filter((g) => g.posted_price != null && Number(g.posted_price) > 1);
-  const pills = ["all", ...SPORT_ORDER.filter((s) => sportsPresent.has(s))].map((id) => {
+  const pills = ["all", ...SPORT_ORDER.filter((s) => sportsPresent.has(s) && (!PAUSED_LINKLESS.has(s) || sport === s))].map((id) => {
     const on = sport === id;
     const href = resultsHref({ sport: id, light: filters.light || "green" }) + "#growth";
     const label = id === "all" ? "All" : (id === "championship" ? "Champ" : id === "epl" ? "EPL" : id.toUpperCase());
@@ -724,7 +726,7 @@ export function renderResultsPage(views, filters = { sport: "all", light: "green
   const gPhrase = gAll.n ? `${gAll.w} of ${gAll.n} green picks` : "green results across every sport";
   return shell({
     title: "Results | ProbaLab",
-    description: `ProbaLab results across NBA, NFL, NHL, Premier League, Championship and tennis, with green first: ${gPhrase}. Every finished pick stays on the record.`,
+    description: `ProbaLab results for the NBA, NFL and NHL, plus the Premier League (beta), with green first: ${gPhrase}. Every finished pick stays on the record.`,
     path: "/results",
     body,
     jsonld: { "@context": "https://schema.org", "@type": "WebPage", name: "ProbaLab results", url: `${ORIGIN}/results` },
@@ -806,23 +808,14 @@ export function renderLightsPage() {
     <p>In a 2025–26 test of 162 Best value games, the picks won 63% and beat the closing price by about +0.7%. Staking return was about break-even.</p>
   </section>
 
-  <section class="panel"><h2>Premier League and Championship</h2>
+  <section class="panel"><h2>Premier League (beta)</h2>
     <div class="lights">
       <div><span>${chip("GREEN")}</span><p>${T("epl").GREEN}. A genuine favourite in a three-way market.</p></div>
       <div><span>${chip("ORANGE")}</span><p>A lean, ${T("epl").ORANGE}.</p></div>
       <div><span>${chip("RED")}</span><p>${T("epl").RED[0].toUpperCase()}${T("epl").RED.slice(1)}. The match is open, and a draw is a real third result.</p></div>
     </div>
-    <p>Green starts at ${P(C("epl").green_min)}% because a draw is possible. In the Premier League and the Championship the model publishes three chances — home, draw and away — and the pick is the most likely of those three. A 55% side in that setting is already clearer than a 55% side in the NBA.</p>
-    <p>Premier League lights apply only to matches kicking off from <b>23 October 2026, 23:42 UTC</b>. Earlier Premier League picks stay on the record without a light; we do not go back and re-colour them. Championship picks have been lit from the first live round.</p>
-  </section>
-
-  <section class="panel"><h2>Tennis</h2>
-    <div class="lights">
-      <div><span>${chip("GREEN")}</span><p>${T("tennis").GREEN}. A clear favourite.</p></div>
-      <div><span>${chip("ORANGE")}</span><p>A lean, ${T("tennis").ORANGE}.</p></div>
-      <div><span>${chip("RED")}</span><p>${T("tennis").RED[0].toUpperCase()}${T("tennis").RED.slice(1)}. In tennis that really does mean a close match: favourites win often, so the bar for a top pick is higher.</p></div>
-    </div>
-    <p>There is no draw in a completed singles match. Favourites also win more often than in team sports, so green starts at ${P(C("tennis").green_min)}% and a red light is a genuinely tight call rather than a coin-flip team game.</p>
+    <p>Green starts at ${P(C("epl").green_min)}% because a draw is possible. In the Premier League the model publishes three chances — home, draw and away — and the pick is the most likely of those three. A 55% side in that setting is already clearer than a 55% side in the NBA.</p>
+    <p>Premier League lights apply only to matches kicking off from <b>23 October 2026, 23:42 UTC</b>. Earlier Premier League picks stay on the record without a light; we do not go back and re-colour them.</p>
   </section>
 
   <section class="panel"><h2>What a light is not</h2>
@@ -835,7 +828,7 @@ export function renderLightsPage() {
   </section>`;
   return shell({
     title: "How the Lights Work | ProbaLab",
-    description: "Why ProbaLab's green, orange and red lights use different cut-offs on the NBA, NFL and NHL, in the Premier League and Championship, and in tennis.",
+    description: "Why ProbaLab's green, orange and red lights use different cut-offs on the NBA, NFL and NHL, and in the Premier League (beta).",
     path: "/lights",
     body,
     jsonld: { "@context": "https://schema.org", "@type": "WebPage", name: "How the lights work", url: `${ORIGIN}/lights` },

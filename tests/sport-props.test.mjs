@@ -125,10 +125,13 @@ const nbaH = main(await (await nbaPage(ctx("https://x.test/props/nba", "nba"))).
 assert.ok(nbaH.includes('class="pp-sports') && !nbaH.includes("Best other"), "NBA: sport switch; no empty price columns while the NBA board has no prices");
 
 // ---- nav and empty-board text
-assert.ok(NAV_SPORTS.some(([h]) => h === "/props/nfl") && NAV_SPORTS.some(([h]) => h === "/props/nhl"));
+// 29 Nov 2026: props are paused, so no nav (generated or static) links to any /props page.
+assert.ok(!NAV_SPORTS.some(([h]) => h.startsWith("/props")));
+assert.deepEqual(NAV_SPORTS.map(([h]) => h), ["/nba", "/nfl", "/nhl", "/epl"]);
 for (const f of ["index.html", "404.html", "contact.html", "privacy.html", "terms.html"]) {
   const s = fs.readFileSync(new URL("../" + f, import.meta.url), "utf8");
-  assert.ok(s.includes('href="/props/nfl"') && s.includes('href="/props/nhl"'), f);
+  assert.ok(!s.includes('href="/props'), f + ": no /props nav links");
+  assert.ok(!/role="menuitem"[^>]*>X · @probalabsports/.test(s) && !s.includes('href="https://x.com/probalabsports" role="menuitem"'), f + ": no X menu item");
 }
 assert.ok(renderSportBoard("nhl", { games: [] }).includes(SPORTS.nhl.empty));
 console.log("sport-props tests passed");

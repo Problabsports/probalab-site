@@ -400,7 +400,7 @@
 
     // 3. Props tab: NBA games only, predictions only (loaded when first opened)
     var awayName = g ? g.away_name : "", homeName = g ? g.home_name : "";
-    if (sport === "nba" && g && g.status !== "post") {
+    if (!P.PROPS_PAUSED && sport === "nba" && g && g.status !== "post") {
       var pane = document.createElement("div");
       pane.className = "pf-props-pane pf-only";
       pane.setAttribute("data-pf-tab", "props");

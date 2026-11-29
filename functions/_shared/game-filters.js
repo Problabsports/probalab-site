@@ -6,6 +6,10 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const sportName = (s) => ({ nba: "NBA", nfl: "NFL", nhl: "NHL", epl: "Premier League", championship: "Championship", tennis: "Tennis" }[s] ?? String(s).toUpperCase());
 
 export const FILTER_SPORTS = ["nba", "nfl", "nhl", "epl", "championship", "tennis"];
+// Sport pills shown on the boards (29 Nov 2026): core sports plus EPL (beta). Championship and tennis are paused, so
+// they get no pill; ?sport=championship|tennis is still accepted (FILTER_SPORTS) so old record links keep working.
+export const PAUSED_FILTER_SPORTS = new Set(["championship", "tennis"]);
+export const PILL_SPORTS = FILTER_SPORTS.filter((s) => !PAUSED_FILTER_SPORTS.has(s));
 export const FILTER_LIGHTS = ["green", "all", "super", "orange", "red"];
 
 export const isGreenLight = (l) => l === "GREEN" || l === "SUPER";
@@ -105,9 +109,10 @@ export function greenFilterNote(sport) {
 
 /** availableSports: iterable of sport ids present in the current page data. sport: the page's sport (else filters.sport). */
 export function renderFilterBar(filters, { basePath = "/today", availableSports = null, showSport = true, showSuper = true, sport = null } = {}) {
+  const pill = (s) => !PAUSED_FILTER_SPORTS.has(s) || filters.sport === s;
   const sports = ["all", ...(availableSports
-    ? FILTER_SPORTS.filter((s) => availableSports.has(s) || availableSports.has(s.toUpperCase()))
-    : FILTER_SPORTS)];
+    ? FILTER_SPORTS.filter((s) => pill(s) && (availableSports.has(s) || availableSports.has(s.toUpperCase())))
+    : FILTER_SPORTS.filter(pill))];
   const sportNav = showSport
     ? `<nav class="game-filters sports" aria-label="Filter by sport">${sports.map((id) => {
         const href = gameFilterHref(basePath, { sport: id, light: filters.light });

@@ -283,7 +283,8 @@ assert.match(r.headers.get("cache-control"), /s-maxage=60/);
 const h = await r.text();
 assert.ok(h.includes("Every settled player prop, updated daily"));
 assert.ok(h.includes("Player B") && !h.includes("Open One"));
-assert.ok(h.includes('<a href="/props/results" aria-current="page">Props Results</a>'));
+// 29 Nov 2026: props are paused; the page code stays (tested here) but the nav no longer links to it.
+assert.ok(!h.includes('href="/props/results"'), "no Props Results nav link while props are paused");
 assert.ok(h.includes('<script type="module" src="/props-results.js"></script>'));
 assert.ok(!seen.some((u) => u.includes("nba-props")), "today's board snapshot is never read");
 // copy rules (this page's own copy, not the shared footer): no method, units or money talk
@@ -303,8 +304,8 @@ assert.ok(empty.includes(EMPTY_TEXT));
 assert.ok(!empty.includes("/props-results.js"));
 
 // nav + /props/nba link
-const i = NAV_LINKS.findIndex(([href]) => href === "/results");
-assert.deepEqual(NAV_LINKS[i + 1], ["/props/results", "Props Results"]);
+// 29 Nov 2026: props paused; Props Results is out of the nav (the page's own cross-links stay in the paused code).
+assert.ok(!NAV_LINKS.some(([href]) => href === "/props/results"));
 const nh = await (await nbaPage(ctx("/props/nba"))).text();
 assert.ok(nh.includes('<a href="/props/results">See props results →</a>'));
 
