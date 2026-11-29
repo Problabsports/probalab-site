@@ -9,7 +9,8 @@ import { LIGHTS as LIGHTS_CFG, gameLight, shownLight, scaleText, sportCfg, gameS
 export const EPL_LIGHTS_FROM = LIGHTS_CFG.games.epl.lights_from; // lights.json: EPL matches before this have no light
 
 // Paused sports keep their rows on /results but without a link (their pages show a paused notice).
-const PAUSED_LINKLESS = new Set(["championship", "tennis"]);
+// EPL joined them on 29 Nov 2026 (site is NBA, NFL and NHL only; /epl* redirects home).
+const PAUSED_LINKLESS = new Set(["epl", "championship", "tennis"]);
 export const SPORT_ORDER = ["nba", "nfl", "nhl", "epl", "championship", "tennis"];
 
 const NHLN = { ANA: "Anaheim Ducks", BOS: "Boston Bruins", BUF: "Buffalo Sabres", CGY: "Calgary Flames", CAR: "Carolina Hurricanes", CHI: "Chicago Blackhawks", COL: "Colorado Avalanche", CBJ: "Columbus Blue Jackets", DAL: "Dallas Stars", DET: "Detroit Red Wings", EDM: "Edmonton Oilers", FLA: "Florida Panthers", LAK: "Los Angeles Kings", MIN: "Minnesota Wild", MTL: "Montréal Canadiens", NSH: "Nashville Predators", NJD: "New Jersey Devils", NYI: "New York Islanders", NYR: "New York Rangers", OTT: "Ottawa Senators", PHI: "Philadelphia Flyers", PIT: "Pittsburgh Penguins", SJS: "San Jose Sharks", SEA: "Seattle Kraken", STL: "St. Louis Blues", TBL: "Tampa Bay Lightning", TOR: "Toronto Maple Leafs", UTA: "Utah Mammoth", VAN: "Vancouver Canucks", VGK: "Vegas Golden Knights", WSH: "Washington Capitals", WPG: "Winnipeg Jets" };
@@ -353,7 +354,7 @@ export function clvProofPanel(views) {
     <p>Every pick is <b>timestamped before the start</b> with the price available at that moment, then frozen. At the start we record the market's <b>closing price</b> for the same side. The gap between the two is the pick's closing line value (CLV): positive means the market moved toward our pick after we posted it, negative means it moved away. Each pick's figure is in the table below and in the CSV, good or bad.</p>
     ${lines ? `<ul class="proof-list">${lines}</ul>` : ""}
     <div class="proof-defs">
-      <p>${chip("GREEN")} <b>Green</b> is about confidence: our model gives the pick a <b>${esc(scaleText("nba").GREEN)}</b> win chance (NBA, NFL and NHL; the Premier League uses its own cut-off). These are the model's stronger calls.</p>
+      <p>${chip("GREEN")} <b>Green</b> is about confidence: our model gives the pick a <b>${esc(scaleText("nba").GREEN)}</b> win chance (NBA, NFL and NHL). These are the model's stronger calls.</p>
       <p>${chip("SUPER")} <b>${esc(labelLong("SUPER"))}</b> is about price, NBA only: the best available price is longer than our fair price (1 ÷ our win chance), so the bet is +EV against our number. It is a value flag, not a stronger green, and a green pick can carry the tag too.</p>
     </div>
   </section>`;
@@ -726,7 +727,7 @@ export function renderResultsPage(views, filters = { sport: "all", light: "green
   const gPhrase = gAll.n ? `${gAll.w} of ${gAll.n} green picks` : "green results across every sport";
   return shell({
     title: "Results | ProbaLab",
-    description: `ProbaLab results for the NBA, NFL and NHL, plus the Premier League (beta), with green first: ${gPhrase}. Every finished pick stays on the record.`,
+    description: `ProbaLab results for the NBA, NFL and NHL, with green first: ${gPhrase}. Every finished pick stays on the record.`,
     path: "/results",
     body,
     jsonld: { "@context": "https://schema.org", "@type": "WebPage", name: "ProbaLab results", url: `${ORIGIN}/results` },
@@ -794,7 +795,7 @@ export function renderLightsPage() {
   const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span>How the lights work</span></nav>
   <p class="eyebrow">// lights · by sport</p>
   <h1>How the lights work</h1>
-  <p>Every pick gets a coloured light so you can see, at a glance, how strongly the model rates its own call. The cut-offs are not the same in every sport, and that is deliberate. A 55% call in a two-way sport (one team or the other wins) is only a lean. In a three-way football match, with a draw on the table, 55% is already a strong favourite.</p>
+  <p>Every pick gets a coloured light so you can see, at a glance, how strongly the model rates its own call. The NBA, NFL and NHL are two-way sports (one team or the other wins), so they share one confidence scale: a 55% call is only a lean, and green starts at ${P(C("nba").green_min)}%.</p>
   <p>We do not move these cut-offs to chase a short run of results. A light tells you how confident the model was at the time, on that sport's own scale.</p>
 
   <section class="panel"><h2>NBA, NFL and NHL</h2>
@@ -808,16 +809,6 @@ export function renderLightsPage() {
     <p>In a 2025–26 test of 162 Best value games, the picks won 63% and beat the closing price by about +0.7%. Staking return was about break-even.</p>
   </section>
 
-  <section class="panel"><h2>Premier League (beta)</h2>
-    <div class="lights">
-      <div><span>${chip("GREEN")}</span><p>${T("epl").GREEN}. A genuine favourite in a three-way market.</p></div>
-      <div><span>${chip("ORANGE")}</span><p>A lean, ${T("epl").ORANGE}.</p></div>
-      <div><span>${chip("RED")}</span><p>${T("epl").RED[0].toUpperCase()}${T("epl").RED.slice(1)}. The match is open, and a draw is a real third result.</p></div>
-    </div>
-    <p>Green starts at ${P(C("epl").green_min)}% because a draw is possible. In the Premier League the model publishes three chances — home, draw and away — and the pick is the most likely of those three. A 55% side in that setting is already clearer than a 55% side in the NBA.</p>
-    <p>Premier League lights apply only to matches kicking off from <b>23 October 2026, 23:42 UTC</b>. Earlier Premier League picks stay on the record without a light; we do not go back and re-colour them.</p>
-  </section>
-
   <section class="panel"><h2>What a light is not</h2>
     <ul class="reading">
       <li>A light is not a staking plan, and the public record does not keep units.</li>
@@ -828,7 +819,7 @@ export function renderLightsPage() {
   </section>`;
   return shell({
     title: "How the Lights Work | ProbaLab",
-    description: "Why ProbaLab's green, orange and red lights use different cut-offs on the NBA, NFL and NHL, and in the Premier League (beta).",
+    description: "Why ProbaLab's green, orange and red lights work on the NBA, NFL and NHL: one confidence scale, plus the NBA Best value flag.",
     path: "/lights",
     body,
     jsonld: { "@context": "https://schema.org", "@type": "WebPage", name: "How the lights work", url: `${ORIGIN}/lights` },

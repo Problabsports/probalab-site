@@ -2,7 +2,7 @@
   "id": "/",
   "name": "ProbaLab",
   "short_name": "ProbaLab",
-  "description": "Win chances for every NBA, NFL, NHL, Premier League, Championship and tennis game, with every result on the record.",
+  "description": "Win chances for every NBA, NFL and NHL game, with every result on the record.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

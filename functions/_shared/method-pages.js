@@ -47,19 +47,16 @@ export function renderHowItWorksPage() {
     <h3>NHL</h3>
     <p>Team ratings come from official results and shots on goal. They move after each game, shrink a little toward average between seasons, and a back-to-back is a small penalty. Every game is priced from earlier dates’ results only. The pick is which team wins the game, including overtime and shootouts.</p>
 
-    <h3>Premier League</h3>
-    <p>The model keeps attack and defence ratings from results and shots on target, and starts newly promoted sides a little below average. It publishes three chances — home, draw and away — and the pick is the most likely of those three. The settings were chosen on 2021–22 and 2022–23; later seasons are a clean test, as the <a href="/backtest">backtest page</a> sets out.</p>
-
   </section>
 
   <section class="panel prose">
     <h2>How the lights work</h2>
     <p>Every pick gets a coloured light so you can see, at a glance, how strongly the model rates its own call. The cut-offs are not the same in every sport, and that is deliberate. We do not move them to chase a short run of results. The short page — <a href="/lights">How the lights work</a> — is the reference. In brief:</p>
     <div class="lights">
-      <div><span>${chip("GREEN")}</span><p>${keyGreenSummary()} (in football a draw is possible). An NBA green pick can also carry a small <span class="bv-tag">Best value</span> tag; it stays green.</p></div>
+      <div><span>${chip("GREEN")}</span><p>${keyGreenSummary()}. An NBA green pick can also carry a small <span class="bv-tag">Best value</span> tag; it stays green.</p></div>
       <div><span>${chip("SUPER")}</span><p>${labelLong("SUPER")}. NBA only, below the green range. A value flag, not a higher-confidence green.</p></div>
       <div><span>${chip("ORANGE")}</span><p>A lean: ${keyOrangeSummary()}.</p></div>
-      <div><span>${chip("RED")}</span><p>Below that. In a two-way sport this is close to a coin flip; in football a draw is a real third result.</p></div>
+      <div><span>${chip("RED")}</span><p>Below that: close to a coin flip.</p></div>
     </div>
     <p>Best value is different. An NBA pick only gets Best value when the model is at least ${Math.round(bestValueMinP() * 100)}% on the side, that chance is at least 3 points above the sharp market’s no-margin price, and the best Australian bookmaker price is at least 3% better than our fair price. Best value is an NBA pick where the bookmaker's price beats our fair price. Green comes first: if that pick is already in the green range it shows green with a Best value tag and counts in the green record, not the Best value record.</p>
     <p>If key players are listed as uncertain, a value pick is held back. It keeps its normal confidence light — so a 63% pick stays orange — and we add a note that it would have been Best value except for those injuries. We do not promote a held pick to Best value, because the Best value test knew the real line-ups.</p>
@@ -91,7 +88,7 @@ export function renderHowItWorksPage() {
 
   return shell({
     title: "How it works | ProbaLab",
-    description: "How ProbaLab’s models work in the NBA, NFL and NHL, plus the Premier League (beta); how the lights are set; and how picks are timestamped, frozen and graded.",
+    description: "How ProbaLab’s models work in the NBA, NFL and NHL; how the lights are set; and how picks are timestamped, frozen and graded.",
     path: "/how-it-works",
     body,
     jsonld: { "@context": "https://schema.org", "@type": "WebPage", name: "How it works", url: `${ORIGIN}/how-it-works`, description: "How ProbaLab’s prediction models, lights and public record work." },

@@ -469,7 +469,7 @@
   // ---------------------------------------------------------------- stacked lights key
   // Game scales: the live cut-offs from lights.json (same as /lights and record-pages.js). Props have their own scale.
   // Key shows live sports only (Championship and tennis are paused; their records keep their own cut-offs).
-  var KEY_SPORTS = ["nba", "nfl", "nhl", "epl"];
+  var KEY_SPORTS = ["nba", "nfl", "nhl"]; // EPL hidden 29 Nov 2026
   var GREEN_LINES = L.greenSummary({ short: true, sports: KEY_SPORTS });
   var GAME_SCALE = {};
   L.gameSports().forEach(function (s) { GAME_SCALE[s] = L.keyText(s); });
@@ -514,7 +514,7 @@
   }
 
   // ---------------------------------------------------------------- Today: sport chips with counts
-  var PAUSED_SPORTS = { championship: 1, tennis: 1 }; // backend paused 2026-11-28
+  var PAUSED_SPORTS = { epl: 1, championship: 1, tennis: 1 }; // Championship / tennis paused 2026-11-28; EPL hidden 2026-11-29
   var TODAY_SPORTS = [["nba", "NBA"], ["nfl", "NFL"], ["nhl", "NHL"], ["epl", "Premier League"], ["championship", "Championship"], ["tennis", "Tennis"]];
   /** Same rule as the server's light filter (functions/_shared/game-filters.js). l: a row ({light, bestValue}) or a
    *  light name. The Best value filter takes every Best value tag, green ones included. */

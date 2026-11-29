@@ -101,14 +101,15 @@ for (const f of ["functions/_shared/site.js", "functions/today.js", "functions/_
 
 // ---------------------------------------------------------------- pages show the config's text
 const lp = renderLightsPage();
-for (const s of ["nba", "epl"]) for (const t of Object.values(S.scaleText(s))) assert.ok(lp.includes(t[0].toUpperCase() + t.slice(1)) || lp.includes(t), `/lights shows ${s} ${t}`);
-// 29 Nov 2026: paused sports (Championship, tennis) keep their cut-offs in lights.json but are not shown in the key.
-assert.ok(!/<h2>Tennis<\/h2>|Championship/.test(lp), "/lights: no paused-sport cut-offs");
+for (const s of ["nba"]) for (const t of Object.values(S.scaleText(s))) assert.ok(lp.includes(t[0].toUpperCase() + t.slice(1)) || lp.includes(t), `/lights shows ${s} ${t}`);
+// 29 Nov 2026: hidden sports (EPL, Championship, tennis) keep their cut-offs in lights.json but are not shown in the key.
+assert.ok(!/<h2>Tennis<\/h2>|Championship|Premier League|three-way|draw/i.test(lp.replace(/Not affiliated with[^<]*/, "")), "/lights: no hidden-sport cut-offs (footer legal line aside)");
 assert.ok(lp.includes("at least 60% on the side"), "Best value minimum from lights.json");
 const hiw = renderHowItWorksPage();
-assert.ok(hiw.includes(S.orangeSummary({ sports: ["nba", "nfl", "nhl", "epl"] })));
-assert.ok(!/Championship|tennis/i.test(hiw.replace(/<a [^>]*>[^<]*<\/a>/g, "")), "how-it-works: core sports + EPL only");
+assert.ok(hiw.includes(S.orangeSummary({ sports: ["nba", "nfl", "nhl"] })));
+assert.ok(!/Championship|tennis|Premier League|football|draw/i.test(hiw.replace(/<a [^>]*>[^<]*<\/a>/g, "").replace(/Not affiliated with[^<]*/, "")), "how-it-works: NBA, NFL and NHL only");
 assert.equal(S.greenSummary({ sports: ["nba", "nfl", "nhl", "epl"] }), "65%+ in the NBA, NFL and NHL; 55%+ in the Premier League");
+assert.equal(S.greenSummary({ sports: ["nba", "nfl", "nhl"] }), "65%+ in the NBA, NFL and NHL");
 assert.deepEqual(LIGHT_COPY.nba, { scale: "two-way", green: "65%+", orange: "55–64%", red: "under 55%", super: true, note: LIGHT_COPY.nba.note });
 assert.equal(LIGHT_COPY.nfl.super, false);
 assert.deepEqual(P.GAME_SCALE.epl, { GREEN: "55%+", ORANGE: "Lean · 45–54%", RED: "Open match · under 45%" });
