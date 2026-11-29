@@ -1825,5 +1825,89 @@
   "away_score": 4,
   "result": "away",
   "correct": false
+ },
+ "2026020415": {
+  "graded": true,
+  "home_score": 6,
+  "away_score": 2,
+  "result": "home",
+  "correct": false
+ },
+ "2026020416": {
+  "graded": true,
+  "home_score": 1,
+  "away_score": 2,
+  "result": "away",
+  "correct": true
+ },
+ "2026020417": {
+  "graded": true,
+  "home_score": 2,
+  "away_score": 3,
+  "result": "away",
+  "correct": true
+ },
+ "2026020418": {
+  "graded": true,
+  "home_score": 2,
+  "away_score": 1,
+  "result": "home",
+  "correct": true
+ },
+ "2026020419": {
+  "graded": true,
+  "home_score": 1,
+  "away_score": 0,
+  "result": "home",
+  "correct": true
+ },
+ "2026020420": {
+  "graded": true,
+  "home_score": 3,
+  "away_score": 2,
+  "result": "home",
+  "correct": true
+ },
+ "2026020421": {
+  "graded": true,
+  "home_score": 3,
+  "away_score": 2,
+  "result": "home",
+  "correct": true
+ },
+ "2026020422": {
+  "graded": true,
+  "home_score": 1,
+  "away_score": 4,
+  "result": "away",
+  "correct": true
+ },
+ "2026020423": {
+  "graded": true,
+  "home_score": 1,
+  "away_score": 2,
+  "result": "away",
+  "correct": false
+ },
+ "2026020424": {
+  "graded": true,
+  "home_score": 7,
+  "away_score": 4,
+  "result": "home",
+  "correct": true
+ },
+ "2026020425": {
+  "graded": true,
+  "home_score": 6,
+  "away_score": 3,
+  "result": "home",
+  "correct": true
+ },
+ "2026020426": {
+  "graded": true,
+  "home_score": 5,
+  "away_score": 4,
+  "result": "home",
+  "correct": false
  }
 }

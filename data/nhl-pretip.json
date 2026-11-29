@@ -1,6 +1,6 @@
 {
  "note": "NHL pre-puck-drop records. Pick and chance as frozen at puck drop (same values as pretip_snapshots), lights GREEN 65%+, ORANGE 55-65%, RED under 55%; result from the official NHL API. Auto-updated hourly by the box job export_nhl_pretip.py; rows are locked once written.",
- "exported_utc": "2026-11-28T23:22:32Z",
+ "exported_utc": "2026-11-29T06:11:10Z",
  "games": {
   "2026020154": {
    "pick": "BOS",
@@ -1572,13 +1572,79 @@
    "pick": "MTL",
    "pick_p": 0.5542,
    "light": "ORANGE",
-   "won": null
+   "won": false
   },
   "2026020416": {
    "pick": "TBL",
    "pick_p": 0.5242,
    "light": "RED",
-   "won": null
+   "won": true
+  },
+  "2026020417": {
+   "pick": "NSH",
+   "pick_p": 0.5219,
+   "light": "RED",
+   "won": true
+  },
+  "2026020418": {
+   "pick": "NJD",
+   "pick_p": 0.5941,
+   "light": "ORANGE",
+   "won": true
+  },
+  "2026020419": {
+   "pick": "NYR",
+   "pick_p": 0.5763,
+   "light": "ORANGE",
+   "won": true
+  },
+  "2026020420": {
+   "pick": "PIT",
+   "pick_p": 0.5407,
+   "light": "RED",
+   "won": true
+  },
+  "2026020421": {
+   "pick": "CAR",
+   "pick_p": 0.7741,
+   "light": "GREEN",
+   "won": true
+  },
+  "2026020422": {
+   "pick": "WSH",
+   "pick_p": 0.506,
+   "light": "RED",
+   "won": true
+  },
+  "2026020423": {
+   "pick": "PHI",
+   "pick_p": 0.5149,
+   "light": "RED",
+   "won": false
+  },
+  "2026020424": {
+   "pick": "DAL",
+   "pick_p": 0.5023,
+   "light": "RED",
+   "won": true
+  },
+  "2026020425": {
+   "pick": "COL",
+   "pick_p": 0.7322,
+   "light": "GREEN",
+   "won": true
+  },
+  "2026020426": {
+   "pick": "ANA",
+   "pick_p": 0.5169,
+   "light": "RED",
+   "won": false
+  },
+  "2026020427": {
+   "pick": "EDM",
+   "pick_p": 0.5921,
+   "light": "ORANGE",
+   "won": true
   }
  }
 }
