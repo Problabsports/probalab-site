@@ -78,7 +78,7 @@ export async function onRequestGet() {
       <ul class="desk-list">
         <li><button type="button" class="tipster-name-btn" data-tipster-info="john" aria-expanded="false" aria-haspopup="dialog"><b>John's Tips</b></button> — sports betting with laser-focused, data-driven analysis</li>
         <li><button type="button" class="tipster-name-btn" data-tipster-info="probalab" aria-expanded="false" aria-haspopup="dialog"><b>ProbaLab</b></button> — site green and Best value picks across NBA, NFL, NHL and EPL</li>
-        <li><button type="button" class="tipster-name-btn" data-tipster-info="sniper" aria-expanded="false" aria-haspopup="dialog"><b>Closing Line Sniper</b></button> — flat 1u head-to-head value backs: 65%+ model chance in NBA, NFL &amp; NHL (55%+ in EPL), with at least a 3-point model edge.</li>
+        <li><button type="button" class="tipster-name-btn" data-tipster-info="sniper" aria-expanded="false" aria-haspopup="dialog"><b>Closing Line Sniper</b></button> — flat 1u head-to-head value backs: 65%+ model chance in NBA, NFL &amp; NHL, with at least a 3-point model edge.</li>
         <li><button type="button" class="tipster-name-btn" data-tipster-info="nfl-weather" aria-expanded="false" aria-haspopup="dialog"><b>NFL Totals</b></button> <span class="badge taken">Beta</span> — NFL game totals. Unders only · early sample. Flat 1 unit.</li>
       </ul>
       <p>Tips go out on the desks and in Discord before game time. Each desk keeps its own live record — W–L and units, with CLV when we have a price, wins and losses both.</p>

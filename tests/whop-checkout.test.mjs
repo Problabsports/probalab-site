@@ -45,7 +45,8 @@ assert.match(nflCard, /badge: "Beta"/, "NFL Totals card carries the Beta badge")
 const modelSrc = read("members-tips-model.js");
 for (const [f, src] of [["members-lobby.js", lobbySrc], ["members-tips-model.js", modelSrc]]) {
   assert.ok(!/green and super|crosshair|mostly unders/i.test(src), `${f}: no outdated desk wording`);
-  assert.match(src, /Flat 1u head-to-head value backs: 65%\+ model chance in NBA, NFL & NHL \(55%\+ in EPL\), with at least a 3-point model edge\./, `${f}: Sniper described as h2h value backs`);
+  assert.match(src, /Flat 1u head-to-head value backs: 65%\+ model chance in NBA, NFL & NHL, with at least a 3-point model edge\./, `${f}: Sniper described as h2h value backs`);
+  assert.ok(!/55%\+ in EPL/.test(src), `${f}: Sniper copy is NBA/NFL/NHL only`);
   assert.match(src, /green and Best value picks/, `${f}: ProbaLab uses Best value`);
 }
 assert.match(read("functions/_shared/members-tips-desk.js"), /safe === "nfl-weather" \|\| safe === "nfl-totals" \? ' <span class="badge taken">Beta<\/span>'/, "desk header Beta badge");

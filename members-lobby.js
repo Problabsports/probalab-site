@@ -91,7 +91,7 @@
         id: "sniper",
         name: "Closing Line Sniper",
         focus: "",
-        pitch: "Flat 1u head-to-head value backs: 65%+ model chance in NBA, NFL & NHL (55%+ in EPL), with at least a 3-point model edge.",
+        pitch: "Flat 1u head-to-head value backs: 65%+ model chance in NBA, NFL & NHL, with at least a 3-point model edge.",
         footnote: "Every tip that was sent counts, including ones John did not take.",
         href: "/members/tips/sniper",
         stats: sniper,
