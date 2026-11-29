@@ -290,7 +290,7 @@
       '<p class="plb-title">Free board unlocked. Want the staked desks?</p>' +
       '<div class="plb-cols">' +
       '<div class="plb-col"><b>Free board</b>H2H fair odds and win chances for every NBA, NFL &amp; NHL game.</div>' +
-      '<div class="plb-col plb-paid"><b>Paid members · Founding Pass</b>4 staked +EV desks (ProbaLab, John\'s Desk, NFL Totals, Sniper Lays) + 60s Discord alerts.</div>' +
+      '<div class="plb-col plb-paid"><b>Paid members · Founding Pass</b>Unlocks 3 core desks (ProbaLab, John\'s Desk &amp; Sniper) + NFL Totals (Beta), with Discord pick &amp; result alerts.</div>' +
       "</div>" +
       '<div class="plb-row"><a class="plb-go" href="' + WHOP_FOUNDING_URL + '" target="_blank" rel="noopener noreferrer" data-whop-cta="home-bridge">Join Founding Pass — $29/mo</a>' +
       '<a class="plb-more" href="/members">See the members desks →</a></div>' +
