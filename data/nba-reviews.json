@@ -1967,6 +1967,41 @@
       "right": "The pick leaned on recent form (about −6.6 a game against −9.2), as the Pelicans had the better team strength rating (90.1 to 85.2).",
       "missed": "The model was wrong here: it had the Clippers at 55% and they lost. The Pelicans shot better (39 of 88 to 36 of 91).",
       "why": "A 55% chance still loses about 4 times in 10, and this was one of those. It counts as a miss."
+    },
+    "401910046": {
+      "updated_utc": "2026-11-30T06:15:00Z",
+      "happened": "The Magic beat the Wizards 116–91 on the road. Magic made 43 of 84 shots; Wizards made 28 of 79. From three, Magic were 18 of 38 and Wizards 12 of 36. Franz Wagner had the most points in the game, 23 for the Magic.",
+      "right": "The pick was right: the Magic won. Both inputs leaned the Magic's way: team strength (84.5 to 81) and recent form (about −3.7 a game against −7.2).",
+      "missed": "Nothing in the numbers we can show points to a clear miss here; the model's main reasons held up.",
+      "why": "A 63% chance is not a certainty, and the margin was comfortable, though a pick at this level still loses roughly 4 in 10."
+    },
+    "401910047": {
+      "updated_utc": "2026-11-30T06:15:00Z",
+      "happened": "The Nets beat the Hornets 118–116 on the road. Nets made 43 of 80 shots; Hornets made 40 of 84. From three, Nets were 17 of 39 and Hornets 11 of 36. Coby White had the most points in the game, 37 for the Hornets.",
+      "right": "The pick leaned on recent form (about −6.2 a game against −10.0), as the Nets had the better team strength rating (83.9 to 81.8).",
+      "missed": "The model was wrong here: it had the Hornets at 74% and they lost. The Nets shot better (43 of 80 to 40 of 84).",
+      "why": "A 74% chance still loses about 3 times in 10, and this was one of those. It counts as a miss."
+    },
+    "401910048": {
+      "updated_utc": "2026-11-30T06:15:00Z",
+      "happened": "The Bulls beat the Pacers 108–107 at home. Bulls made 38 of 83 shots; Pacers made 38 of 87. From three, Bulls were 12 of 37 and Pacers 10 of 29. Matas Buzelis had the most points in the game, 22 for the Bulls.",
+      "right": "The pick was right: the Bulls won. The pick leaned on recent form (about −3.4 a game against −5.8), as the Pacers had the better team strength rating (90.8 to 88.4).",
+      "missed": "The model's reasons were not all one-sided here, and the result does not show which input mattered most. The box score gives us no clean way to tell.",
+      "why": "A 65% chance is not a certainty, and this was a close game, so it could easily have gone the other way."
+    },
+    "401910049": {
+      "updated_utc": "2026-11-30T06:15:00Z",
+      "happened": "The Bucks beat the Thunder 119–111 at home. Bucks made 42 of 87 shots; Thunder made 44 of 98. From three, Bucks were 16 of 44 and Thunder 18 of 43. Shai Gilgeous-Alexander had the most points in the game, 31 for the Thunder.",
+      "right": "Both inputs leaned the Thunder's way: team strength (90.2 to 72.2) and recent form (about +2.4 a game against −10.1).",
+      "missed": "The model was wrong here: it had the Thunder at 86% and they lost. The Bucks shot better (42 of 87 to 44 of 98).",
+      "why": "An 86% chance still loses about 1 time in 10, and this was one of those. It counts as a miss."
+    },
+    "401910050": {
+      "updated_utc": "2026-11-30T06:15:00Z",
+      "happened": "The Rockets beat the 76ers 131–93 at home. Rockets made 51 of 86 shots; 76ers made 38 of 88. From three, Rockets were 17 of 35 and 76ers 9 of 34. Amen Thompson scored 20 for the Rockets.",
+      "right": "The pick was right: the Rockets won. Both inputs leaned the Rockets' way: team strength (95.2 to 74.3) and recent form (about +6.7 a game against +2.1).",
+      "missed": "Nothing in the numbers we can show points to a clear miss here; the model's main reasons held up.",
+      "why": "An 83% chance is not a certainty, and the margin was comfortable, though a pick at this level still loses roughly 2 in 10."
     }
   }
 }
