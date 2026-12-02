@@ -2072,6 +2072,55 @@
       "right": "The pick was right: the Timberwolves won. Both inputs leaned the Timberwolves' way: team strength (85.7 to 81) and recent form (about +5.8 a game against −12.5).",
       "missed": "Nothing in the numbers we can show points to a clear miss here; the model's main reasons held up.",
       "why": "A 78% chance is not a certainty, and the margin was comfortable, though a pick at this level still loses roughly 2 in 10."
+    },
+    "401910061": {
+      "updated_utc": "2026-12-02T06:10:00Z",
+      "happened": "The Hornets beat the Wizards 115–103 at home. Hornets made 40 of 84 shots; Wizards made 37 of 76. From three, Hornets were 16 of 41 and Wizards 12 of 30. Coby White had the most points in the game, 32 for the Hornets.",
+      "right": "The pick was right: the Hornets won. Recent form leaned the Hornets' way (about −6.1 a game against −8.8), and that side held.",
+      "missed": "Team strength alone pointed the other way (Wizards 90.3 to 82.8), so the call did not rest on that input, and here it was not the deciding one.",
+      "why": "A 64% chance is not a certainty, and when the inputs disagree the pick is less clear-cut than the number suggests."
+    },
+    "401910062": {
+      "updated_utc": "2026-12-02T06:10:00Z",
+      "happened": "The Pistons beat the Nuggets 112–99 at home. Pistons made 41 of 87 shots; Nuggets made 36 of 83. From three, Pistons were 18 of 45 and Nuggets 9 of 32. John Collins had the most points in the game, 33 for the Pistons.",
+      "right": "The pick was right: the Pistons won. Both inputs leaned the Pistons' way: team strength (86.5 to 77.6) and recent form (about +4.8 a game against +0.9).",
+      "missed": "Nothing in the numbers we can show points to a clear miss here; the model's main reasons held up.",
+      "why": "A 72% chance still loses about 3 times in 10, and the margin here was comfortable."
+    },
+    "401910063": {
+      "updated_utc": "2026-12-02T06:10:00Z",
+      "happened": "The Thunder beat the Nets 109–101 on the road. Thunder made 45 of 92 shots; Nets made 36 of 80. From three, Thunder were 12 of 35 and Nets 18 of 48. Shai Gilgeous-Alexander had the most points in the game, 31 for the Thunder.",
+      "right": "The pick was right: the Thunder won. Both inputs leaned the Thunder's way: team strength (90.2 to 84.1) and recent form (about +1.7 a game against −8.9).",
+      "missed": "Nothing in the numbers we can show points to a clear miss here; the model's main reasons held up.",
+      "why": "A 77% chance is strong but not a certainty. The Nets made more threes (18 to 12) but the Thunder made more shots overall."
+    },
+    "401910064": {
+      "updated_utc": "2026-12-02T06:10:00Z",
+      "happened": "The Rockets beat the Lakers 110–105 at home. Rockets made 40 of 75 shots; Lakers made 38 of 89. From three, Rockets were 12 of 30 and Lakers 15 of 41.",
+      "right": "The pick was right: the Rockets won. Both inputs leaned the Rockets' way: team strength (96.5 to 94) and recent form (about +9 a game against +4.8).",
+      "missed": "Nothing in the numbers we can show points to a clear miss here; the model's main reasons held up.",
+      "why": "A 68% chance still loses about 3 times in 10, and this was a five-point game, so it was fairly close."
+    },
+    "401910065": {
+      "updated_utc": "2026-12-02T06:10:00Z",
+      "happened": "The Celtics beat the Mavericks 125–101 on the road. Celtics made 46 of 84 shots; Mavericks made 34 of 75. From three, Celtics were 17 of 36 and Mavericks 11 of 37. Jayson Tatum had the most points in the game, 22 for the Celtics.",
+      "right": "Team strength leaned the Mavericks' way (93.8 to 87.1).",
+      "missed": "The model was wrong here: it had the Mavericks at 51% and they lost by 24. Recent form leaned the other way (Celtics about +6.1 a game against +0.8), and the Celtics shot much better (46 of 84 to 34 of 75).",
+      "why": "A 51% chance is close to a coin flip, so this was a very weak lean. The size of the loss was still a miss. It counts as one."
+    },
+    "401910066": {
+      "updated_utc": "2026-12-02T06:10:00Z",
+      "happened": "The Bucks beat the Spurs 132–125 at home. Bucks made 50 of 94 shots; Spurs made 42 of 93. From three, Bucks were 20 of 40 and Spurs 24 of 56. Julian Champagnie and Stephon Castle each had the most points for the Spurs, 27.",
+      "right": "Recent form leaned the Spurs' way (about +10.6 a game against −8.9).",
+      "missed": "The model was wrong here: it had the Spurs at 74% and they lost. Team strength leaned the Bucks (84.5 to 80), so the two inputs disagreed. The Bucks shot better overall (50 of 94 to 42 of 93).",
+      "why": "A 74% chance still loses about 1 time in 4, and this was a seven-point game. It counts as a miss."
+    },
+    "401910067": {
+      "updated_utc": "2026-12-02T06:10:00Z",
+      "happened": "The Pelicans beat the Kings 113–105 on the road. Pelicans made 37 of 80 shots; Kings made 40 of 87. From three, Pelicans were 12 of 32 and Kings 8 of 30. Zion Williamson had the most points in the game, 34 for the Pelicans.",
+      "right": "The pick was right: the Pelicans won. Both inputs leaned the Pelicans' way: team strength (91.2 to 80.3) and recent form (about −7.6 a game against −13.1).",
+      "missed": "Nothing in the numbers we can show points to a clear miss here; the model's main reasons held up.",
+      "why": "A 63% chance still loses about 4 times in 10, and this was an eight-point game, so it was not a lopsided result."
     }
   }
 }
