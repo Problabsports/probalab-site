@@ -1,10 +1,10 @@
 // Cloudflare Pages Function: /api/feed[?sport=nba|nfl]
-// Serves the ProbaLab prediction feeds through Cloudflare's edge cache (90s), so Supabase gets at most
+// Serves the ProbaLab prediction feeds through Cloudflare's edge cache (180s), so Supabase gets at most
 // one request per sport per cache window no matter how many people have the site open.
 // The browser (index.html, members pages) reads feeds only from here; never from Supabase directly.
 import { cachedFeedText, FEED_SPORTS } from "../_shared/site.js";
 
-const TTL = 90; // seconds; same as the edge copy in cachedFeedText
+const TTL = 180; // seconds; same as the edge copy in cachedFeedText (EGRESS-20261202: was 90)
 
 const json = (body, status, cacheControl) => new Response(body, {
   status,

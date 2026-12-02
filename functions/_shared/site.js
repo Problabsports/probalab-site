@@ -16,13 +16,15 @@ import { enrichGamesWithInjuries } from "./injury-enrich.js";
 import { discordJoin, discordNavLink, socialFooterStack, discordCta } from "./discord.js";
 export const ORIGIN = "https://probalabsports.com";
 const FEED = "https://zwdpsereqicvzbtfrrnd.supabase.co/functions/v1/probalab-feed";
-const TTL = 90;
+const TTL = 180; // EGRESS-20261202: was 90. Seconds a data centre reuses one copy of each feed.
 
 export const NBA_TEAMS = { ATL: "Atlanta Hawks", BOS: "Boston Celtics", BKN: "Brooklyn Nets", CHA: "Charlotte Hornets", CHI: "Chicago Bulls", CLE: "Cleveland Cavaliers", DAL: "Dallas Mavericks", DEN: "Denver Nuggets", DET: "Detroit Pistons", GS: "Golden State Warriors", HOU: "Houston Rockets", IND: "Indiana Pacers", LAC: "LA Clippers", LAL: "Los Angeles Lakers", MEM: "Memphis Grizzlies", MIA: "Miami Heat", MIL: "Milwaukee Bucks", MIN: "Minnesota Timberwolves", NO: "New Orleans Pelicans", NY: "New York Knicks", OKC: "Oklahoma City Thunder", ORL: "Orlando Magic", PHI: "Philadelphia 76ers", PHX: "Phoenix Suns", POR: "Portland Trail Blazers", SAC: "Sacramento Kings", SA: "San Antonio Spurs", TOR: "Toronto Raptors", UTAH: "Utah Jazz", WSH: "Washington Wizards" };
 
 // ------------------------------------------------------------------ data
 // The one place that talks to Supabase probalab-feed. /api/feed and every server-rendered page go
-// through here, sharing one edge cache entry per sport (key /api/feed?sport=…, TTL 90s).
+// through here, sharing one edge cache entry per sport (key /api/feed?sport=…, TTL 180s).
+// EGRESS-20261202: the upstream fetch also carries cf.cacheTtl so a miss here can be served by Cloudflare's own
+// (tiered) cache before reaching Supabase. caches.default alone is per data centre and never tiered.
 export const FEED_SPORTS = new Set(["nba", "nfl"]);
 export async function cachedFeedText(ctx, sport) {
   const cache = caches.default;
@@ -30,7 +32,7 @@ export async function cachedFeedText(ctx, sport) {
   const hit = await cache.match(key);
   if (hit) return hit.text();
   const base = ctx.env?.FEED_BASE || FEED;
-  const up = await fetch(`${base}?sport=${sport}`, { headers: { accept: "application/json" } });
+  const up = await fetch(`${base}?sport=${sport}`, { headers: { accept: "application/json" }, cf: { cacheTtl: TTL, cacheEverything: true } });
   if (!up.ok) throw new Error(`feed ${sport} ${up.status}`);
   const body = await up.text();
   ctx.waitUntil(cache.put(key, new Response(body, { headers: { "content-type": "application/json", "cache-control": `public, max-age=${TTL}` } })));
