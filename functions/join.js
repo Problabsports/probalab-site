@@ -23,11 +23,11 @@ export async function renderStripeJoinPage(ctx) {
   const yearly = offer.yearly;
   const heading = founding ? "Join ProbaLab Members" : "Join ProbaLab Members";
   const priceNote = founding
-    ? `Founding price for the first ${FOUNDING_CAP} members, locked for life while you stay subscribed.`
-    : "The founding offer for the first 10 members is now closed. Standard pricing is shown below.";
+    ? "Founding price, locked for life while you stay subscribed."
+    : "The founding offer is now closed. Standard pricing is shown below.";
   const remainingLine = founding
     ? (remaining == null
-      ? `First ${FOUNDING_CAP} members.`
+      ? `${FOUNDING_CAP} founding spots.`
       : `${remaining} of ${FOUNDING_CAP} founding spots left.`)
     : "";
   const yearlySave = founding ? "Two months free versus monthly." : "Two months free versus monthly.";
@@ -53,7 +53,7 @@ export async function renderStripeJoinPage(ctx) {
           <span>
             <b>${founding ? "Founding monthly" : "Monthly"}</b>
             <span class="join-price">${monthly.label}</span>
-            ${founding ? `<span class="note">Locked for life. First ${FOUNDING_CAP} members.</span>` : ""}
+            ${founding ? `<span class="note">Locked for life.</span>` : ""}
           </span>
         </label>
         <label class="join-plan">
@@ -119,8 +119,8 @@ export async function renderStripeJoinPage(ctx) {
   return html(shell({
     title: "Join ProbaLab Members | ProbaLab",
     description: founding
-      ? `Join ProbaLab Members. Founding price US$24/month or US$240/year for the first ${FOUNDING_CAP} members, locked for life.`
-      : "Join ProbaLab Members. US$39/month or US$390/year. Cancel any time.",
+      ? `Join ProbaLab Members. Founding price ${monthly.label} or ${yearly.label}, locked for life.`
+      : `Join ProbaLab Members. ${monthly.label} or ${yearly.label}. Cancel any time.`,
     path: "/join",
     body,
     signup: false,

@@ -1,6 +1,6 @@
 // /faq: short FAQ aligned with /lights. No betting advice.
 import { shell, html, ORIGIN } from "./_shared/site.js";
-import { offerLineHtml, OFFER_SWAP_JS } from "./_shared/membership.js";
+import { offerLineHtml } from "./_shared/membership.js";
 import { keyGreenSummary, labelLong } from "./_shared/lights.js";
 import { DISCORD_INVITE_URL } from "./_shared/discord.js";
 
@@ -54,8 +54,7 @@ export function onRequestGet() {
   <h2>How are results verified?</h2>
   <p>Picks are timestamped before the start and frozen at tip-off. Wins and losses stay on <a href="/results">Results</a> and in the CSV.</p>
 </section>
-<p class="note">18+. <a href="/responsible-gambling">Responsible gambling</a>. For free and confidential support call <a href="tel:1800858858">1800 858 858</a> or visit <a href="https://www.gamblinghelponline.org.au" rel="noopener" target="_blank">gamblinghelponline.org.au</a>.</p>
-<script>${OFFER_SWAP_JS}</script>`;
+<p class="note">18+. <a href="/responsible-gambling">Responsible gambling</a>. For free and confidential support call <a href="tel:1800858858">1800 858 858</a> or visit <a href="https://www.gamblinghelponline.org.au" rel="noopener" target="_blank">gamblinghelponline.org.au</a>.</p>`;
   return html(shell({
     title,
     description,

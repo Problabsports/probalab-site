@@ -128,11 +128,11 @@ export function offerSentence(foundingOpen = true) {
     : `The founding offer for the first ${FOUNDING_CAP} members is now closed. Standard pricing is ${P.pl_standard_monthly.label} or ${P.pl_standard_yearly.label}.`;
 }
 
-// Static pages render the founding sentence; OFFER_SWAP_JS swaps in the closed wording
-// when /api/membership-offer reports foundingOpen === false.
+// Public offer line (FAQ etc.). Since 29 Nov 2026 the only live offer is the Whop All-Access Founding Pass,
+// so this is fixed Whop copy. It no longer renders [data-offer-line], so OFFER_SWAP_JS is a no-op.
+// offerSentence() above is the legacy Stripe wording, kept for a return to Stripe checkout.
 export function offerLineHtml() {
-  const closed = offerSentence(false).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-  return `<span data-offer-line data-offer-closed="${closed}">${offerSentence(true)}</span>`;
+  return `Join with the <a href="${WHOP_FOUNDING_URL}" target="_blank" rel="noopener noreferrer" data-whop-cta="offer-line">All-Access Founding Pass</a>: US$29/month, 10 founding spots, checkout and billing on Whop. Cancel any time.`;
 }
 export const OFFER_SWAP_JS = `(function(){var els=document.querySelectorAll("[data-offer-line]");if(!els.length||!window.fetch)return;fetch("/api/membership-offer").then(function(r){return r.json();}).then(function(j){if(!j||!j.ok||j.foundingOpen!==false)return;els.forEach(function(el){el.textContent=el.getAttribute("data-offer-closed");});}).catch(function(){});})();`;
 

@@ -7,7 +7,7 @@ export async function onRequestGet() {
   const body = `
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span>Members</span></nav>
   <p class="eyebrow">// members</p>
-  <p id="deniedNote" class="note" style="display:none;color:var(--orange)">That email doesn't have an active membership. <a href="#foundingPass">Join the Founding Pass</a>, or use the waitlist below.</p>
+  <p id="deniedNote" class="note" style="display:none;color:var(--orange)">That email doesn't have an active membership. <a href="#foundingPass">Join the Founding Pass</a> to get access.</p>
 
   <section id="bootPane" class="panel">
     <p class="muted">Checking your sign-in…</p>
@@ -122,22 +122,6 @@ export async function onRequestGet() {
       <p class="note">18+ only. Cancel any time. <a href="/refund">Refunds</a> · <a href="/responsible-gambling">Gamble responsibly</a>.</p>
     </section>
 
-    <section class="panel">
-      <h2>Or join the waitlist</h2>
-      <p>If you're not ready to pay, leave your email and we will write when you ask us to.</p>
-      <form class="signup main" id="waitlistForm" action="/api/members-waitlist" method="post" data-waitlist>
-        <label for="wl-email"><b>Email me when a seat opens</b></label>
-        <p>No spam. Waitlist mail only.</p>
-        <div class="srow">
-          <input id="wl-email" type="email" name="email" required maxlength="254" placeholder="you@example.com" autocomplete="email">
-          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <input type="hidden" name="source" value="members">
-          <button type="submit">Join waitlist</button>
-        </div>
-        <p class="small">Unsubscribe any time. 18+. <a href="/privacy">Privacy</a></p>
-        <p class="msg" id="wlMsg" role="status"></p>
-      </form>
-    </section>
   </div>
 
   <style>
