@@ -17,7 +17,7 @@ const page = await (await membersGet()).text();
 const pub = page.slice(page.indexOf('id="publicPane"'));
 assert.ok(pub.includes(`href="${WHOP}"`) && pub.includes(WHOP_FOUNDING_LABEL), "primary Whop CTA in the logged-out view");
 assert.ok(pub.indexOf('id="foundingPass"') < pub.indexOf('id="memberSignIn"'), "CTA card sits above the sign-in form");
-assert.match(pub, /Unlocks 3 core desks \(<b>ProbaLab<\/b>, <b>John's Desk<\/b> &amp; <b>Sniper<\/b>\) \+ <b>NFL Totals \(Beta\)<\/b>, with Discord pick &amp; result alerts\./);
+assert.match(pub, /Unlocks 3 core desks \(<b>ProbaLab<\/b>, <b>John's Tips<\/b> &amp; <b>Sniper<\/b>\) \+ <b>NFL Totals \(Beta\)<\/b>, with Discord pick &amp; result alerts\./);
 // copy matches the live pipelines: Sniper backs (no lays), no blanket 60s-alert promise, no all-4-desks claim
 assert.ok(!/Sniper Lays|60s Discord|all 4 desks|4 staked/i.test(page), "no outdated Founding Pass claims on /members");
 assert.match(pub, /data-tipster-info="nfl-weather"[^>]*><b>NFL Totals<\/b><\/button> <span class="badge taken">Beta<\/span> — NFL game totals\. Unders only · early sample\./, "NFL Totals beta in the desk list");

@@ -105,7 +105,7 @@ assert.deepEqual(r, { ok: true, message: GENERIC_REPLY }, "errors are not reveal
 const w = fillPasswordSetupEmail({ link: "https://x.test/verify?a=1&b=2", kind: "welcome" });
 assert.match(w.subject, /Set your ProbaLab Members password/);
 assert.match(w.html, /href="https:\/\/x\.test\/verify\?a=1&amp;b=2"/);
-assert.match(w.text, /ProbaLab, John's Desk, Sniper and NFL Totals \(Beta\)/);
+assert.match(w.text, /ProbaLab, John's Tips, Sniper and NFL Totals \(Beta\)/);
 assert.match(w.text, /18\+\. Gamble responsibly/);
 const wp = await (await welcomeGet()).text();
 assert.match(wp, /sb\.auth\.updateUser\(\{ password: p1 \}\)/, "link mode saves the password on the signed-in session");

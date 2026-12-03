@@ -28,3 +28,15 @@ assert.match(idx, /<a class="hp-pick hp-pick-slot" href="\/today">/, "top-pick p
 assert.ok(!idx.includes('<div class="sportgrid" aria-hidden="true"></div>'), "sport grid has real links before JS");
 for (const s of ["nba", "nfl", "nhl"]) assert.ok(idx.includes(`<a class="sport-tile live" href="/${s}">`), s);
 console.log("og-and-home-skeleton.test.mjs ok");
+
+// desks-summary builder (run hourly by the mini's site-data job): local files only, never stale on the home strip
+const builder = read("tools/build_desks_summary.py");
+assert.ok(!/supabase|urllib|requests|http\.client|socket/i.test(builder.replace(/^\s*#.*$/gm, "").replace(/"""[\s\S]*?"""/g, "")), "builder makes no network call");
+const keep = Number(builder.match(/^KEEP_HOURS = (\d+)/m)[1]);
+assert.ok(keep > 0 && keep < 48, "kept file is always younger than the strip's 48 h stale cut-off");
+// one display name for John's desk everywhere a visitor reads it
+for (const f of ["free-board.js", "tools/build_desks_summary.py", "functions/members/index.js", "functions/members/welcome.js", "functions/_shared/password-setup.js", "index.html"]) {
+  assert.ok(!read(f).includes("John's Desk"), `${f}: "John's Tips", not "John's Desk"`);
+}
+assert.ok(read("free-board.js").includes(`["john", "John's Tips"]`) && builder.includes(`("john", "John's Tips"`), "strip and builder agree");
+console.log("desks builder + John's Tips label ok");

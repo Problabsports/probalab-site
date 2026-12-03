@@ -5,17 +5,23 @@ Reads the desk snapshot files the desk jobs already write on the mini PC (no Sup
 totals: open tips, W-L and units. No pick, team, price or time leaves the snapshot.
 
 Run:  python tools/build_desks_summary.py [--root C:/Users/jwcob/ClosingLine] [--out data/desks-summary.json]
+
+Hourly: the mini's site-data job (site_data/scripts/site_data/run_site_data.py) runs a copy of this file from
+site_data/tools and commits data/desks-summary.json with its other data files. To keep that from committing every hour
+just because the clock moved, the file is left as it is when no desk changed and it is under KEEP_HOURS old. The
+home strip treats a file over 48 hours old as stale, so KEEP_HOURS must stay well under 48.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 DEFAULT_ROOT = REPO.parents[1]  # .../ClosingLine (repo lives at ClosingLine/site_data/repo)
+KEEP_HOURS = 12
 
 # id (matches free-board.js DESKS), display name, snapshot path under the root, summary key (None = top level)
 DESKS = [
@@ -71,6 +77,16 @@ def build(root: Path) -> dict:
     }
 
 
+def unchanged(path: Path, new: dict) -> bool:
+    """True when the file on disk has the same desks and is younger than KEEP_HOURS."""
+    try:
+        old = json.loads(path.read_text(encoding="utf-8"))
+        age = datetime.now(timezone.utc) - datetime.fromisoformat(old["generated_at"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+    return old.get("desks") == new["desks"] and age < timedelta(hours=KEEP_HOURS)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", type=Path, default=DEFAULT_ROOT)
@@ -80,6 +96,9 @@ def main(argv=None) -> int:
     if not out["desks"]:
         print("no desk snapshots found; not writing", file=sys.stderr)
         return 1
+    if unchanged(a.out, out):
+        print(f"desks unchanged and under {KEEP_HOURS}h old; kept {a.out}")
+        return 0
     a.out.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {a.out} ({len(out['desks'])} desks)")
     return 0

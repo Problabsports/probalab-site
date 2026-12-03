@@ -39,7 +39,7 @@ export async function onRequestGet() {
     <section class="panel whop-cta" id="foundingPass" aria-labelledby="foundingPassTitle">
       <p class="eyebrow">// ProbaLab All-Access · Founding Pass</p>
       <h2 id="foundingPassTitle">Founding Pass: $29/mo, 10 spots</h2>
-      <p>Unlocks 3 core desks (<b>ProbaLab</b>, <b>John's Desk</b> &amp; <b>Sniper</b>) + <b>NFL Totals (Beta)</b>, with Discord pick &amp; result alerts.</p>
+      <p>Unlocks 3 core desks (<b>ProbaLab</b>, <b>John's Tips</b> &amp; <b>Sniper</b>) + <b>NFL Totals (Beta)</b>, with Discord pick &amp; result alerts.</p>
       <p><a class="btn whop-cta-btn" href="${WHOP_FOUNDING_URL}" target="_blank" rel="noopener noreferrer" data-whop-cta="members">${WHOP_FOUNDING_LABEL}</a></p>
       <p class="note">Checkout is on Whop. Your access is linked to the email you use there. No guaranteed winners. 18+. Cancel any time.</p>
     </section>
@@ -117,7 +117,7 @@ export async function onRequestGet() {
 
     <section class="panel" id="joinMembers">
       <h2>Not a member yet?</h2>
-      <p>Join with the Founding Pass: 3 core desks (ProbaLab, John's Desk &amp; Sniper) + NFL Totals (Beta), with Discord pick &amp; result alerts. $29/mo, 10 spots.</p>
+      <p>Join with the Founding Pass: 3 core desks (ProbaLab, John's Tips &amp; Sniper) + NFL Totals (Beta), with Discord pick &amp; result alerts. $29/mo, 10 spots.</p>
       <p><a class="btn" href="${WHOP_FOUNDING_URL}" target="_blank" rel="noopener noreferrer" data-whop-cta="members-bottom">${WHOP_FOUNDING_LABEL}</a></p>
       <p class="note">18+ only. Cancel any time. <a href="/refund">Refunds</a> · <a href="/responsible-gambling">Gamble responsibly</a>.</p>
     </section>

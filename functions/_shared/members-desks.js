@@ -1,6 +1,6 @@
 // Visibility for members tipster desks.
 // Flip a desk from OWNER_ONLY_DESKS to MEMBER_DESKS to show it to members again.
-// 29 Nov 2026: NFL Totals (nfl-weather / nfl-totals) is a member desk (Founding Pass: ProbaLab, John's Desk, NFL Totals,
+// 29 Nov 2026: NFL Totals (nfl-weather / nfl-totals) is a member desk (Founding Pass: ProbaLab, John's Tips, NFL Totals,
 // Sniper). Supabase RLS (tips_page_snapshot_member_read) matches. Its static file fallback stays owner-only.
 export const MEMBER_DESKS = ["john", "probalab", "sniper", "nfl-weather"];
 export const OWNER_ONLY_DESKS = ["nhl-value", "nba-price-gap"];
