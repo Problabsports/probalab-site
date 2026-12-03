@@ -39,7 +39,7 @@ for (const [code, a, b, want] of [["LAL", "LA Clippers", "Los Angeles Lakers", "
 // ---------------------------------------------------------------- the row as the shared game card
 const h = P.cardHtml(nba);
 assert.ok(h.includes('class="pf-injchip"'), "injury chip on the card");
-assert.ok(h.includes("⚠️ Injury watch"));
+assert.ok(h.includes("⚠️ 1 key injury <span class=\"pf-inj-caret\""), "compact counted toggle");
 assert.match(h, /<span class="pf-inj-detail" id="[^"]+" role="note" hidden>Key players uncertain: Scottie Barnes/, "note inside the card, closed until tapped");
 assert.ok(!/<a [^>]*>(?:(?!<\/a>)[\s\S])*Scottie Barnes/.test(h), "injury note text is not part of the card's link");
 assert.ok(h.includes('class="pf-g-num" aria-hidden="true">61%<'), "chance gauge on the right");

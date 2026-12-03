@@ -1,0 +1,30 @@
+// Share cards and the home page's raw HTML (3 Dec 2026): NBA · NFL · NHL card under a new file name (X caches by URL),
+// /members gets its own Founding Pass card, and the static home HTML has no "Loading…" text for crawlers to quote.
+import assert from "node:assert/strict";
+import { readFileSync, existsSync, statSync } from "node:fs";
+import { shell, OG_IMAGE } from "../functions/_shared/site.js";
+import { onRequestGet as members } from "../functions/members/index.js";
+
+const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
+assert.equal(OG_IMAGE, "/og-image-v2.png");
+for (const f of ["og-image-v2.png", "og-members.png"]) {
+  assert.ok(existsSync(new URL(`../${f}`, import.meta.url)) && statSync(new URL(`../${f}`, import.meta.url)).size > 20000, `${f} shipped`);
+}
+const page = shell({ title: "T", description: "D", path: "/x", body: "" });
+assert.match(page, /<meta property="og:image" content="https:\/\/probalabsports\.com\/og-image-v2\.png">/);
+assert.match(page, /<meta name="twitter:image" content="https:\/\/probalabsports\.com\/og-image-v2\.png">/);
+const m = await (await members({ request: new Request("https://probalabsports.com/members"), env: {} })).text();
+assert.match(m, /og:image" content="https:\/\/probalabsports\.com\/og-members\.png"/);
+assert.match(m, /twitter:image" content="https:\/\/probalabsports\.com\/og-members\.png"/);
+for (const f of ["index.html", "404.html", "contact.html", "privacy.html", "terms.html"]) {
+  assert.ok(!read(f).includes("/og-image.png\""), `${f}: no old card URL`);
+}
+const og = read("tools/og/og-image.html");
+assert.match(og, /NBA · NFL · NHL WIN PREDICTIONS/);
+
+const idx = read("index.html");
+assert.ok(!/Loading the top pick/.test(idx), "no loading text in the raw home HTML");
+assert.match(idx, /<a class="hp-pick hp-pick-slot" href="\/today">/, "top-pick placeholder is a real link");
+assert.ok(!idx.includes('<div class="sportgrid" aria-hidden="true"></div>'), "sport grid has real links before JS");
+for (const s of ["nba", "nfl", "nhl"]) assert.ok(idx.includes(`<a class="sport-tile live" href="/${s}">`), s);
+console.log("og-and-home-skeleton.test.mjs ok");

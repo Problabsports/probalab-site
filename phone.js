@@ -226,15 +226,19 @@
       '<div class="pf-greens" id="pfGreens" aria-live="polite">' + skeleton(2) + "</div>" +
       '<a class="pf-more" href="/today">All of today\'s games<span aria-hidden="true">→</span></a>' +
       (typeof window.PL_homeSignupHtml === "function" ? window.PL_homeSignupHtml("phone-home") : "") +
-      P.stackedKeyHtml(P.gameKeyRows("all", { best: true, injury: true }), { title: "Light key", kind: "home", link: "/lights" }) +
+      // The cards and the proof line already show the lights, so the full key folds away on the home screen.
+      '<details class="pf-lkey-fold"><summary>How the lights work <span aria-hidden="true">▾</span></summary>' +
+      P.stackedKeyHtml(P.gameKeyRows("all", { best: true, injury: true }), { title: "Light key", kind: "home", link: "/lights" }) + "</details>" +
       '<div class="pf-yest" id="pfYest" hidden></div>' +
       '<h2 class="pf-h2">Go to</h2>' +
-      '<nav class="pf-grid" aria-label="Main features">' + P.HOME_TILES.map(function (t) {
+      '<nav class="pf-grid" aria-label="Main features">' + homeTiles().map(function (t) {
         return '<a class="pf-tile pf-tile-' + t[0] + '" href="' + t[1] + '">' + icon(t[0]) + "<b>" + esc(t[2]) + "</b><small>" + esc(t[3]) + "</small></a>";
       }).join("") + "</nav>" +
       '<div class="pf-install" id="pfInstall" hidden></div>' +
       '<p class="pf-small">Predictions for entertainment, not advice. 18+. <a href="/responsible-gambling">Gamble responsibly</a>.</p>';
     view.parentNode.insertBefore(el, view);
+    // Unlocked or signed in: the sign-up card becomes the Live Member Desks strip (or goes) — free-board.js.
+    if (window.PLGate && window.PLGate.refreshHome) window.PLGate.refreshHome();
     var sync = function () { root.classList.toggle("pf-at-home", !view.hidden); };
     new MutationObserver(sync).observe(view, { attributes: true, attributeFilter: ["hidden"] });
     sync();
@@ -242,6 +246,11 @@
     loadRecord();
     loadYesterday();
     installTile();
+  }
+  // Members get the desk shortcuts; everyone else gets the Founding Pass tile instead of sign-in walls.
+  function homeTiles() {
+    var member = window.PLGate && window.PLGate.isMember && window.PLGate.isMember();
+    return member ? P.HOME_TILES : P.HOME_TILES_FREE;
   }
   function skeleton(n) {
     var s = "";

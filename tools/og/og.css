@@ -1,0 +1,24 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:630px;overflow:hidden;background:#07080f}
+body{position:relative;font-family:"IBM Plex Sans",sans-serif;color:#eef2ff;
+ background:
+  radial-gradient(700px 420px at 1100px 0,rgba(255,47,192,.22),transparent 70%),
+  radial-gradient(520px 360px at 0 640px,rgba(25,227,255,.16),transparent 70%),
+  linear-gradient(rgba(25,227,255,.06) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,rgba(25,227,255,.06) 1px,transparent 1px) 0 0/40px 40px,#07080f}
+.brand{position:absolute;left:84px;top:76px;display:flex;align-items:center;gap:30px}
+.logo{width:112px;height:112px;border:4px solid #1d6f86;border-radius:6px;clip-path:polygon(0 0,100% 0,100% 100%,22% 100%,0 80%);display:flex;align-items:center;justify-content:center;font:700 64px "Chakra Petch";letter-spacing:-2px}
+.logo b{color:#19e3ff;text-shadow:0 0 18px rgba(25,227,255,.8)}
+.word{font:700 92px/1 "Chakra Petch";letter-spacing:6px}
+.word b{color:#19e3ff;text-shadow:0 0 22px rgba(25,227,255,.75)}
+.eyebrow{position:absolute;left:86px;top:250px;font:500 24px "JetBrains Mono";letter-spacing:4px;color:#19e3ff}
+h1{position:absolute;left:84px;top:288px;font:700 70px/1.05 "Chakra Petch";letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+h1 em{font-style:normal;color:#ff2fc0;text-shadow:0 0 24px rgba(255,47,192,.7)}
+.sub{position:absolute;left:86px;top:388px;width:1040px;font:400 26px/1.4 "IBM Plex Sans";color:#8a96ab}
+.dom{position:absolute;left:86px;bottom:74px;font:500 26px "JetBrains Mono";color:#dfe6f5}
+.chips{position:absolute;right:84px;bottom:66px;display:flex;gap:14px}
+.chip{display:flex;align-items:center;gap:12px;padding:12px 18px;border:2px solid;border-radius:3px;font:500 22px "JetBrains Mono";letter-spacing:3px}
+.chip i{width:13px;height:13px;background:currentColor}
+.g{color:#2ee59d}.o{color:#ffb020}.r{color:#ff5470}
+.pass{color:#ff2fc0;border-color:#ff2fc0;box-shadow:0 0 22px rgba(255,47,192,.35)}
+.cy{color:#19e3ff}

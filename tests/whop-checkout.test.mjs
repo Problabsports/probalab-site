@@ -1,5 +1,5 @@
 // feat/whop-members-checkout (29 Nov 2026): Whop Founding Pass CTA on /members, magic-link sign-in for Whop buyers,
-// the home-page upgrade bridge after the free board is unlocked, and inactive allowlist rows treated as non-members.
+// the home-page Live Member Desks strip after the free board is unlocked, and inactive allowlist rows treated as non-members.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
@@ -77,51 +77,74 @@ assert.equal(await verifyMember(req), null, "ended Whop membership");
 rows = [{ role: "member" }];
 assert.equal((await verifyMember(req))?.role, "member", "rows without the field still count");
 
-// ---------------------------------------------------------------- home-page upgrade bridge
+// ---------------------------------------------------------------- home-page Live Member Desks strip
 const fb = read("free-board.js");
 assert.ok(fb.includes(`var WHOP_FOUNDING_URL = "${WHOP}"`), "same Whop URL as membership.js");
-function load({ path = "/", storage = {} } = {}) {
+function load({ path = "/", storage = {}, summary = null } = {}) {
   const ls = { ...storage };
   const localStorage = {
     getItem: (k) => (k in ls ? ls[k] : null), setItem: (k, v) => { ls[k] = String(v); },
     key: (i) => Object.keys(ls)[i] ?? null, get length() { return Object.keys(ls).length; },
   };
   const noop = () => {};
-  const inserted = [];
+  const stats = {};
   const el = (tag) => {
-    const e = { tagName: String(tag || "div").toUpperCase(), setAttribute: noop, appendChild: noop, addEventListener: noop, remove() { e.removed = true; },
+    const e = { tagName: String(tag || "div").toUpperCase(), attrs: {}, setAttribute(k, v) { e.attrs[k] = v; }, getAttribute: (k) => e.attrs[k] ?? null,
+      appendChild: noop, addEventListener: noop, remove() { e.removed = true; }, replaceWith(n) { e.replacedBy = n; },
       classList: { add: noop, remove: noop, toggle: noop, contains: () => false }, style: {}, set innerHTML(v) { e.html = v; }, get innerHTML() { return e.html; },
-      querySelector: () => ({ addEventListener: (_t, fn) => { e.onX = fn; } }) };
+      querySelector: () => ({ addEventListener: (_t, fn) => { e.onX = fn; } }),
+      querySelectorAll: (s) => (s === "[data-desk-stat]" ? [...(e.html || "").matchAll(/data-desk-stat="([^"]+)"/g)].map(([, id]) => ({ getAttribute: () => id, set innerHTML(v) { stats[id] = v; } })) : []) };
     return e;
   };
-  const home = el("section");
-  home.parentNode = { insertBefore: (n) => inserted.push(n) };
-  const ids = {};
+  const signup = el("section"); signup.attrs["data-home-signup"] = "home-top-pick";
+  const fetched = [];
   const document = {
     readyState: "complete", head: el(), body: el(), documentElement: el(),
-    createElement: el, querySelectorAll: () => [], addEventListener: noop,
-    getElementById: (id) => (id === "view-home" ? home : ids[id] || null),
+    createElement: el, addEventListener: noop, getElementById: () => null,
+    querySelectorAll: (s) => (s.includes(".home-signup") && !signup.replacedBy && !signup.removed ? [signup] : []),
   };
   const window = { localStorage, addEventListener: noop };
-  vm.runInNewContext(fb, { window, document, location: { pathname: path }, MutationObserver: class { observe() {} disconnect() {} }, setTimeout, Promise, fetch: async () => ({ json: async () => ({ ok: true }) }) });
-  const bridge = inserted.find((n) => n.id === "plBridge");
-  return { gate: window.PLGate, ls, bridge, inserted };
+  const fetch = async (u) => { fetched.push(u); return u === "/data/desks-summary.json"
+    ? (summary ? { ok: true, json: async () => summary } : { ok: false, status: 404, json: async () => ({}) })
+    : { ok: true, json: async () => ({ ok: true }) }; };
+  vm.runInNewContext(fb, { window, document, location: { pathname: path }, MutationObserver: class { observe() {} disconnect() {} }, setTimeout, Promise, fetch });
+  return { gate: window.PLGate, ls, signup, strip: signup.replacedBy, fetched, stats };
 }
-assert.equal(load().bridge, undefined, "not before the free board is unlocked");
+assert.equal(load().strip, undefined, "sign-up card stays until the free board is unlocked");
 const on = load({ storage: { pl_free_unlocked: "1" } });
-assert.ok(on.bridge, "shown on / once pl_free_unlocked = 1");
-assert.match(on.bridge.html, /Free board<\/b>H2H fair odds/);
-assert.match(on.bridge.html, /Unlocks 3 core desks \(ProbaLab, John's Desk &amp; Sniper\) \+ NFL Totals \(Beta\), with Discord pick &amp; result alerts\./);
-assert.ok(!/Sniper Lays|60s/.test(on.bridge.html), "no lays or blanket 60s alerts on the home bridge");
-assert.ok(on.bridge.html.includes(`href="${WHOP}"`) && on.bridge.html.includes('href="/members"'), "Whop CTA + /members link");
-assert.match(on.bridge.html, /No guaranteed winners\. 18\+\./);
-on.bridge.onX();
-assert.equal(on.ls.pl_bridge_dismissed, "1", "dismiss is remembered");
-assert.equal(load({ storage: { pl_free_unlocked: "1", pl_bridge_dismissed: "1" } }).bridge, undefined);
-assert.equal(load({ path: "/today", storage: { pl_free_unlocked: "1" } }).bridge, undefined, "home page only");
-assert.equal(load({ storage: { pl_free_unlocked: "1", "sb-zwdpsereqicvzbtfrrnd-auth-token": '{"access_token":"x"}' } }).bridge, undefined, "never for signed-in members");
+assert.ok(on.strip && on.strip.id === "plDesks", "unlocked on /: the sign-up card is swapped for the desks strip");
+assert.match(on.strip.html, /Free board unlocked · Live member desks/);
+for (const n of ["ProbaLab", "John's Tips", "Closing Line Sniper", "NFL Totals"]) assert.ok(on.strip.html.includes(n), n);
+assert.ok(!/Sniper Lays|60s/.test(on.strip.html), "no lays or blanket 60s alerts on the home strip");
+assert.ok(on.strip.html.includes(`href="${WHOP}"`) && on.strip.html.includes('href="/members"'), "Whop CTA + /members link");
+assert.ok(on.strip.html.includes("Join Founding Pass — $29/mo"));
+assert.match(on.strip.html, /No guaranteed winners\. 18\+\./);
+on.strip.onX();
+assert.equal(on.ls.pl_bridge_dismissed, "1", "dismiss is remembered (same key as the old bridge)");
+const dis = load({ storage: { pl_free_unlocked: "1", pl_bridge_dismissed: "1" } });
+assert.ok(dis.signup.removed && !dis.strip, "dismissed: neither the strip nor the sign-up card");
+assert.equal(load({ path: "/today", storage: { pl_free_unlocked: "1" } }).strip, undefined, "home page only");
+const mem = load({ storage: { "sb-zwdpsereqicvzbtfrrnd-auth-token": '{"access_token":"x"}' } });
+assert.ok(mem.signup.removed && !mem.strip, "signed-in members: no sign-up card and no strip");
 const fresh = load();
 fresh.gate.unlock();
-assert.ok(fresh.inserted.some((n) => n.id === "plBridge"), "appears right after an unlock on /");
-assert.match(fb, /main:has\(#view-home\[hidden\]\) \.pl-bridge\{display:none\}/, "hidden on the SPA's other views");
+assert.ok(fresh.signup.replacedBy && fresh.signup.replacedBy.id === "plDesks", "appears right after an unlock on /");
+
+// numbers: only from the static CDN file, never Supabase; stale or missing file = names only
+const stripCode = fb.slice(fb.indexOf("Live Member Desks strip (home page only)"), fb.indexOf("function start()")).replace(/^\s*\/\/.*$/gm, "");
+assert.ok(!/supabase|\/rest\/v1|tips_page_snapshot|\/api\//i.test(stripCode), "desks strip code makes no Supabase or API call");
+const live = load({ storage: { pl_free_unlocked: "1" }, summary: { generated_at: new Date().toISOString(), desks: [{ id: "probalab", open: 25, w: 146, l: 52, units: 0.05 }, { id: "sniper", open: 1, w: 6, l: 1, units: -3.8 }] } });
+await new Promise((r) => setTimeout(r, 10));
+assert.deepEqual(live.fetched, ["/data/desks-summary.json"], "one static file fetch");
+assert.equal(live.stats.probalab, '25 open · 146–52 · <span class="pos">+0.1u</span>');
+assert.equal(live.stats.sniper, '1 open · 6–1 · <span class="neg">−3.8u</span>');
+const stale = load({ storage: { pl_free_unlocked: "1" }, summary: { generated_at: "2026-01-01T00:00:00Z", desks: [{ id: "probalab", open: 5, w: 1, l: 1, units: 1 }] } });
+await new Promise((r) => setTimeout(r, 10));
+assert.equal(stale.stats.probalab, undefined, "older than 48 h: names only");
+const missing = load({ storage: { pl_free_unlocked: "1" } });
+await new Promise((r) => setTimeout(r, 10));
+assert.deepEqual(missing.stats, {}, "missing file: names only");
+assert.equal(live.gate.deskStatHtml({ open: 0, w: 0, l: 0, units: 0 }), "", "nothing settled, nothing open: empty");
+const summaryFile = JSON.parse(read("data/desks-summary.json"));
+assert.ok(summaryFile.desks.every((d) => Object.keys(d).every((k) => ["id", "name", "open", "w", "l", "units", "updated"].includes(k))), "public file holds aggregates only");
 console.log("whop-checkout.test.mjs ok");

@@ -75,8 +75,13 @@ assert.match(P.cardListHtml([r({ dayText: "Sat, 21 Nov", pickText: "A 60%" })]),
 const ih = P.cardHtml(hubRow);
 assert.ok(!/<a [^>]*>(?:(?!<\/a>)[\s\S])*(Murray|<button)/.test(ih), "no note text and no button inside the card link");
 const id = ih.match(/<span class="pf-inj-detail" id="([^"]+)" role="note" hidden>Murray is uncertain \(GTD\)\. Light not changed by this\.<\/span>/)[1];
-assert.match(ih, new RegExp(`<button type="button" class="pf-injchip" data-pf-injtoggle aria-expanded="false" aria-controls="${id}">⚠️ Injury watch</button>`));
-assert.match(ih, new RegExp(`<button type="button" class="pf-inj-more" data-pf-injtoggle aria-expanded="false" aria-controls="${id}"[^>]*>More</button>`));
+assert.match(ih, new RegExp(`<button type="button" class="pf-injchip" data-pf-injtoggle aria-expanded="false" aria-controls="${id}">⚠️ 1 key injury <span class="pf-inj-caret" aria-hidden="true">▾</span></button>`));
+assert.ok(!ih.includes("pf-inj-more"), "one compact toggle: no separate More button");
+assert.equal(P.injuryCount("Barnes, Quickley and Murray-Boyles are uncertain (GTD). Light not changed by this."), 3);
+assert.equal(P.injuryCount("Key players uncertain: A (Questionable), B (Out), C (Doubtful)"), 3);
+assert.equal(P.injuryCount("TOR: Barnes is out; BOS: Brown and White are questionable."), 3);
+assert.equal(P.injuryCount("Key players are uncertain."), 0);
+assert.match(P.cardHtml({ ...hubRow, injury: "Key players are uncertain." }), />⚠️ Injury watch <span class="pf-inj-caret"/, "uncountable note keeps the plain label");
 assert.notEqual(P.cardHtml(hubRow).match(/id="(pf-inj-[^"]+)"/)[1], id, "every card gets its own note id");
 assert.ok(!P.cardHtml({ ...hubRow, injury: "" }).includes("pf-injchip"), "no chip without an injury watch");
 assert.ok(!/class="pf-inj"|Injury watch · /.test(card), "the old injury text block is gone from the card");

@@ -430,6 +430,13 @@
   html.pf.pf-today .howto.compact { padding: 4px 12px; }
   html.pf #pf-home .home-signup { margin-top: 16px; }
   html.pf #pf-home .pf-lkey { margin-top: 18px; }
+  html.pf #pf-home .pf-lkey-fold { margin-top: 16px; }
+  html.pf #pf-home .pf-lkey-fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 14px; border: 1px solid var(--pf-line); border-radius: 12px; list-style: none; cursor: pointer; font: 600 12px var(--f-mono, monospace); letter-spacing: .12em; text-transform: uppercase; color: var(--pf-muted); }
+  html.pf #pf-home .pf-lkey-fold > summary::-webkit-details-marker { display: none; }
+  html.pf #pf-home .pf-lkey-fold[open] > summary span { transform: rotate(180deg); }
+  html.pf #pf-home .pf-lkey-fold .pf-lkey { margin-top: 8px; }
+  html.pf .pf-inj-caret { display: inline-block; margin-left: 2px; transition: transform .15s; }
+  html.pf .pf-card.pf-inj-open .pf-inj-caret { transform: rotate(180deg); }
 
   /* light filter chips: a tidy wrapped grid instead of a row running off the screen */
   html.pf .game-filter-bar .game-filters.lights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; overflow: visible; margin: 0; padding: 0; }

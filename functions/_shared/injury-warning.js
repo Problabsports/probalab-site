@@ -6,6 +6,20 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 
 const EXCERPT_MAX = 96;
 
+/** How many players a feed injury note names: "Barnes, Quickley and Murray-Boyles are uncertain (GTD)." → 3;
+ *  "Key players uncertain: A (Questionable), B (Out)" → 2. 0 when the note names nobody we can count. */
+export function injuryCount(note) {
+  const t = String(note || "").replace(/^⚠️\s*/u, "").trim();
+  let n = 0;
+  for (const sent of t.split(/[.;]\s+|\n/)) {
+    const m = sent.match(/^(?:[A-Z]{2,4}:\s*)?(.+?)\s+(?:is|are)\s+(?:uncertain|out|doubtful|questionable|listed|a game-time)/i);
+    if (m && !/:/.test(m[1]) && !/^key players?$/i.test(m[1].trim())) n += m[1].split(/\s*,\s*|\s+and\s+/).filter(Boolean).length;
+  }
+  if (!n) n = (t.match(/\((?:out|questionable|doubtful|gtd|day-to-day|game-time)[^)]*\)/gi) || []).length;
+  return n;
+}
+export const injuryCountLabel = (n) => (n > 0 ? `${n} key injur${n === 1 ? "y" : "ies"}` : "Injury watch");
+
 /** Strip a leading warning glyph the feed sometimes prefixes. */
 function cleanNote(note) {
   return String(note ?? "").replace(/^⚠️\s*/u, "").trim();
@@ -39,10 +53,13 @@ export function injuryBadge(g) {
   const info = injuryOf(g);
   if (!info) return "";
   const { text, more } = injuryExcerpt(info.note);
-  const moreBtn = more
-    ? `<button type="button" class="injury-warn-btn injury-watch-more" data-injury-note="${esc(info.note)}" aria-expanded="false" aria-label="Show full injury note">more</button>`
-    : "";
-  return `<span class="injury-watch" role="note"><span class="injury-watch-label">⚠️ Injury watch</span><span class="injury-watch-note">${esc(text)}${more ? "…" : ""}</span>${moreBtn}</span>`;
+  // Long lists collapse to one compact toggle badge ("⚠️ 3 key injuries ▾"); the full note opens in the popover
+  // (/injury-warning.js). Rows sit inside links, so this stays a button (anchor-safe) rather than <details>.
+  if (more) {
+    return `<span class="injury-watch injury-watch-compact" role="note"><span class="injury-watch-label">⚠️ ${esc(injuryCountLabel(injuryCount(info.note)))}</span>` +
+      `<button type="button" class="injury-warn-btn injury-watch-more" data-injury-note="${esc(info.note)}" aria-expanded="false" aria-label="Show the full injury watch note">▾</button></span>`;
+  }
+  return `<span class="injury-watch" role="note"><span class="injury-watch-label">⚠️ Injury watch</span><span class="injury-watch-note">${esc(text)}</span></span>`;
 }
 
 /**

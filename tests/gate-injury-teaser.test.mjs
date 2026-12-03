@@ -16,6 +16,13 @@ assert.match(blurRule, /user-select:none/);
 assert.ok(!/injury-watch-label[^{]*\{[^}]*blur/.test(css), "label is never blurred");
 assert.match(css, /\.pl-lock-row \.injury-watch\{[^}]*border-color:var\(--line-hi[^}]*pointer-events:none/);
 assert.match(css, /\.pl-lock-pf \.pf-card-inj\{pointer-events:none/);
+// app cards fold long lists into <details>: the same descendant blur rule reaches the note inside it, the strip is
+// inert, the caret hides, an already-open fold shuts, and the summary leaves the tab order
+const idxHtml = read("index.html");
+assert.match(idxHtml, /<details class="injury-watch injury-watch-fold" role="note"><summary class="injury-watch-sum">[^`]*<span class="injury-watch-note">/, "note sits inside the <details>");
+assert.match(css, /\.pl-lock-card details\.injury-watch-fold\[open\] \.injury-watch-note\{display:none!important\}/);
+assert.match(css, /\.pl-lock-card \.injury-watch-caret,/);
+assert.ok(fb.includes('var INJ_CTRL = ".injury-watch-more,.injury-watch-sum,'), "summary out of the tab order when locked");
 assert.match(css, /\.pl-lock-row \.injury-watch-more,[^{]*\.pl-lock-pf \.pf-inj-more\{display:none!important\}/);
 
 // Behaviour: run the gate on 3 NBA rows (2 free + 1 locked), each with an Injury watch "more" button.

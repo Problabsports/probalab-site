@@ -269,8 +269,9 @@
     if (g.injury) {
       var id = "pf-inj-" + String(g.sport || "x") + "-" + String(g.id || "").replace(/[^A-Za-z0-9_-]/g, "") + "-" + (++INJ_SEQ);
       inj = '<span class="pf-card-inj">' +
-        '<button type="button" class="pf-injchip" data-pf-injtoggle aria-expanded="false" aria-controls="' + id + '">⚠️ Injury watch</button>' +
-        '<button type="button" class="pf-inj-more" data-pf-injtoggle aria-expanded="false" aria-controls="' + id + '" aria-label="More about the injury watch">More</button>' +
+        // one compact toggle: "⚠️ 3 key injuries ▾" (count from the note; "Injury watch" when it names nobody)
+        '<button type="button" class="pf-injchip" data-pf-injtoggle aria-expanded="false" aria-controls="' + id + '">⚠️ ' + esc(injuryCountLabel(injuryCount(g.injury))) +
+        ' <span class="pf-inj-caret" aria-hidden="true">▾</span></button>' +
         "</span>" +
         '<span class="pf-inj-detail" id="' + id + '" role="note" hidden>' + esc(g.injury) + "</span>";
     }
@@ -280,6 +281,20 @@
       '<span class="pf-card-foot">' + pick + '<span class="pf-foot-r">' + res + lightChip(g.light) + "</span></span>" +
       (href ? "</a>" : "</span>") + inj + "</article>";
   }
+
+  /** How many players an injury note names ("Barnes, Quickley and Murray-Boyles are uncertain (GTD)." → 3;
+   *  "Key players uncertain: A (Questionable), B (Out)" → 2); 0 when it names nobody we can count.
+   *  Same rule as functions/_shared/injury-warning.js and index.html. */
+  function injuryCount(note) {
+    var t = String(note || "").replace(/^⚠️\s*/, "").trim(), n = 0;
+    t.split(/[.;]\s+|\n/).forEach(function (sent) {
+      var m = sent.match(/^(?:[A-Z]{2,4}:\s*)?(.+?)\s+(?:is|are)\s+(?:uncertain|out|doubtful|questionable|listed|a game-time)/i);
+      if (m && !/:/.test(m[1]) && !/^key players?$/i.test(m[1].trim())) n += m[1].split(/\s*,\s*|\s+and\s+/).filter(Boolean).length;
+    });
+    if (!n) n = (t.match(/\((?:out|questionable|doubtful|gtd|day-to-day|game-time)[^)]*\)/gi) || []).length;
+    return n;
+  }
+  function injuryCountLabel(n) { return n > 0 ? n + " key injur" + (n === 1 ? "y" : "ies") : "Injury watch"; }
 
   /** Open or close a card's injury note (tap the chip or More; tap again to close). card: the .pf-card element.
    *  open: true / false, or leave it out to flip. Returns the new state. Only uses querySelector(All),
@@ -641,10 +656,17 @@
     ["tipsters", "/members", "Tipsters", "All members desks"],
     ["account", "/members/billing", "Account", "Billing and sign-in"],
   ];
+  // Not signed in: the Tips / Account tiles only lead to a sign-in wall, so one Founding Pass tile replaces them.
+  var HOME_TILES_FREE = [
+    ["today", "/today", "Today's games", "Every game, next 24 hours"],
+    ["results", "/results", "Results", "Every pick, wins and losses"],
+    ["tipsters", "/members#foundingPass", "Member desks", "4 live desks · $29/mo"],
+    ["members", "/members", "Sign in", "Already a member"],
+  ];
 
   return {
     PHONE_MQ: PHONE_MQ, LIGHT_LABEL: LIGHT_LABEL, BANNED: BANNED, SPORT_NAME: SPORT_NAME,
-    MATCH_TABS: MATCH_TABS, TAB_BAR: TAB_BAR, HOME_TILES: HOME_TILES, PROPS_PAUSED: PROPS_PAUSED,
+    MATCH_TABS: MATCH_TABS, TAB_BAR: TAB_BAR, HOME_TILES: HOME_TILES, HOME_TILES_FREE: HOME_TILES_FREE, PROPS_PAUSED: PROPS_PAUSED,
     esc: esc, lightOf: lightOf, lightRank: lightRank, isGreen: isGreen, sortGreenFirst: sortGreenFirst, topGreens: topGreens,
     splitPick: splitPick, splitMatch: splitMatch, gameIdFromHref: gameIdFromHref, matchHref: matchHref, rowFromParts: rowFromParts,
     gaugeSvg: gaugeSvg, lightChip: lightChip, cardHtml: cardHtml, classifyPanel: classifyPanel,
@@ -653,7 +675,7 @@
     sortProps: sortProps, propsGameMatches: propsGameMatches, propRowHtml: propRowHtml, activeTab: activeTab,
     GAME_SCALE: GAME_SCALE, PROPS_SCALE: PROPS_SCALE, TODAY_SPORTS: TODAY_SPORTS, NEXT_SOURCE: NEXT_SOURCE,
     todayCountLine: todayCountLine,
-    gameKeyRows: gameKeyRows, propsKeyRows: propsKeyRows, stackedKeyHtml: stackedKeyHtml, matchesLight: matchesLight, todayHref: todayHref,
+    injuryCount: injuryCount, gameKeyRows: gameKeyRows, propsKeyRows: propsKeyRows, stackedKeyHtml: stackedKeyHtml, matchesLight: matchesLight, todayHref: todayHref,
     sportCounts: sportCounts, sportChipsHtml: sportChipsHtml, noGamesText: noGamesText, nextStart: nextStart, sydneyWhen: sydneyWhen,
     abbrsOf: abbrsOf, teamSlug: teamSlug, logoSrc: logoSrc, teamColor: teamColor, teamAbbr: teamAbbr, badgeHtml: badgeHtml, logoHtml: logoHtml,
   };

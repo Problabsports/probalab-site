@@ -96,7 +96,7 @@ export async function onRequestGet() {
     <section class="panel" id="members-faq">
       <h2>Members FAQ</h2>
       <details class="faq-item"><summary>Which sports are covered?</summary>
-        <p>Live desks cover the sports we publish publicly: NBA, NFL, NHL, Premier League, Championship and tennis. Each tipster lists the sports it tips. We do not tip sports that are not live on the site.</p>
+        <p>Live desks cover the sports we publish publicly: NBA, NFL and NHL. Each tipster lists the sports it tips. We do not tip sports that are not live on the site.</p>
       </details>
       <details class="faq-item"><summary>How are tips delivered?</summary>
         <p>Tips appear on the members tipster desks on this site. Some desks also send Discord alerts when a tip qualifies. <a href="/members/discord">Link your Discord</a> to get the Premium role and the members channels. There is no Telegram channel.</p>
@@ -150,6 +150,7 @@ export async function onRequestGet() {
     body,
     noindex: false,
     signup: false,
+    ogImage: "/og-members.png", // desk names + Founding Pass $29/mo (tools/og/og-members.html)
   });
   return html(page, 200, 60);
 }

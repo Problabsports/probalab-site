@@ -20,13 +20,13 @@
 <meta property="og:title" content="ProbaLab: NBA, NFL &amp; NHL Predictions">
 <meta property="og:description" content="Who wins, how likely. Win chances for NBA, NFL and NHL games — posted before the start, with every result on the record.">
 <meta property="og:url" content="https://probalabsports.com/">
-<meta property="og:image" content="https://probalabsports.com/og-image.png">
+<meta property="og:image" content="https://probalabsports.com/og-image-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ProbaLab: NBA, NFL &amp; NHL Predictions">
 <meta name="twitter:description" content="Who wins, how likely. Win chances across NBA, NFL and NHL.">
-<meta name="twitter:image" content="https://probalabsports.com/og-image.png">
+<meta name="twitter:image" content="https://probalabsports.com/og-image-v2.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"ProbaLab","url":"https://probalabsports.com/"},{"@type":"Organization","name":"ProbaLab","url":"https://probalabsports.com/","logo":"https://probalabsports.com/icon-512.png","email":"hello@probalabsports.com"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -614,6 +614,12 @@ select.season { font: 600 12px var(--f-mono); letter-spacing: 0.06em; color: var
 .injury-popover.tipster-popover::before { content: ""; position: absolute; left: 16px; top: -6px; width: 10px; height: 10px; background: #121526; border-left: 1px solid var(--line-hi); border-top: 1px solid var(--line-hi); transform: rotate(45deg); }
 .injury-popover .tipster-pop-title { margin: 0 0 6px; font-family: var(--f-display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; color: #ffb020; }
 .injury-popover .tipster-pop-body { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink); }
+details.injury-watch-fold { display: block; }
+details.injury-watch-fold > summary { display: flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; min-height: 28px; }
+details.injury-watch-fold > summary::-webkit-details-marker { display: none; }
+details.injury-watch-fold .injury-watch-caret { color: #ffb020; font-size: 12px; transition: transform .15s; }
+details.injury-watch-fold[open] .injury-watch-caret { transform: rotate(180deg); }
+details.injury-watch-fold[open] .injury-watch-note { display: block; margin-top: 4px; }
 @media (max-width: 640px) { .injury-watch { padding: 7px 10px; font-size: 12.5px; } .injury-watch-label { font-size: 10.5px; } }
 .qbwarn.hot { color: var(--yellow); text-shadow: 0 0 10px rgba(245, 233, 0, 0.7); animation: qbpulse 2.4s ease-in-out infinite; }
 .qbwarn:hover, .qbwarn:focus-visible { color: var(--yellow); }
@@ -843,29 +849,21 @@ select.season { font: 600 12px var(--f-mono); letter-spacing: 0.06em; color: var
         <div id="homeGreenRecord" class="home-green" aria-live="polite"><a class="green-chip" href="/results">Green record · see Results</a></div><a class="home-proof" id="homeProof" href="/results#proof"><span><b>⏱ Timestamped</b> before every start</span><span><b>◎ Closing line</b> tracked on NBA &amp; NFL picks</span><span><b>Green</b> 65%+ chance · <b>Best value</b> price beats our fair price</span></a>
         <a class="members-cta-hero" href="/members"><svg class="members-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2"/></svg><span class="members-cta-text"><b>Members login / get access</b><small>Open the tipster desks</small></span></a>
         <div id="discordHeroSlot"></div>
-        <div class="record-cta-wrap">
-        <a class="record-cta" href="/results">
-          <span class="record-cta-ico" aria-hidden="true">◎</span>
-          <span class="record-cta-text"><b>Full record, losses included</b><small>Timestamped · CLV · CSV download</small></span>
-        </a>
-        <a class="record-cta-csv" href="/results.csv">Download CSV</a>
-      </div>
         <div id="yesterdayStrip" class="yest-strip" hidden aria-live="polite"></div>
 
 
         <div class="cta"><a class="btn primary today-btn" href="/today">Today's games →</a></div>
-        <div class="cta"><a class="btn primary" href="/results">Results →</a><a class="btn primary" href="/nba">NBA</a><a class="btn primary" href="/nfl">NFL</a><a class="btn primary" href="/nhl">NHL</a><a class="btn" href="/how-it-works">How it works</a></div>
       </div>
-      <div class="hp-col"><div class="hp-pick hp-pick-slot"><span class="lab">// Top pick</span><span class="who">Loading the top pick…</span><span class="vs">Predictions are posted about 48 hours before game time.</span></div><div id="homeSignupSlot"></div></div>
+      <div class="hp-col"><a class="hp-pick hp-pick-slot" href="/today"><span class="lab">// Today's top pick</span><span class="who">Today's top green pick</span><span class="vs">Win chances for every NBA, NFL and NHL game, posted about 48 hours before game time →</span></a><div id="homeSignupSlot"></div></div>
     </div>
     <section class="home-sec sportgrid-slot"><div class="head"><h2>Pick a sport</h2><span class="note">More sports are in the lab.</span></div>
-      <div class="sportgrid" aria-hidden="true"></div></section>
+      <div class="sportgrid"><a class="sport-tile live" href="/nba"><span class="st">● Live</span><span class="nm">NBA</span><span class="lg">Basketball</span><span class="go">Predictions →</span></a><a class="sport-tile live" href="/nfl"><span class="st">● Live</span><span class="nm">NFL</span><span class="lg">Gridiron</span><span class="go">Predictions →</span></a><a class="sport-tile live" href="/nhl"><span class="st">● Live</span><span class="nm">NHL</span><span class="lg">Ice hockey</span><span class="go">Predictions →</span></a></div></section>
   </section>
 
   <section class="view" id="view-sport" hidden>
     <div>
       <div class="eyebrow" id="spEyebrow">NBA · win predictions</div>
-      <h1>Who wins. <em>How likely.</em></h1>
+      <h1 id="spH1">NBA <em>predictions</em></h1>
       <p class="lede" id="spLede">Every game gets a win probability from our proprietary data model. It rates every player from recent box scores, reads the live injury report, and blends team strength, form and schedule into one number. Picks are timestamped before game time, then frozen. Every result stays on the record.</p>
     </div>
     <nav class="subtabs" id="subtabs" aria-label="NBA sections">
@@ -1013,6 +1011,8 @@ function mountHomeSignup() {
   if (!slot) return;
   if (!HOME_SIGNUP) { const t = document.createElement("div"); t.innerHTML = homeSignupHtml("home-top-pick"); HOME_SIGNUP = t.firstElementChild; }
   slot.replaceWith(HOME_SIGNUP);
+  // Unlocked or signed in: free-board.js swaps the card for the Live Member Desks strip (or removes it).
+  window.PLGate?.refreshHome?.();
 }
 // Submit: the shared sign-up in /free-board.js (optional Turnstile → /api/subscribe). Success also unlocks the
 // free board on this device (pl_free_unlocked), so the callout and the board's unlock card do the same thing.
@@ -1634,18 +1634,10 @@ function renderHome() {
         <div id="homeGreenRecord" class="home-green" aria-live="polite"><a class="green-chip" href="/results">Green picks: loading…</a></div><a class="home-proof" id="homeProof" href="/results#proof"><span><b>⏱ Timestamped</b> before every start</span><span><b>◎ Closing line</b> tracked on NBA &amp; NFL picks</span><span><b>Green</b> 65%+ chance · <b>Best value</b> price beats our fair price</span></a>
         <a class="members-cta-hero" href="/members"><svg class="members-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2"/></svg><span class="members-cta-text"><b>Members login / get access</b><small>Open the tipster desks</small></span></a>
         <div id="discordHeroSlot"></div>
-        <div class="record-cta-wrap">
-        <a class="record-cta" href="/results">
-          <span class="record-cta-ico" aria-hidden="true">◎</span>
-          <span class="record-cta-text"><b>Full record, losses included</b><small>Timestamped · CLV · CSV download</small></span>
-        </a>
-        <a class="record-cta-csv" href="/results.csv">Download CSV</a>
-      </div>
         <div id="yesterdayStrip" class="yest-strip" hidden aria-live="polite"></div>
 
 
         <div class="cta"><a class="btn primary today-btn" href="/today">Today's games →</a></div>
-        <div class="cta"><a class="btn primary" href="/results">Results →</a><a class="btn primary" href="/nba">NBA</a><a class="btn primary" href="/nfl">NFL</a><a class="btn primary" href="/nhl">NHL</a><a class="btn" href="/how-it-works">How it works</a></div>
       </div>
       <div class="hp-col">${pickCard}<div id="homeSignupSlot"></div></div>
     </div>
@@ -1922,14 +1914,27 @@ function injuryExcerpt(note, max = 96) {
   if (sp > Math.floor(max * 0.55)) cut = cut.slice(0, sp);
   return { text: cut.replace(/[.,;:]\s*$/, ""), more: true };
 }
+/** How many players a feed injury note names: "Barnes, Quickley and Murray-Boyles are uncertain (GTD)." → 3;
+ *  "Key players uncertain: A (Questionable), B (Out)" → 2. 0 when the note names nobody we can count. */
+function injuryCount(note) {
+  const t = String(note || "").replace(/^⚠️\s*/u, "").trim();
+  let n = 0;
+  for (const sent of t.split(/[.;]\s+|\n/)) {
+    const m = sent.match(/^(?:[A-Z]{2,4}:\s*)?(.+?)\s+(?:is|are)\s+(?:uncertain|out|doubtful|questionable|listed|a game-time)/i);
+    if (m && !/:/.test(m[1]) && !/^key players?$/i.test(m[1].trim())) n += m[1].split(/\s*,\s*|\s+and\s+/).filter(Boolean).length;
+  }
+  if (!n) n = (t.match(/\((?:out|questionable|doubtful|gtd|day-to-day|game-time)[^)]*\)/gi) || []).length;
+  return n;
+}
+const injuryCountLabel = (n) => (n > 0 ? `${n} key injur${n === 1 ? "y" : "ies"}` : "Injury watch");
+// Short notes show inline; long lists fold into <details> ("⚠️ 3 key injuries ▾"). On a locked game (free-board.js)
+// the strip is inert and .injury-watch-note stays blurred inside the <details>.
 const injuryBtn = (g) => {
   const note = injuryWarnNote(g);
   if (!note) return "";
   const { text, more } = injuryExcerpt(note);
-  const moreBtn = more
-    ? `<button type="button" class="injury-warn-btn injury-watch-more" data-injury-note="${esc(note)}" aria-expanded="false" aria-label="Show full injury note">more</button>`
-    : "";
-  return `<span class="injury-watch" role="note"><span class="injury-watch-label">⚠️ Injury watch</span><span class="injury-watch-note">${esc(text)}${more ? "…" : ""}</span>${moreBtn}</span>`;
+  if (more) return `<details class="injury-watch injury-watch-fold" role="note"><summary class="injury-watch-sum"><span class="injury-watch-label">⚠️ ${esc(injuryCountLabel(injuryCount(note)))}</span><span class="injury-watch-caret" aria-hidden="true">▾</span></summary><span class="injury-watch-note">${esc(note)}</span></details>`;
+  return `<span class="injury-watch" role="note"><span class="injury-watch-label">⚠️ Injury watch</span><span class="injury-watch-note">${esc(text)}</span></span>`;
 };
 const noteBtn = (g) => hasNote(g) ? `<button type="button" class="qbwarn hot" data-qb="${esc(g.game_id)}" aria-label="Important note" title="Important note">⚠</button>` : "";
 const noteLegend = (games) => games.some(hasNote) ? `<span><b class="qbwarn hot" aria-hidden="true">⚠</b> IMPORTANT NOTE</span>` : "";
@@ -2182,6 +2187,8 @@ const HERO = {
 };
 function setSportChrome(sp, tabKey) {
   document.getElementById("spEyebrow").textContent = HERO[sp][0];
+  // One "Who wins. How likely." per page (the home hero); the sport view names its sport instead.
+  document.getElementById("spH1").innerHTML = `${esc(sp.toUpperCase())} <em>predictions</em>`;
   document.getElementById("spLede").textContent = HERO[sp][1];
   const st = document.getElementById("subtabs");
   st.setAttribute("aria-label", `${sp.toUpperCase()} sections`);

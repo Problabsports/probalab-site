@@ -136,9 +136,12 @@ export async function onRequestGet(ctx) {
   if (nfl === null) parts.push(`<section class="panel" id="nfl"><h2>NFL</h2><p>We couldn't load NFL results just now.</p></section>`);
   else parts.push(sportPanel("nfl", "NFL", nfl, "/results?sport=nfl"));
   parts.push(sportPanel("nhl", "NHL", nhl || [], "/results?sport=nhl"));
-  parts.push(sportPanel("epl", "Premier League", epl || [], "/results?sport=epl"));
-  parts.push(sportPanel("championship", "Championship", champ || [], "/results?sport=championship"));
-  parts.push(sportPanel("tennis", "Tennis", tennis || [], "/results?sport=tennis"));
+  // Paused sports (Championship / tennis 28 Nov 2026, EPL 29 Nov 2026): past record only, folded away under the live ones.
+  parts.push(`<details class="panel paused-sports" id="paused"><summary><b>Paused sports · past record</b> (Premier League, Championship, tennis)</summary>
+  ${sportPanel("epl", "Premier League", epl || [], "/results?sport=epl")}
+  ${sportPanel("championship", "Championship", champ || [], "/results?sport=championship")}
+  ${sportPanel("tennis", "Tennis", tennis || [], "/results?sport=tennis")}
+  </details>`);
 
   const all = [...(nba || []), ...(nfl || []), ...(nhl || []), ...(epl || []), ...(champ || []), ...(tennis || [])];
   const overall = summary(all);
@@ -151,12 +154,12 @@ export async function onRequestGet(ctx) {
   <p><b>A plain reading:</b> a 70% call should miss about 3 in 10. If the 70–75% bucket has won roughly seven times in ten over a large sample, the model is well calibrated there. Early-season buckets with few picks will jump around.</p>
   <section class="panel" id="overall">
     <h2>Overall · ${overall.n ? `${overall.w} of ${overall.n} (${pct(overall.rate)})` : "no graded picks yet"}</h2>
-    ${overall.n ? `<p>Sample size: <b>${overall.n}</b> graded picks across every live sport. Expected correct from the model's own figures: about ${overall.exp.toFixed(1)}.</p>
+    ${overall.n ? `<p>Sample size: <b>${overall.n}</b> graded picks across every sport we have covered, paused ones included. Expected correct from the model's own figures: about ${overall.exp.toFixed(1)}.</p>
     ${chartSvg(overallBands)}
     ${tableHtml(overallBands)}
     <p class="small">Accuracy score (average squared error): <b>${overall.brier.toFixed(3)}</b>.</p>` : `<p>No graded picks yet.</p>`}
   </section>
-  <nav class="crumbs" aria-label="Jump to sport"><a href="#nba">NBA</a> · <a href="#nfl">NFL</a> · <a href="#nhl">NHL</a> · <a href="#epl">Premier League</a> · <a href="#championship">Championship</a> · <a href="#tennis">Tennis</a> · <a href="/results">Results →</a> · <a href="/lights">How the lights work</a> · <a href="/today">Today's games →</a></nav>
+  <nav class="crumbs" aria-label="Jump to sport"><a href="#nba">NBA</a> · <a href="#nfl">NFL</a> · <a href="#nhl">NHL</a> · <a href="#paused">Paused sports</a> · <a href="/results">Results →</a> · <a href="/lights">How the lights work</a> · <a href="/today">Today's games →</a></nav>
   ${parts.join("\n")}
   <p class="note">Probabilities come from ProbaLab's own model. They are for entertainment, not advice. Figures match the sport record pages for the same graded set.</p>`;
 

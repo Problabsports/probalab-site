@@ -8,6 +8,7 @@
  * One inline unlock card sits above the first locked game. Submitting it posts to /api/subscribe (Supabase
  * newsletter_signups; an email already on file still returns ok), then sets pl_free_unlocked=1 and unblurs every
  * game straight away, no reload. The home page callout uses PLSignup.submit too, so it unlocks the board as well.
+ * Once unlocked, the home callout is swapped for the Live Member Desks strip (refreshHome, below).
  */
 (function () {
   "use strict";
@@ -131,7 +132,9 @@
     ".pl-lock-card .injury-watch-label,.pl-lock-row .injury-watch-label{text-shadow:none!important;opacity:.85}",
     ".pl-lock-pf .pf-card-inj{pointer-events:none!important}",
     "html.pf .pl-lock-pf .pf-injchip{border-color:var(--pf-line-hi,#343d5e)!important;background:transparent!important;cursor:default!important}",
-    ".pl-lock-card .injury-watch-more,.pl-lock-row .injury-watch-more,.pl-lock-pf .pf-inj-more{display:none!important}",
+    ".pl-lock-card .injury-watch-caret,.pl-lock-card .injury-watch-more,.pl-lock-row .injury-watch-more,.pl-lock-pf .pf-inj-more{display:none!important}",
+    // a long list folded in <details> (app cards) stays shut while locked, even if it was open before the lock
+    ".pl-lock-card details.injury-watch-fold[open] .injury-watch-note{display:none!important}",
     ".pl-lock-card.tip,.pl-lock-card.super{border-color:var(--line-hi,#2a3150)!important;box-shadow:none!important}",
     ".pl-lock-card.tip::before,.pl-lock-card.super::before{display:none!important}",
     ".pl-lock-row.has-value{background:none!important}",
@@ -196,7 +199,7 @@
   var observer = null, timer = null, active = false;
   function visible(el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
   // Injury watch controls on a locked game leave the tab order too (CSS pointer-events only stops taps/clicks).
-  var INJ_CTRL = ".injury-watch-more,.pf-injchip,.pf-inj-more";
+  var INJ_CTRL = ".injury-watch-more,.injury-watch-sum,.pf-injchip,.pf-inj-more";
   function injuryTeaser(el, locked) {
     if (!el.querySelectorAll) return;
     el.querySelectorAll(INJ_CTRL).forEach(function (b) {
@@ -242,6 +245,8 @@
   }
   function placeCard(before) {
     var wrap = cardEl && cardEl.parentNode && cardEl.parentNode.classList && cardEl.parentNode.classList.contains("pl-unlock-wrap") ? cardEl.parentNode : null;
+    // Home page: the sign-up card under the top pick already asks for the email, so no second gate card there.
+    if (before && isHome() && homeSignupShown()) before = null;
     if (!before) { if (wrap) wrap.remove(); return; }
     if (wrap && wrap.nextElementSibling === before) return; // already in place: keep typed email / widget
     if (!cardEl) cardEl = buildCard();
@@ -250,6 +255,11 @@
     if (wrap) wrap.remove();
     w.appendChild(cardEl);
     before.parentNode.insertBefore(w, before);
+  }
+  function homeSignupShown() {
+    var els = document.querySelectorAll(".home-signup[data-home-signup]");
+    for (var i = 0; i < els.length; i++) if (visible(els[i])) return true;
+    return false;
   }
   function schedule() { if (!timer) timer = setTimeout(apply, 60); }
 
@@ -260,67 +270,128 @@
     if (observer) { observer.disconnect(); observer = null; }
     clearLocks();
     if (cardEl) cardEl.innerHTML = doneHtml();
-    showBridge();
+    refreshHome();
   }
 
-  // ------------------------------------------------------------------ upgrade bridge (home page only)
-  // Once the free board is unlocked by email on this device, a slim card above the home view compares the free
-  // board with the paid Founding Pass. Never shown to a signed-in member; dismissable (remembered on this device).
+  // ------------------------------------------------------------------ Live Member Desks strip (home page only)
+  // Once the free board is unlocked on this device, the home sign-up card (desktop hero + phone home) is swapped
+  // for a compact strip of the paid desks: name, open tips, W–L and units, plus the $29/mo Founding Pass CTA.
+  // Never shown to a signed-in member (the sign-up card just goes); dismissable (remembered on this device).
+  // Numbers come from /data/desks-summary.json: a static file written by tools/build_desks_summary.py from the
+  // local desk snapshots and served by the CDN. No Supabase call from here, ever; if the file is missing or older
+  // than 48 hours the strip shows desk names only.
   var WHOP_FOUNDING_URL = "https://whop.com/probalab-sports/probalab-all-access-founding-pass"; // = functions/_shared/membership.js
-  var BRIDGE_KEY = "pl_bridge_dismissed";
-  var BRIDGE_CSS = [
-    ".pl-bridge{position:relative;margin:14px 0 4px;padding:14px 44px 14px 16px;border:1px solid var(--line-hi,#2a3150);border-left:3px solid var(--magenta,#ff2fc0);border-radius:12px;",
+  var DESKS_KEY = "pl_bridge_dismissed"; // same key as the old upgrade bridge, so a past dismissal still holds
+  var DESKS_URL = "/data/desks-summary.json";
+  var DESKS_STALE_MS = 48 * 3600e3;
+  var DESKS = [["probalab", "ProbaLab"], ["john", "John's Tips"], ["sniper", "Closing Line Sniper"], ["nfl-totals", "NFL Totals", "Beta"]];
+  var DESKS_CSS = [
+    ".pl-desks{position:relative;margin:14px 0 4px;padding:14px 44px 14px 16px;border:1px solid var(--line-hi,#2a3150);border-left:3px solid var(--magenta,#ff2fc0);border-radius:12px;",
     "background:linear-gradient(120deg,rgba(255,47,192,.08),rgba(25,227,255,.05) 60%);color:var(--ink,#e8ecf5)}",
-    "main:has(#view-home[hidden]) .pl-bridge{display:none}",
-    ".pl-bridge .plb-title{margin:0 0 8px;font:700 16px/1.3 var(--f-display,inherit)}",
-    ".pl-bridge .plb-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}",
-    ".pl-bridge .plb-col{padding:8px 10px;border-radius:8px;background:rgba(7,8,15,.45);font-size:13.5px;line-height:1.4}",
-    ".pl-bridge .plb-col b{display:block;margin:0 0 2px;font:600 11px var(--f-mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#8a96ab)}",
-    ".pl-bridge .plb-col.plb-paid b{color:var(--magenta,#ff2fc0)}",
-    ".pl-bridge .plb-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}",
-    ".pl-bridge .plb-go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--magenta,#ff2fc0);color:#fff;font:700 14px var(--f-display,inherit);letter-spacing:.05em;text-transform:uppercase;text-decoration:none}",
-    ".pl-bridge .plb-more{color:var(--cyan,#19e3ff);font-size:14px}",
-    ".pl-bridge .plb-fine{margin:8px 0 0;font-size:12px;color:var(--muted,#8a96ab)}",
-    ".pl-bridge .plb-x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--muted,#8a96ab);font-size:20px;line-height:1;cursor:pointer}",
-    ".pl-bridge .plb-x:hover,.pl-bridge .plb-x:focus-visible{color:var(--ink,#fff);background:rgba(255,255,255,.06)}",
-    "@media (max-width:560px){.pl-bridge .plb-cols{grid-template-columns:1fr}.pl-bridge .plb-go{flex:1 1 100%;justify-content:center}}",
+    ".pl-desks .pld-eyebrow{margin:0 0 4px;font:600 11px var(--f-mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan,#19e3ff)}",
+    ".pl-desks .pld-title{margin:0 0 10px;font:700 16px/1.3 var(--f-display,inherit)}",
+    ".pl-desks .pld-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}",
+    ".pl-desks .pld-list li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;padding:7px 10px;border-radius:8px;background:rgba(7,8,15,.45);font-size:13.5px}",
+    ".pl-desks .pld-list b{font-weight:700}.pl-desks .pld-beta{margin-left:6px;font:600 10px var(--f-mono,monospace);letter-spacing:.1em;text-transform:uppercase;color:var(--orange,#ffb020)}",
+    ".pl-desks .pld-stat{font:12.5px var(--f-mono,monospace);color:var(--muted,#8a96ab)}.pl-desks .pld-stat .pos{color:var(--green,#2ee59d)}.pl-desks .pld-stat .neg{color:var(--red,#ff5470)}",
+    ".pl-desks .pld-stat:empty{display:none}",
+    ".pl-desks .plb-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}",
+    ".pl-desks .plb-go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--magenta,#ff2fc0);color:#fff;font:700 14px var(--f-display,inherit);letter-spacing:.05em;text-transform:uppercase;text-decoration:none}",
+    ".pl-desks .plb-more{color:var(--cyan,#19e3ff);font-size:14px}",
+    ".pl-desks .plb-fine{margin:8px 0 0;font-size:12px;color:var(--muted,#8a96ab)}",
+    ".pl-desks .plb-x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--muted,#8a96ab);font-size:20px;line-height:1;cursor:pointer}",
+    ".pl-desks .plb-x:hover,.pl-desks .plb-x:focus-visible{color:var(--ink,#fff);background:rgba(255,255,255,.06)}",
+    "@media (max-width:560px){.pl-desks .plb-go{flex:1 1 100%;justify-content:center}}",
   ].join("");
-  function bridgeHtml() {
+  function desksHtml() {
     return '<button type="button" class="plb-x" aria-label="Dismiss">×</button>' +
-      '<p class="plb-title">Free board unlocked. Want the staked desks?</p>' +
-      '<div class="plb-cols">' +
-      '<div class="plb-col"><b>Free board</b>H2H fair odds and win chances for every NBA, NFL &amp; NHL game.</div>' +
-      '<div class="plb-col plb-paid"><b>Paid members · Founding Pass</b>Unlocks 3 core desks (ProbaLab, John\'s Desk &amp; Sniper) + NFL Totals (Beta), with Discord pick &amp; result alerts.</div>' +
-      "</div>" +
-      '<div class="plb-row"><a class="plb-go" href="' + WHOP_FOUNDING_URL + '" target="_blank" rel="noopener noreferrer" data-whop-cta="home-bridge">Join Founding Pass — $29/mo</a>' +
+      '<p class="pld-eyebrow">✓ Free board unlocked · Live member desks</p>' +
+      '<p class="pld-title">Want the staked desks?</p>' +
+      '<ul class="pld-list">' + DESKS.map(function (d) {
+        return '<li data-desk="' + esc(d[0]) + '"><span><b>' + esc(d[1]) + "</b>" + (d[2] ? '<span class="pld-beta">' + esc(d[2]) + "</span>" : "") +
+          '</span><span class="pld-stat" data-desk-stat="' + esc(d[0]) + '"></span></li>';
+      }).join("") + "</ul>" +
+      '<div class="plb-row"><a class="plb-go" href="' + WHOP_FOUNDING_URL + '" target="_blank" rel="noopener noreferrer" data-whop-cta="home-desks">Join Founding Pass — $29/mo</a>' +
       '<a class="plb-more" href="/members">See the members desks →</a></div>' +
-      '<p class="plb-fine">10 founding spots. No guaranteed winners. 18+.</p>';
+      '<p class="plb-fine">All 4 desks + Discord pick &amp; result alerts. 10 founding spots. No guaranteed winners. 18+.</p>';
   }
-  function bridgeEligible() {
-    var p = location.pathname;
-    return (p === "/" || p === "/index.html") && store.get(KEY) === "1" && !memberSession() && store.get(BRIDGE_KEY) !== "1";
+  /** "25 open · 146–52 · +0.1u" from one desk row of desks-summary.json ("" when there is nothing to show). */
+  function deskStatHtml(d) {
+    if (!d) return "";
+    var parts = [];
+    if (d.open > 0) parts.push(esc(d.open) + " open");
+    if (d.w != null && d.l != null && d.w + d.l > 0) parts.push(esc(d.w) + "–" + esc(d.l));
+    if (typeof d.units === "number" && isFinite(d.units) && d.w + d.l > 0) {
+      var u = Math.round(d.units * 10) / 10;
+      parts.push('<span class="' + (u >= 0 ? "pos" : "neg") + '">' + (u > 0 ? "+" : u < 0 ? "−" : "") + Math.abs(u).toFixed(1) + "u</span>");
+    }
+    return parts.join(" · ");
   }
-  function showBridge() {
-    if (!bridgeEligible() || document.getElementById("plBridge")) return;
-    var home = document.getElementById("view-home");
-    if (!home || !home.parentNode) return;
-    if (!document.getElementById("pl-bridge-css")) {
+  var desksData = null;
+  function loadDesks() {
+    if (desksData) return desksData;
+    desksData = (typeof fetch === "function" ? fetch(DESKS_URL) : Promise.reject(new Error("no fetch")))
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        var t = j && Date.parse(j.generated_at);
+        if (!j || !Array.isArray(j.desks) || !isFinite(t) || now() - t > DESKS_STALE_MS) return null;
+        return j;
+      })
+      .catch(function () { return null; });
+    return desksData;
+  }
+  function fillDesks(el) {
+    loadDesks().then(function (j) {
+      if (!j || !el.querySelectorAll) return;
+      el.querySelectorAll("[data-desk-stat]").forEach(function (s) {
+        var id = s.getAttribute("data-desk-stat");
+        s.innerHTML = deskStatHtml(j.desks.filter(function (d) { return d.id === id; })[0]);
+      });
+    });
+  }
+  var isHome = function () { var p = location.pathname; return p === "/" || p === "/index.html"; };
+  /** What the home sign-up slot shows: "member" (nothing), "desks" (the strip), "hidden" (dismissed) or "signup". */
+  function homeState() {
+    if (memberSession()) return "member";
+    if (store.get(KEY) !== "1") return "signup";
+    return store.get(DESKS_KEY) === "1" ? "hidden" : "desks";
+  }
+  function desksEligible() { return isHome() && homeState() === "desks"; }
+  var desksEls = {};
+  function desksEl(where) {
+    if (desksEls[where]) return desksEls[where];
+    if (!document.getElementById("pl-desks-css")) {
       var st = document.createElement("style");
-      st.id = "pl-bridge-css";
-      st.textContent = BRIDGE_CSS;
+      st.id = "pl-desks-css";
+      st.textContent = DESKS_CSS;
       document.head.appendChild(st);
     }
     var b = document.createElement("aside");
-    b.id = "plBridge";
-    b.className = "pl-bridge";
-    b.setAttribute("aria-label", "ProbaLab members upgrade");
-    b.innerHTML = bridgeHtml();
-    b.querySelector(".plb-x").addEventListener("click", function () { store.set(BRIDGE_KEY, "1"); b.remove(); });
-    home.parentNode.insertBefore(b, home);
+    b.id = where === "phone-home" ? "plDesksPhone" : "plDesks";
+    b.className = "pl-desks";
+    b.setAttribute("aria-label", "ProbaLab live member desks");
+    b.innerHTML = desksHtml();
+    b.querySelector(".plb-x").addEventListener("click", function () { store.set(DESKS_KEY, "1"); refreshHome(); });
+    fillDesks(b);
+    desksEls[where] = b;
+    return b;
+  }
+  /** Home page: once unlocked (or signed in) the "Unlock the full free board" card has done its job, so it is
+   *  swapped for the desks strip (or removed for members / after a dismiss). Called by the desktop home
+   *  (index.html mountHomeSignup), the phone home (phone.js) and after an unlock. */
+  function refreshHome() {
+    if (!isHome()) return;
+    var st = homeState();
+    if (st === "signup") return;
+    document.querySelectorAll(".home-signup[data-home-signup], .pl-desks").forEach(function (el) {
+      var where = el.getAttribute("data-home-signup") || (el.id === "plDesksPhone" ? "phone-home" : "home-top-pick");
+      if (st === "desks") { var d = desksEl(where); if (d !== el) el.replaceWith(d); }
+      else el.remove();
+    });
   }
 
   function start() {
-    showBridge();
+    refreshHome();
     if (isUnlocked() || !PATH_OK.test(location.pathname)) return;
     var st = document.createElement("style");
     st.id = "pl-gate-css";
@@ -334,7 +405,7 @@
   }
 
   window.PLSignup = { submit: submit, loadTurnstile: loadTurnstile };
-  window.PLGate = { unlock: unlock, isUnlocked: isUnlocked, apply: function () { if (active) apply(); }, FREE_PER_SPORT: FREE_PER_SPORT, PATH_OK: PATH_OK, bridgeEligible: bridgeEligible, showBridge: showBridge };
+  window.PLGate = { unlock: unlock, isUnlocked: isUnlocked, apply: function () { if (active) apply(); }, FREE_PER_SPORT: FREE_PER_SPORT, PATH_OK: PATH_OK, desksEligible: desksEligible, refreshHome: refreshHome, homeState: homeState, isMember: memberSession, deskStatHtml: deskStatHtml };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();

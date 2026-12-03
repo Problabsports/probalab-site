@@ -685,7 +685,7 @@ export function renderResultsPage(views, filters = { sport: "all", light: "green
     <p>Green picks, on each sport's own scale: <b>${esc(rateLine(gAll.w, gAll.n))}</b>.</p>
     ${uAll.priced_picks ? `<p class="units-line">Units, Green + Best value at posted price: <b class="${uAll.pnl_u >= 0 ? "pos" : "neg"}">${esc(unitsLine(uAll))}</b>.</p>` : ""}
     ${sAll.n ? `<p>${esc(labelLong("SUPER"))} below the green range (NBA only, where the bookmaker price beat our fair price): <b>${esc(rateLine(sAll.w, sAll.n))}</b>. Green + Best value: <b>${esc(rateLine(topW, topN))}</b>. A green pick that was also Best value counts once, as green.</p>` : ""}
-    <p class="small">It is fair to add the green totals because each pick is already marked green on that sport's own cut-off — ${esc(greenSummary().replace(/; /g, ", "))} — not because those cut-offs are the same. <a href="/lights">How the lights work</a> · <a href="/how-it-works">How it works</a></p>
+    <p class="small">It is fair to add the green totals because each pick is already marked green on that sport's own cut-off — ${esc(greenSummary({ sports: views.filter((v) => !v.error && (v.rows || []).some((r) => isGreenLight(r.light))).map((v) => v.sport) }).replace(/; /g, ", "))} — not because those cut-offs are the same. <a href="/lights">How the lights work</a> · <a href="/how-it-works">How it works</a></p>
     <p class="small">All picks, every light: ${esc(rateLine(tAll.w, tAll.n))}. Units below are 1 unit per pick at the recorded posted price — a way to track the record, not a staking plan.</p>
   </section>` : `<section class="panel"><p>No finished picks yet.</p></section>`;
 

@@ -286,7 +286,10 @@ export const asHead = async (get, ctx) => {
   return new Response(null, { status: r.status, headers: r.headers });
 };
 
-export function shell({ title, description, path, body, jsonld, noindex = false, ogType = "website", signup = true }) {
+// ogImage: the share card for this page (1200x630, at the site root). Bump the file name when the art changes:
+// X and Discord cache cards by image URL, so overwriting a file in place never refreshes old cards.
+export const OG_IMAGE = "/og-image-v2.png";
+export function shell({ title, description, path, body, jsonld, noindex = false, ogType = "website", signup = true, ogImage = OG_IMAGE }) {
   const url = ORIGIN + path;
   return `<!doctype html>
 <html lang="en-AU">
@@ -304,13 +307,13 @@ ${noindex ? `<meta name="robots" content="noindex">` : `<link rel="canonical" hr
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(url)}">
-<meta property="og:image" content="${ORIGIN}/og-image.png">
+<meta property="og:image" content="${ORIGIN}${esc(ogImage)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${ORIGIN}/og-image.png">
+<meta name="twitter:image" content="${ORIGIN}${esc(ogImage)}">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -437,7 +440,7 @@ export function renderGame(g, all, rec, review = null, inj = null) {
     endDate: new Date(new Date(g.start_utc).getTime() + (g.sport === "nfl" ? 3.5 : 2.5) * 3600e3).toISOString(),
     eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     ...(venue ? { location: venue } : {}),
-    image: [`${ORIGIN}/og-image.png`, `${ORIGIN}/icon-512.png`],
+    image: [`${ORIGIN}${OG_IMAGE}`, `${ORIGIN}/icon-512.png`],
     description,
     organizer: league,
     homeTeam: team(H), awayTeam: team(A),

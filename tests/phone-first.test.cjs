@@ -117,6 +117,10 @@ assert.equal(P.activeTab("/results", ""), "results");
 assert.equal(P.activeTab("/members/tips/john", ""), "members");
 assert.deepEqual(P.HOME_TILES.map((t) => t[2]), ["Today's games", "Tips", "Results", "Tipsters", "Account"]);
 assert.ok(!P.HOME_TILES.concat(P.TAB_BAR).some((t) => /^\/props/.test(t[1])), "no tab or tile links to /props");
+// not signed in: no tiles that only lead to a sign-in wall; one Founding Pass tile instead
+assert.deepEqual(P.HOME_TILES_FREE.map((t) => t[1]), ["/today", "/results", "/members#foundingPass", "/members"]);
+assert.ok(P.HOME_TILES_FREE.some((t) => /\$29\/mo/.test(t[3])), "price on the members tile");
+assert.ok(fs.readFileSync(path.join(__dirname, "..", "phone.js"), "utf8").includes("P.HOME_TILES_FREE"), "phone home uses the free tiles for non-members");
 
 // ---------------------------------------------------------------- service worker: never stores member data
 const O = "https://probalabsports.com";

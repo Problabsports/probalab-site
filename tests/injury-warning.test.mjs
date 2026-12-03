@@ -1,4 +1,4 @@
-import { injuryOf, injuryBadge, injuryExcerpt, applyInjuryPreviewDemo } from "../functions/_shared/injury-warning.js";
+import { injuryOf, injuryBadge, injuryExcerpt, applyInjuryPreviewDemo, injuryCount } from "../functions/_shared/injury-warning.js";
 
 function assert(cond, msg) { if (!cond) throw new Error(msg); }
 
@@ -16,8 +16,12 @@ assert(!badge.includes("injury-watch-more"), "short note needs no more");
 
 const long = "Key players uncertain: " + "Name (Questionable), ".repeat(8) + "Last (Out)";
 const longBadge = injuryBadge({ injury_warning: true, injury_note: long });
-assert(longBadge.includes("injury-watch-more"), "long note has more");
-assert(longBadge.includes("data-injury-note="), "full note on more button");
+assert(longBadge.includes("injury-watch-more"), "long note has the toggle");
+assert(longBadge.includes("data-injury-note="), "full note on the toggle button");
+assert(longBadge.includes("⚠️ 9 key injuries"), "long list collapses to a counted badge");
+assert(!longBadge.includes("injury-watch-note"), "no wrapped excerpt on the compact badge");
+assert(!/<details/.test(longBadge), "server rows sit inside links: button toggle, never <details>");
+assert(injuryCount("Barnes, Quickley and Murray-Boyles are uncertain (GTD).") === 3, "count names");
 assert(injuryBadge({ injury_warning: false }) === "", "no badge when false");
 
 const ex = injuryExcerpt("short note");
