@@ -98,13 +98,11 @@
   var ICONS = {
     home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/>',
     today: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/>',
-    props: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    sports: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.3 3.9 5.1 3.9 8.5s-1.3 6.2-3.9 8.5M12 3.5C9.4 5.8 8.1 8.6 8.1 12s1.3 6.2 3.9 8.5"/>',
     results: '<path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 12v4M8.5 20h7M10 16h4v4h-4z"/>',
     members: '<circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
     tips: '<path d="M12 3 4 6v6c0 4.5 3.4 7.6 8 9 4.6-1.4 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
     tipsters: '<circle cx="9" cy="9" r="3.2"/><circle cx="17" cy="10" r="2.6"/><path d="M3 20a6 6 0 0 1 12 0M14.5 20a4.5 4.5 0 0 1 7-3.7"/>',
-    nflprops: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
-    nhlprops: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     account: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18M7 15h4"/>',
   };
   var icon = function (k) { return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (ICONS[k] || "") + "</svg>"; };
@@ -119,6 +117,16 @@
     }).join("");
     document.body.appendChild(nav);
     root.classList.add("pf-has-tabbar");
+    // Sports (middle tab): a small sheet with NBA · NFL · NHL; the plain link (/nba) still works without it
+    var sp = $('[data-pf-tabkey="sports"]', nav);
+    if (sp) sp.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      var here = (location.pathname.match(/^\/(nba|nfl|nhl)/) || [])[0] || "";
+      sheet("Sports", '<ul class="pf-sheet-list pf-sports-sheet">' + P.SPORTS_SHEET.map(function (x) {
+        return '<li><a href="' + x[0] + '"' + (here === x[0] ? ' aria-current="page"' : "") + "><b>" + esc(x[1]) + "</b><small>" + esc(x[2]) + "</small></a></li>";
+      }).join("") + '<li><a href="/today"><b>All sports today</b><small>Next 24 hours</small></a></li></ul>', sp);
+    });
   }
   function markTab() {
     var k = P.activeTab(location.pathname, location.hash);
@@ -131,6 +139,16 @@
   // ------------------------------------------------------------------ /today board → match cards
   function rowsFromToday(doc) {
     var out = [];
+    // Phase 2.1: /today is matchup cards; each card carries its numbers as data attributes
+    var cards = $$("article.mc[data-sport]:not(.mc-done)", doc);
+    if (cards.length) {
+      cards.forEach(function (card) {
+        var row = P.rowFromCard(function (k) { return card.getAttribute("data-" + k); });
+        row.el = card;
+        out.push(row);
+      });
+      return out;
+    }
     $$("section.panel[id]", doc).forEach(function (sec) {
       $$("ul.today-games > li:not(.head):not(.pl-unlock-wrap)", sec).forEach(function (li) {
         var m = $(".m", li), links = m ? $$(".team-link", m) : [];
@@ -181,6 +199,7 @@
 
   function todayPage() {
     root.classList.add("pf-today");
+    if ($(".board-bar")) return; // Phase 2.1: the server board (matchup cards + control bar) is already phone-ready
     sportChips();
     countLine();
     var all = rowsFromToday(document);
@@ -688,8 +707,8 @@
       else if (el.matches("p.eyebrow")) o = 1;
       else if (el.matches("h1")) o = 2;
       else if (el.matches(".pf-rtop")) o = 3;
-      else if (el.id === "growth") o = 4;
-      else if (el.matches(".record-grid")) o = 5;
+      else if (el.id === "growth") o = 5; // the sport scoreboard (o 4) comes first
+      else if (el.matches(".record-grid")) o = 4;
       else if (el.matches("p:not(.note)") && !seenIntro) { o = 6; seenIntro = true; el.classList.add("pf-replaced"); } // intro: its links are in the Green results box
       else if (el.matches(".green-lead, .pf-lkey")) o = 7;
       else if (el.matches(".trust-strip")) o = 8;
@@ -1007,7 +1026,17 @@
   var deferredPrompt = null;
   function installable() {
     if ("serviceWorker" in navigator && location.protocol === "https:") {
-      navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () {});
+      // A phone still running an older worker (the November shells) swaps to the new one on this visit: check for an
+      // update straight away, and reload once when the new worker takes over so the page and its data are fresh.
+      var hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (!hadController || store.get("pf-sw-reloaded") === "1") return;
+        store.set("pf-sw-reloaded", "1");
+        location.reload();
+      });
+      navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" })
+        .then(function (reg) { if (reg && reg.update) reg.update().catch(function () {}); })
+        .catch(function () {});
     }
     window.addEventListener("beforeinstallprompt", function (e) {
       e.preventDefault();

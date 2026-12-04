@@ -271,11 +271,19 @@ html.has-consent { padding-bottom: 96px; }
 /* ---------------------------------------------------------------- Phase 2 header (Dec 2026)
    One markup from renderHeader() (index.html carries the same block). Flat ink bar; on scroll a surface
    layer and hairline fade in. Motion: opacity / transform only, 160ms, and none with reduced motion. */
-header.site-head { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; isolation: isolate; background: var(--bg); border-bottom: 0; }
-header.site-head::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--surface); opacity: 0; transition: opacity var(--dur) var(--ease-out); }
-header.site-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); opacity: .55; transition: opacity var(--dur) var(--ease-out); }
-header.site-head[data-scrolled]::before { opacity: .96; }
-header.site-head[data-scrolled]::after { opacity: 1; }
+/* Phase 2.1: solid, always-separated bar. It pins at the very top and pads itself under the notch / status bar, so
+   content scrolling up never shows through above or behind it; the backdrop blur and hairline keep the edge crisp.
+   z-index 50 sits over in-page popovers (40) and under the phone tab bar (60); with the menu open it rises over the
+   drawer backdrop (69) so the drawer inside it stays on top. */
+header.site-head {
+  position: sticky; top: 0; z-index: 50; isolation: isolate;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: rgba(7, 9, 14, 0.96);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border, var(--line));
+}
+header.site-head::before, header.site-head::after { content: none; }
+body.nav-open header.site-head { z-index: 71; }
 header.site-head .wrap { display: flex; align-items: center; gap: 24px; min-height: 56px; height: auto; padding-block: 0; flex-wrap: nowrap; }
 header.site-head .brandwrap { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 0 0 auto; }
 header.site-head .brand { display: inline-flex; align-items: baseline; font-family: var(--f-display); font-weight: 700; font-size: 1.5rem; line-height: 1; letter-spacing: var(--tracking-display); color: var(--ink); text-decoration: none; }
@@ -299,7 +307,7 @@ header.site-head .site-nav { font-family: var(--f-body); font-weight: 500; font-
 @keyframes pl-pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @keyframes pl-slide { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  header.site-head::before, header.site-head::after, .nav-dd-btn::after { transition: none; }
+  .nav-dd-btn::after { transition: none; }
   .nav-dd-panel:not([hidden]), .site-nav.is-open { animation: none; }
 }
 .site-nav { font-family: var(--f-body); font-weight: 500; letter-spacing: 0; word-spacing: normal; }

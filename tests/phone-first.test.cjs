@@ -105,13 +105,19 @@ assert.ok(!/\$|tip|unit|edge|fair/i.test(pr), "props rows carry no price, tip, u
 // ---------------------------------------------------------------- bottom tab bar
 // 29 Nov 2026: props are paused (/props* redirects home), so no Props tab or tiles.
 assert.equal(P.PROPS_PAUSED, true);
-assert.deepEqual(P.TAB_BAR.map((t) => t[0]), ["home", "today", "results", "members"]);
+assert.deepEqual(P.TAB_BAR.map((t) => t[0]), ["home", "today", "sports", "results", "members"], "Phase 2.1: Sports in the middle, no Props");
+assert.deepEqual(P.TAB_BAR.map((t) => t[2]), ["Home", "Today", "Sports", "Results", "Members"], "sentence case");
+assert.deepEqual(P.SPORTS_SHEET.map((t) => t[1]), ["NBA", "NFL", "NHL"], "the Sports sheet lists the live sports only");
+assert.equal(P.activeTab("/nhl", ""), "sports");
+assert.equal(P.activeTab("/nba/today", ""), "sports");
+assert.equal(P.activeTab("/today", ""), "today");
+assert.equal(P.activeTab("/nfl/results", ""), "results");
 assert.equal(P.activeTab("/", ""), "home");
 assert.equal(P.activeTab("/", "#game-1"), "today");
 assert.equal(P.activeTab("/", "#nba-record"), "");
 assert.equal(P.activeTab("/today", ""), "today");
-assert.equal(P.activeTab("/nhl/app", "#game-3"), "today");
-assert.equal(P.activeTab("/props/nba", ""), "props");
+assert.equal(P.activeTab("/nhl/app", "#game-3"), "sports"); // a sport app view lives under Sports
+assert.equal(P.activeTab("/props/nba", ""), ""); // props paused: no Props tab to light
 assert.equal(P.activeTab("/props/results", ""), "results");
 assert.equal(P.activeTab("/results", ""), "results");
 assert.equal(P.activeTab("/members/tips/john", ""), "members");
@@ -128,9 +134,12 @@ const c = (u, mode = "no-cors", m = "GET") => SW.classify(m, O + u, mode, O);
 assert.equal(c("/phone.css"), "shell");
 assert.equal(c("/icon-192.png"), "shell");
 assert.equal(c("/tennis.js?v=abc123"), "shell");
-for (const u of ["/api/green-record", "/api/props-nba", "/data/nhl-picks.json", "/data/tipsters/probalab.json", "/members/tips/john.js", "/members", "/join"]) {
+// Phase 2.1: same-origin JSON (/api, /data) is network-first and never stored ("fresh"); member files stay "pass"
+for (const u of ["/api/green-record", "/api/props-nba", "/data/nhl-picks.json", "/data/tipsters/probalab.json"]) assert.equal(c(u, "cors"), "fresh", u);
+for (const u of ["/members/tips/john.js", "/members", "/join"]) {
   assert.equal(c(u), "pass", u);
 }
+assert.match(SW.VERSION, /^pl-shell-v4/, "cache version bumped: activate deletes the November caches");
 for (const u of ["/", "/today", "/members", "/members/tips/john", "/members/billing", "/join"]) assert.equal(c(u, "navigate"), "page", u); // network only
 assert.equal(c("/phone.css", "no-cors", "POST"), "pass");
 assert.equal(SW.classify("GET", "https://zwdpsereqicvzbtfrrnd.supabase.co/auth/v1/user", "cors", O), "pass");
@@ -138,6 +147,8 @@ assert.equal(c("/odds.js?member=1"), "pass");
 assert.ok(SW.SHELL.every((u) => u === "/offline" || SW.classify("GET", O + u, "no-cors", O) === "shell"), "precache list is the offline page plus public static files only");
 const swSrc = read("sw.js");
 assert.ok(!/cache\.put\(|c\.put\(req/.test(swSrc.split('kind === "page"')[1].split('kind === "shell"')[0]), "pages are never cached");
+assert.ok(!/cache\.put\(|c\.put\(req/.test(swSrc.split('kind === "fresh"')[1].split('kind === "shell"')[0]), "JSON data is never cached");
+assert.match(swSrc.split('kind === "fresh"')[1].split('kind === "shell"')[0], /fetch\(req, \{ cache: "no-cache" \}\)/, "JSON data revalidates the HTTP cache");
 
 assert.ok(SW.SHELL.includes("/offline") && !SW.SHELL.includes("/offline.html"), "precache the un-redirected offline URL");
 

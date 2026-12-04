@@ -180,7 +180,7 @@ assert.equal(skeleton(noLink).replace('<span class="pf-card-link" role="group">'
 
 // every game row renderer emits the contract (server rows and the app rows)
 for (const [f, re] of [["functions/_shared/site.js", /\$\{phoneAttrs\(g, g\.sport\)\}><a href/], ["functions/_shared/sport-hubs.js", /<li id="game-\$\{esc\(g\.game_id\)\}"\$\{phoneAttrs\(g, g\.sport\)\}>/],
-  ["functions/today.js", /\$\{phoneAttrs\(g, g\.sport\)\}/], ["functions/_shared/teams.js", /<li\$\{phone\}><a href/], ["tennis.js", /<div class="tn-row"\$\{phone\}>/],
+  ["functions/_shared/matchup-card.js", /"data-sport": sport, "data-start": c\.start/], // Phase 2.1: /today and the sport pages are matchup cards ["functions/_shared/teams.js", /<li\$\{phone\}><a href/], ["tennis.js", /<div class="tn-row"\$\{phone\}>/],
   ["hidden-sports.js", /data-sport="\$\{esc\(HS\)\}" data-abbr="\$\{esc\(g\.away\)\}\|\$\{esc\(g\.home\)\}" data-start=/]]) assert.match(read(f), re, f);
 assert.equal((read("index.html").match(/data-sport="\$\{g\.sport === "NFL" \? "nfl" : "nba"\}" data-abbr="\$\{esc\(g\.away\)\}\|\$\{esc\(g\.home\)\}" data-start=/g) || []).length, 2, "NBA / NFL app cards");
 

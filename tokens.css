@@ -13,6 +13,7 @@
   --surface-2: #131b28;   /* interactive surface */
   --line: #1e293b;        /* hairline */
   --line-hi: #2b3a52;     /* hairline, hover / focus */
+  --border: var(--line);  /* alias: header / bar separators */
 
   /* Text: primary 17:1 and muted 7.7:1 on --bg (both pass WCAG AA) */
   --ink: #eef2f8;

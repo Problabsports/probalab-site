@@ -23,10 +23,10 @@ export function parseGameFilters(url, { defaultLight = "green" } = {}) {
   return { sport, light };
 }
 
-export function gameFilterHref(basePath, { sport = "all", light = "green" } = {}) {
+export function gameFilterHref(basePath, { sport = "all", light = "green" } = {}, defaultLight = "green") {
   const q = new URLSearchParams();
   if (sport && sport !== "all") q.set("sport", sport);
-  if (light && light !== "green") q.set("light", light);
+  if (light && light !== defaultLight) q.set("light", light);
   const s = q.toString();
   const path = basePath || "/today";
   return s ? `${path}?${s}` : path;
@@ -44,7 +44,7 @@ export function todayCachePlan(url, { basePath = null, defaultLight = "green", i
   const filters = parseGameFilters(u, { defaultLight });
   if (ignoreSport) filters.sport = "all";
   const isDefault = filters.sport === "all" && filters.light === defaultLight;
-  return { key: `${u.origin}${gameFilterHref(basePath || u.pathname, filters)}`, ttl: isDefault ? TODAY_PAGE_TTL : 0, filters };
+  return { key: `${u.origin}${gameFilterHref(basePath || u.pathname, filters, defaultLight)}`, ttl: isDefault ? TODAY_PAGE_TTL : 0, filters };
 }
 
 /** Best value tag: the purple Best value light, or a green pick that also beats our fair price (g.best_value). */
@@ -144,6 +144,29 @@ export function renderFilterBar(filters, { basePath = "/today", availableSports 
     ${lightNav}
     ${note}
   </div>`;
+}
+
+/** Phase 2.1 board control bar: one compact row (All · NBA · NFL · NHL with counts, the light filter, and a quiet
+ *  "How lights work" disclosure passed in as html). counts: { all, nba, ... } games matching the light filter.
+ *  Same URLs and aria-current markers as renderFilterBar; paused sports never get a pill unless already selected. */
+export function renderControlBar(filters, { basePath = "/today", showSport = true, showSuper = true, counts = null, howHtml = "", defaultLight = "green", sportHref = null } = {}) {
+  const sports = ["all", ...PILL_SPORTS, ...(PAUSED_FILTER_SPORTS.has(filters.sport) ? [filters.sport] : [])];
+  const n = (id) => (counts && counts[id] != null ? `<span class="seg-n">${esc(counts[id])}</span>` : "");
+  const sportNav = showSport
+    ? `<nav class="seg seg-sports" aria-label="Filter by sport">${sports.map((id) => {
+        const href = sportHref ? sportHref(id) : gameFilterHref(basePath, { sport: id, light: filters.light }, defaultLight);
+        const on = filters.sport === id;
+        const dim = counts && id !== "all" && !counts[id] ? " seg-dim" : "";
+        return `<a class="seg-btn${dim}${on ? " on" : ""}" href="${esc(href)}"${on ? ' aria-current="true"' : ""}>${esc(SPORT_BTN[id] || sportName(id))}${n(id)}</a>`;
+      }).join("")}</nav>`
+    : "";
+  const lights = LIGHT_BTN.filter(([id]) => showSuper || id !== "super");
+  const lightNav = `<nav class="seg seg-lights" aria-label="Filter by light">${lights.map(([id, label, cls]) => {
+    const href = gameFilterHref(basePath, { sport: sportHref ? "all" : filters.sport, light: id }, defaultLight);
+    const on = filters.light === id;
+    return `<a class="seg-btn${cls ? ` seg-${cls}` : ""}${on ? " on" : ""}" href="${esc(href)}"${on ? ' aria-current="true"' : ""}>${esc(label)}</a>`;
+  }).join("")}</nav>`;
+  return `<div class="board-bar" role="region" aria-label="Game filters">${sportNav}${lightNav}${howHtml}</div>`;
 }
 
 export function emptyFilterMessage(filters, { basePath = "/today", sport = null } = {}) {

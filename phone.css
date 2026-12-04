@@ -23,6 +23,10 @@
   html.pf .nav-today { display: none !important; } /* Today lives in the bottom tab bar */
   html.pf .site-head .nav-toggle { min-height: 40px; padding: 8px 14px; }
   html.pf .site-head .wrap { min-height: 56px; }
+  /* Phase 2.1: the top bar is a solid, blurred strip with a hairline (same as desktop, site-nav.css), pinned at 0 and
+     padded under the status bar, so scrolled text never shows behind ProbaLab or Menu. */
+  html.pf header.site-head { top: 0; z-index: 50; padding-top: env(safe-area-inset-top, 0px); background: rgba(7, 9, 14, 0.96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border, var(--pf-line)); }
+  html.pf body.nav-open header.site-head { z-index: 71; }
   html.pf .back { display: inline-flex; align-items: center; min-height: 40px; }
 
   /* ---------------------------------------------------------------- bottom tab bar */
@@ -209,7 +213,7 @@
   html.pf .pf-install div { display: grid; flex: 1 1 auto; min-width: 0; }
   html.pf .pf-install small { color: var(--pf-muted); font-size: var(--text-sm); }
   html.pf .pf-install-go { min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--pf-cyan); color: #07090e; font-family: var(--f-display, sans-serif); font-weight: 700; letter-spacing: var(--tracking-display); }
-  html.pf .pf-install-x { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--pf-muted); font-size: 16px; }
+  html.pf .pf-install-x { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--pf-muted); font: 16px/1 var(--f-body); }
   html.pf .pf-small { margin: 18px 2px 0; font-size: var(--text-sm); color: var(--pf-muted); }
 
   /* ---------------------------------------------------------------- /today */
@@ -226,7 +230,7 @@
 
   /* ---------------------------------------------------------------- match view */
   html.pf .pf-mtabs {
-    position: sticky; top: calc(56px + env(safe-area-inset-top, 0px)); z-index: 6;
+    position: sticky; top: calc(57px + env(safe-area-inset-top, 0px)); z-index: 6; /* under the 56px bar + its 1px hairline */
     display: flex !important; gap: 6px; overflow-x: auto; scrollbar-width: none;
     margin: 8px -16px 14px; padding: 8px 16px;
     background: rgba(7, 8, 15, .93); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -353,6 +357,12 @@
   @media (prefers-reduced-motion: reduce) { html.pf .pf-sheet, html.pf .pf-sheet-bg { transition: none; } }
   html.pf .pf-sheet-grab { width: 40px; height: 4px; margin: 4px auto 6px; border-radius: 4px; background: var(--pf-line-hi); }
   html.pf .pf-sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 8px; border-bottom: 1px solid var(--pf-line); }
+  html.pf .pf-sports-sheet { list-style: none; margin: 0; padding: 4px 0 8px; }
+  html.pf .pf-sports-sheet a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 52px; padding: 14px 8px; color: var(--pf-ink); text-decoration: none; border-bottom: 1px solid var(--pf-line); }
+  html.pf .pf-sports-sheet li:last-child a { border-bottom: 0; }
+  html.pf .pf-sports-sheet a b { font: 700 var(--text-body) var(--f-display); letter-spacing: var(--tracking-display); }
+  html.pf .pf-sports-sheet a small { color: var(--pf-muted); font-size: var(--text-sm); }
+  html.pf .pf-sports-sheet a[aria-current] b { color: var(--pf-cyan); }
   html.pf .pf-sheet-head b { font-family: var(--f-display, sans-serif); font-size: 16px; letter-spacing: var(--tracking-display); }
   html.pf .pf-sheet-x { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--pf-muted); font-size: 16px; cursor: pointer; }
   html.pf .pf-sheet-list { list-style: none; margin: 0; padding: 6px 0 0; overflow-y: auto; overscroll-behavior: contain; }

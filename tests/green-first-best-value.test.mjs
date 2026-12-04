@@ -56,7 +56,7 @@ const gamePage = renderGame(byId["9101"], data.games, {});
 assert.match(gamePage, /<dt>Light<\/dt><dd><span class="chip GREEN">Green<\/span><span class="bv-tag"/, "game page: green light + tag");
 assert.doesNotMatch(gamePage, NOT_SUPER);
 const today = renderToday("nba", data, "https://probalabsports.com/nba/today");
-assert.match(today, /bv-tag/);
+assert.match(today, /<span class="mc-pill">Green<\/span><span class="mc-bv"[^>]*>Best value<\/span>/, "matchup card: green pill then the Best value tag (Phase 2.1)");
 assert.doesNotMatch(today, NOT_SUPER);
 
 // ---------------------------------------------------------------- records: counted once, green first

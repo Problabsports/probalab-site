@@ -10,8 +10,9 @@ assert.match(how, /href="\/results"/);
 assert.match(how, /NBA/);
 assert.match(how, /NFL/);
 assert.match(how, /NHL/);
-assert.match(how, /Premier League/);
-// 29 Nov 2026: Championship and tennis are paused, so How it works covers the core sports + EPL only.
+// Phase 2.1 (5 Dec 2026): the public site is NBA, NFL and NHL only; the footer no longer names the Premier League.
+assert.doesNotMatch(how, /Premier League/);
+// 29 Nov 2026: Championship and tennis are paused, so How it works covers the core sports only.
 // Their past-season tests stay on /backtest (checked below).
 assert.doesNotMatch(how, /Championship/);
 assert.doesNotMatch(how, /Tennis/);

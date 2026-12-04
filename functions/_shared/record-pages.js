@@ -478,31 +478,85 @@ function filterNav(filters) {
   <p class="small">The default list is ${greenViewLabel(filters.sport) === "Green picks" ? "green picks" : "Green + Best value: every green pick, plus NBA Best value picks below the green range. Best value is the NBA value pick — where the bookmaker price beats our fair price — not a higher-confidence green. A green pick that is also Best value stays green and counts once, in the green record"}. Orange and red stay on the record; choose All lights to see them. The CSV always has every pick.</p>`;
 }
 
-function sportGreenCard(v) {
-  const S = v.name;
-  if (v.error) {
-    return `<article class="panel record-card"><h2>${esc(S)}</h2><p>${esc(v.error)}</p></article>`;
-  }
-  const t = tally(v.rows);
-  const g = lightTally(v.rows, "GREEN");
-  const s = lightTally(v.rows, "SUPER");
-  const u = unitsTally(v.rows);
+// ------------------------------------------------------------------ Phase 2.1 scoreboard (Dec 2026)
+// /results opens on three sport cards (NBA · NFL · NHL, the live sports): big tabular Win %, Units and ROI, and a
+// cumulative-units sparkline. Paused sports keep their rows in the totals, the table and the CSV; they just get no card.
+export const SCOREBOARD_SPORTS = ["nba", "nfl", "nhl"];
+
+/** Cumulative units, 1u flat at the posted price, on finished Green + Best value picks (same set as unitsTally).
+ *  Falls back to net wins (+1 / −1) when a sport has no recorded prices. */
+/** Units and ROI headline a scoreboard card only from this many priced picks; a smaller sample shows "—". */
+export const SB_MIN_PRICED = 20;
+
+export function sparkSeries(rows, minPriced = 2) {
+  const greens = rows.filter((r) => isGreenLight(r.light) && r.won != null && r.start_utc)
+    .slice().sort((a, b) => String(a.start_utc).localeCompare(String(b.start_utc)));
+  const priced = greens.filter((r) => r.posted_price != null && Number(r.posted_price) > 1);
+  const usePrice = priced.length >= Math.max(2, minPriced);
+  const list = usePrice ? priced : greens;
+  let run = 0;
+  const pts = list.map((r) => (run += usePrice ? (r.won ? Number(r.posted_price) - 1 : -1) : (r.won ? 1 : -1)));
+  return { kind: usePrice ? "units" : "net", pts };
+}
+
+/** Inline SVG sparkline (no axes): a zero line, the cumulative line with a soft fill, and an end dot. */
+export function sparklineSvg(pts, id) {
+  const W = 240, H = 56, P = 4;
+  if (!pts || pts.length < 2) return `<svg class="sb-spark sb-spark-empty" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false"><line x1="${P}" x2="${W - P}" y1="${H / 2}" y2="${H / 2}"/></svg>`;
+  const step = Math.max(1, Math.ceil(pts.length / 80)); // at most ~80 points
+  const xs = pts.filter((_, i) => i % step === 0 || i === pts.length - 1);
+  const lo = Math.min(0, ...xs), hi = Math.max(0, ...xs), span = hi - lo || 1;
+  const x = (i) => P + (i / (xs.length - 1)) * (W - 2 * P);
+  const y = (v) => P + ((hi - v) / span) * (H - 2 * P);
+  const line = xs.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
+  const area = `${line} L${x(xs.length - 1).toFixed(1)} ${y(0).toFixed(1)} L${x(0).toFixed(1)} ${y(0).toFixed(1)} Z`;
+  const up = xs[xs.length - 1] >= 0;
+  return `<svg class="sb-spark ${up ? "sb-up" : "sb-down"}" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false">`
+    + `<defs><linearGradient id="sbg-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>`
+    + `<line class="sb-zero" x1="${P}" x2="${W - P}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}"/>`
+    + `<path class="sb-area" d="${area}" fill="url(#sbg-${id})"/>`
+    + `<path class="sb-line" d="${line}"/>`
+    + `<circle class="sb-end" cx="${x(xs.length - 1).toFixed(1)}" cy="${y(xs[xs.length - 1]).toFixed(1)}" r="3"/></svg>`;
+}
+
+const sgnFix = (v, d) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)}`;
+
+/** One sport's scoreboard card. */
+export function scoreCard(v, { minPriced = SB_MIN_PRICED } = {}) {
+  const S = v.name || sportName(v.sport);
   const href = resultsHref({ sport: v.sport, light: "green" });
-  const superLine = s.n
-    ? `<p class="super-line">${chip("SUPER")} ${esc(labelLong("SUPER"))} below the green range: ${esc(rateLine(s.w, s.n))}. NBA only; the bookmaker price beat our fair price. Green picks that were also Best value are in the green record.</p>
-       <p class="small">Green + Best value: ${esc(rateLine(g.w + s.w, g.n + s.n))}.</p>`
-    : "";
-  return `<article class="panel record-card green-card">
-    <h2><a href="${esc(href)}">${esc(S)}</a></h2>
-    <p class="eyebrow-k">${chip("GREEN")} Green</p>
-    <p class="record-hero green-hero"><b>${esc(wl(g.w, g.n))}</b> <span>(${g.n ? pct(g.w / g.n) : "—"})</span></p>
-    <p>${g.n ? `${g.w} of ${g.n} green picks were right` : "No green picks yet"}.</p>
-    ${superLine}
-    ${u.priced_picks ? `<p class="units-line small">Units <b class="${u.pnl_u >= 0 ? "pos" : "neg"}">${esc(unitsLine(u))}</b></p>` : ""}
-    <p class="small">All picks ${esc(rateLine(t.w, t.n))} · ${esc(v.season)}</p>
+  if (v.error) {
+    return `<article class="sb-card" data-sport="${esc(v.sport)}"><div class="sb-top"><h3><a href="${esc(href)}">${esc(S)}</a></h3></div><p class="sb-err">${esc(v.error)}</p></article>`;
+  }
+  const rows = v.rows || [];
+  const g = lightTally(rows, "GREEN");
+  const t = tally(rows);
+  const u = unitsTally(rows);
+  const sp = sparkSeries(rows, minPriced);
+  const priced = u.priced_picks >= minPriced; // enough priced picks to headline units and ROI
+  const winPct = g.n ? Math.round((100 * g.w) / g.n) : null;
+  const units = priced ? `${sgnFix(u.pnl_u, 1)}u` : "—";
+  const roi = priced && u.roi_pct != null ? `${sgnFix(u.roi_pct, 1)}%` : "—";
+  const last = sp.pts.length ? sp.pts[sp.pts.length - 1] : 0;
+  const sparkLab = sp.pts.length < 2 ? "No finished green picks yet"
+    : sp.kind === "units" ? `Cumulative units · ${sgnFix(last, 1)}u` : `Net green wins · ${sgnFix(last, 0)}`;
+  return `<article class="sb-card" data-sport="${esc(v.sport)}">
+    <div class="sb-top"><h3><a href="${esc(href)}">${esc(S)}</a></h3><span class="sb-season">${esc(v.season || "")}</span></div>
+    <div class="sb-figs">
+      <div class="sb-fig sb-win" title="${esc(g.n ? `${g.w} of ${g.n} green picks right` : "No green picks yet")}"><b>${winPct == null ? "—" : `${winPct}<small>%</small>`}</b><span>Green win rate<br>${esc(wl(g.w, g.n))}</span></div>
+      <div class="sb-fig"><b class="${priced ? (u.pnl_u >= 0 ? "pos" : "neg") : ""}">${esc(units)}</b><span>Units</span></div>
+      <div class="sb-fig"><b class="${priced && u.roi_pct != null ? (u.roi_pct >= 0 ? "pos" : "neg") : ""}">${esc(roi)}</b><span>ROI</span></div>
+    </div>
+    <figure class="sb-chart" role="img" aria-label="${esc(`${S} ${sparkLab}`)}">${sparklineSvg(sp.pts, v.sport)}<figcaption>${esc(sparkLab)}</figcaption></figure>
+    <p class="sb-foot">All picks ${esc(rateLine(t.w, t.n))} · ${priced ? `${u.priced_picks} priced, 1u flat` : `units from ${minPriced} priced picks`}</p>
   </article>`;
 }
 
+/** The three live sports as a scoreboard grid. */
+export function scoreboard(views, opts = {}) {
+  const cards = SCOREBOARD_SPORTS.map((s) => views.find((v) => v.sport === s)).filter(Boolean).map((v) => scoreCard(v, opts));
+  return cards.length ? `<section class="record-grid sb-grid" aria-label="Results by sport">${cards.join("")}</section>` : "";
+}
 
 /** Sen.Bets-style neon cumulative units chart for finished Green picks with a recorded price. */
 function resultsGrowthChart(allRows, filters) {
@@ -652,7 +706,11 @@ export function trustStrip({ compact = false } = {}) {
   </aside>`;
 }
 
-export function renderResultsPage(views, filters = { sport: "all", light: "green" }) {
+export function renderResultsPage(allViews, filters = { sport: "all", light: "green" }) {
+  // Phase 2.1: the page covers the live sports (NBA, NFL, NHL). A paused sport's finished picks are still one link away
+  // (?sport=<id>, kept for old record links) and always in the CSV, which has every pick.
+  const views = PAUSED_LINKLESS.has(filters.sport) ? allViews : allViews.filter((v) => !PAUSED_LINKLESS.has(v.sport));
+  const pausedRows = allViews.filter((v) => PAUSED_LINKLESS.has(v.sport) && !v.error).reduce((a, v) => a + (v.rows || []).length, 0);
   const allRows = views.flatMap((v) => (v.error ? [] : v.rows));
   const shown = filterResultRows(allRows, filters);
   const tAll = tally(allRows);
@@ -693,18 +751,19 @@ export function renderResultsPage(views, filters = { sport: "all", light: "green
   <p class="eyebrow">// every sport · green first</p>
   <h1>Results</h1>
   <p>One results page for every sport we cover. Green leads, because that is the model's stronger calls. You can still open every pick, and the CSV always includes them all. These are the live, timestamped results only. Past-season tests are on the <a href="/backtest">backtest page</a>, kept separate, and the method is on <a href="/how-it-works">How it works</a>.</p>
+  ${scoreboard(views)}
   ${overall}
   ${allRows.length ? discordCta("results") : ""}
   ${trustStrip()}
   ${allRows.length ? clvProofPanel(views) : ""}
   ${resultsGrowthChart(allRows, filters)}
-  <div class="record-grid">${views.map(sportGreenCard).join("")}</div>
   <section class="panel" id="picks">
     <div class="toolbar results-toolbar">
       <h2 class="grow">${esc(listTitle)} · ${esc(sportLabel)}</h2>
       <a class="csv-btn" href="/results.csv">Download CSV</a>
     </div>
     ${filterNav(filters)}
+    ${pausedRows && !PAUSED_LINKLESS.has(filters.sport) ? `<p class="small muted">Finished picks from paused sports stay in the <a href="/results.csv">CSV</a>.</p>` : ""}
     <p>${lightNote}Showing <b>${tShown.n}</b> of ${tAll.n} finished pick${tAll.n === 1 ? "" : "s"}${tRec.n ? ` · ${tRec.w} of ${tRec.n} right (${pct(tRec.w / tRec.n)})${filters.light === "super" ? " below the green range" : ""}` : ""}.</p>
     ${superNote}
     ${tShown.n ? `<div class="tablewrap"><table class="record-picks">

@@ -630,22 +630,50 @@
 
   // ---------------------------------------------------------------- bottom tab bar
   // 29 Nov 2026: player props are paused (/props* redirects home), so there is no Props tab, tile or match-view tab.
+  // Phase 2.1 (Dec 2026): the middle tab is Sports (NBA · NFL · NHL); phone.js opens it as a small sheet, and the
+  // link itself goes to /nba when the sheet can't open.
   var PROPS_PAUSED = true;
   var TAB_BAR = [
     ["home", "/", "Home"],
     ["today", "/today", "Today"],
+    ["sports", "/nba", "Sports"],
     ["results", "/results", "Results"],
     ["members", "/members", "Members"],
   ];
+  /** The Sports tab's sheet: the live sports only. */
+  var SPORTS_SHEET = [["/nba", "NBA", "Basketball"], ["/nfl", "NFL", "Gridiron"], ["/nhl", "NHL", "Ice hockey"]];
   /** Which bottom tab is lit for a path + hash. */
   function activeTab(path, hash) {
     var p = String(path || "/"), h = String(hash || "");
     if (p === "/" || p === "/index.html") return h && h !== "#" && h !== "#home" ? (/^#game-/.test(h) ? "today" : "") : "home";
-    if (p === "/today" || /^\/(nba|nfl|nhl|epl|championship|tennis)(\/|$)/.test(p)) return "today";
-    if (/^\/props(\/|$)/.test(p)) return /^\/props\/results/.test(p) ? "results" : "props";
+    if (p === "/today") return "today";
+    if (/^\/(nba|nfl|nhl)(\/|$)/.test(p)) return /^\/(nba|nfl|nhl)\/results/.test(p) ? "results" : "sports";
+    if (/^\/props\/results/.test(p)) return "results";
     if (/^\/results(\/|\.|$)/.test(p) || p === "/accuracy") return "results";
     if (/^\/(members|join)(\/|$)/.test(p)) return "members";
     return "";
+  }
+
+  /** One phone row from a Phase 2.1 matchup card's data attributes (data-sport, data-start, data-away, ...).
+   *  get(name) returns the attribute value (without "data-"). Same row shape as rowFromParts. */
+  function rowFromCard(get) {
+    var d = function (k) { var v = get(k); return v == null ? "" : String(v); };
+    var p = d("p") !== "" && isFinite(Number(d("p"))) ? Number(d("p")) : null;
+    var start = validIso(d("start"));
+    var away = d("away"), home = d("home"), pick = d("pick");
+    var row = {
+      sport: d("sport"), sportName: SPORT_NAME[d("sport")] || d("sport").toUpperCase(),
+      id: d("game") || gameIdFromHref(d("href")),
+      when: start ? timeLabel(start) : "", start: start, tbc: false,
+      time: start ? timeLabel(start) : "", dayKey: start ? dayKey(start) : "", day: start ? dayLabel(start) : "",
+      a: away, b: home, sep: "@", sub: "",
+      side: pick, p: p, light: lightOf(d("light")),
+      href: d("href") || "#", phoneHref: matchHref(d("sport"), d("href")),
+      fair: d("fair") !== "" ? Number(d("fair")) : null, market: d("mkt"), value: d("value"), valued: false,
+      bestValue: d("light") === "SUPER" || d("bv") === "1",
+      injury: cleanInjury(d("inj")), result: null,
+    };
+    return withGroup(row, { abbr: d("abbr"), group: d("group") });
   }
 
   // Home screen buttons: big tap targets for what members use most.
@@ -666,7 +694,7 @@
 
   return {
     PHONE_MQ: PHONE_MQ, LIGHT_LABEL: LIGHT_LABEL, BANNED: BANNED, SPORT_NAME: SPORT_NAME,
-    MATCH_TABS: MATCH_TABS, TAB_BAR: TAB_BAR, HOME_TILES: HOME_TILES, HOME_TILES_FREE: HOME_TILES_FREE, PROPS_PAUSED: PROPS_PAUSED,
+    MATCH_TABS: MATCH_TABS, TAB_BAR: TAB_BAR, SPORTS_SHEET: SPORTS_SHEET, rowFromCard: rowFromCard, HOME_TILES: HOME_TILES, HOME_TILES_FREE: HOME_TILES_FREE, PROPS_PAUSED: PROPS_PAUSED,
     esc: esc, lightOf: lightOf, lightRank: lightRank, isGreen: isGreen, sortGreenFirst: sortGreenFirst, topGreens: topGreens,
     splitPick: splitPick, splitMatch: splitMatch, gameIdFromHref: gameIdFromHref, matchHref: matchHref, rowFromParts: rowFromParts,
     gaugeSvg: gaugeSvg, lightChip: lightChip, cardHtml: cardHtml, classifyPanel: classifyPanel,

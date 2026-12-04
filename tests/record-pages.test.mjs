@@ -172,7 +172,14 @@ assert.equal(csvRows, allRows.length);
 
 const htmlGreen = renderResultsPage(views, { sport: "all", light: "green" });
 assert.match(htmlGreen, /<h1>Results<\/h1>/);
-for (const [k, g] of Object.entries(G)) if (g.n) assert.ok(htmlGreen.includes(`${g.w} of ${g.n}`), `${k} green headline ${g.w} of ${g.n}`);
+// Phase 2.1 scoreboard: one card per live sport (NBA · NFL · NHL) with its green record and a sparkline.
+// Paused sports (EPL, Championship, tennis) get no card; their rows stay in the totals, the table and the CSV.
+const board = htmlGreen.slice(htmlGreen.indexOf('class="record-grid sb-grid"'), htmlGreen.indexOf("</section>", htmlGreen.indexOf("sb-grid")));
+assert.ok(board.length > 100, "scoreboard renders");
+assert.deepEqual([...board.matchAll(/<article class="sb-card" data-sport="(\w+)"/g)].map((m) => m[1]), ["nba", "nhl"].filter((s) => views.some((v) => v.sport === s)));
+assert.ok(G.nhl.n && board.includes(`${G.nhl.w} of ${G.nhl.n} green picks right`), `nhl green headline ${G.nhl.w} of ${G.nhl.n}`);
+assert.match(board, /class="sb-spark /, "sparkline per sport");
+for (const k of ["epl", "championship", "tennis"]) assert.ok(!board.includes(`data-sport="${k}"`), `${k}: no scoreboard card`);
 assert.match(htmlGreen, /href="\/results\.csv"/);
 assert.match(htmlGreen, /Green \+ Best value/);
 assert.match(htmlGreen, /Best value below the green range \(NBA only/);

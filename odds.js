@@ -30,7 +30,7 @@
     setMode(MODES[(MODES.indexOf(mode) + 1) % MODES.length]);
   }, true);
   var css = document.createElement("style");
-  css.textContent = "button.oddsfmt{font:600 10px/1 inherit;letter-spacing:.04em;padding:4px 8px;margin:0;border-radius:999px;border:1px solid rgba(99,179,255,.5);background:rgba(99,179,255,.1);color:#63b3ff;cursor:pointer;vertical-align:middle;white-space:nowrap;flex:0 0 auto}button.oddsfmt:hover{background:rgba(99,179,255,.22)}.odds{font-variant-numeric:tabular-nums;white-space:nowrap}";
+  css.textContent = "button.oddsfmt{font:600 13px/1 var(--f-body,system-ui,sans-serif);letter-spacing:.04em;padding:4px 8px;margin:0;border-radius:999px;border:1px solid rgba(99,179,255,.5);background:rgba(99,179,255,.1);color:#63b3ff;cursor:pointer;vertical-align:middle;white-space:nowrap;flex:0 0 auto}button.oddsfmt:hover{background:rgba(99,179,255,.22)}.odds{font-variant-numeric:tabular-nums;white-space:nowrap}";
   document.head.appendChild(css);
   var pending = false;
   new MutationObserver(function () { if (pending) return; pending = true; requestAnimationFrame(function () { pending = false; apply(); }); }).observe(document.documentElement, { childList: true, subtree: true });

@@ -110,6 +110,11 @@
       skip: function (el) { return !!el.querySelector(".r") || !upcoming(el); },
       sport: function (el) { return el.getAttribute("data-sport"); },
       key: function (el) { var a = el.querySelector("a[href]"); return a ? a.getAttribute("href") : el.getAttribute("data-abbr") + el.getAttribute("data-start"); } },
+    // Phase 2.1 matchup cards (/today, /nba, /nfl, /nhl, /<sport>/today): settled cards are never locked
+    { id: "mc", sel: "article.mc[data-sport]",
+      skip: function (el) { return el.classList.contains("mc-done") || !upcoming(el); },
+      sport: function (el) { return el.getAttribute("data-sport"); },
+      key: function (el) { return el.getAttribute("data-game") || el.getAttribute("data-abbr") + el.getAttribute("data-start"); } },
     { id: "pf", sel: ".pf-card[data-pf-key]",
       skip: function (el) { return !!el.querySelector(".pf-res"); },
       sport: function (el) { return String(el.getAttribute("data-pf-key") || "").split(":")[0]; },
@@ -124,6 +129,7 @@
     ".pl-lock-card :is(.chip,.bv-tag,.tipflag,.pc,.bar,.prices dd),",
     ".pl-lock-row :is(.p,.chip-with-warn,.fp,.gap,.best-tag),",
     ".pl-lock-pf :is(.pf-lights,.pf-gauge,.pf-pick b,.pf-foot-r,.pf-tick),",
+    ".pl-lock-mc :is(.mc-lights,.mc-gauge,.mc-tag,.mc-price,.mc-note),",
     ".pl-lock-tick :is(b,.pc),",
     // Injury watch on a locked game: the note (player names + "Light not changed by this") blurs like the numbers
     ".pl-lock-card .injury-watch-note,.pl-lock-row .injury-watch-note,.pl-lock-pf .pf-inj-detail{filter:blur(6px) grayscale(1);-webkit-user-select:none;user-select:none;opacity:.8}",
@@ -131,6 +137,9 @@
     ".pl-lock-card .injury-watch,.pl-lock-row .injury-watch{border-color:var(--line-hi,#2a3150)!important;background:transparent!important;box-shadow:none!important;pointer-events:none!important}",
     ".pl-lock-card .injury-watch-label,.pl-lock-row .injury-watch-label{text-shadow:none!important;opacity:.85}",
     ".pl-lock-pf .pf-card-inj{pointer-events:none!important}",
+    // a locked matchup card: no light accent, the picked team reads like the other one, the injury fold stays shut
+    ".mc.pl-lock-mc{box-shadow:none!important}.pl-lock-mc .mc-team.is-pick{color:var(--muted,#94a3b8)!important;font-weight:500!important}",
+    ".pl-lock-mc .mc-inj{pointer-events:none!important}.pl-lock-mc .mc-inj p{display:none!important}",
     "html.pf .pl-lock-pf .pf-injchip{border-color:var(--pf-line-hi,#2b3a52)!important;background:transparent!important;cursor:default!important}",
     ".pl-lock-card .injury-watch-caret,.pl-lock-card .injury-watch-more,.pl-lock-row .injury-watch-more,.pl-lock-pf .pf-inj-more{display:none!important}",
     // a long list folded in <details> (app cards) stays shut while locked, even if it was open before the lock
@@ -199,7 +208,7 @@
   var observer = null, timer = null, active = false;
   function visible(el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
   // Injury watch controls on a locked game leave the tab order too (CSS pointer-events only stops taps/clicks).
-  var INJ_CTRL = ".injury-watch-more,.injury-watch-sum,.pf-injchip,.pf-inj-more";
+  var INJ_CTRL = ".injury-watch-more,.injury-watch-sum,.pf-injchip,.pf-inj-more,.mc-inj > summary";
   function injuryTeaser(el, locked) {
     if (!el.querySelectorAll) return;
     el.querySelectorAll(INJ_CTRL).forEach(function (b) {
@@ -288,18 +297,18 @@
   var DESKS_CSS = [
     ".pl-desks{position:relative;margin:14px 0 4px;padding:14px 44px 14px 16px;border:1px solid var(--line-hi,#2a3150);border-left:3px solid var(--magenta,#ff2fc0);border-radius:12px;",
     "background:linear-gradient(120deg,rgba(255,47,192,.08),rgba(25,227,255,.05) 60%);color:var(--ink,#e8ecf5)}",
-    ".pl-desks .pld-eyebrow{margin:0 0 4px;font:600 11px var(--f-mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan,#19e3ff)}",
+    ".pl-desks .pld-eyebrow{margin:0 0 4px;font:600 var(--text-sm,13px) var(--f-body,system-ui,sans-serif);letter-spacing:0;text-transform:none;color:var(--cyan,#19e3ff)}",
     ".pl-desks .pld-title{margin:0 0 10px;font:700 16px/1.3 var(--f-display,inherit)}",
     ".pl-desks .pld-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}",
     ".pl-desks .pld-list li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;padding:7px 10px;border-radius:8px;background:rgba(7,8,15,.45);font-size:13.5px}",
-    ".pl-desks .pld-list b{font-weight:700}.pl-desks .pld-beta{margin-left:6px;font:600 10px var(--f-mono,monospace);letter-spacing:.1em;text-transform:uppercase;color:var(--orange,#ffb020)}",
-    ".pl-desks .pld-stat{font:12.5px var(--f-mono,monospace);color:var(--muted,#8a96ab)}.pl-desks .pld-stat .pos{color:var(--green,#2ee59d)}.pl-desks .pld-stat .neg{color:var(--red,#ff5470)}",
+    ".pl-desks .pld-list b{font-weight:700}.pl-desks .pld-beta{margin-left:6px;font:600 var(--text-sm,13px) var(--f-body,system-ui,sans-serif);letter-spacing:0;text-transform:none;color:var(--orange,#ffb020)}",
+    ".pl-desks .pld-stat{font:var(--text-sm,13px) var(--f-body,system-ui,sans-serif);font-variant-numeric:tabular-nums;color:var(--muted,#8a96ab)}.pl-desks .pld-stat .pos{color:var(--green,#2ee59d)}.pl-desks .pld-stat .neg{color:var(--red,#ff5470)}",
     ".pl-desks .pld-stat:empty{display:none}",
     ".pl-desks .plb-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}",
     ".pl-desks .plb-go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--magenta,#ff2fc0);color:#fff;font:700 14px var(--f-display,inherit);letter-spacing:.05em;text-transform:uppercase;text-decoration:none}",
     ".pl-desks .plb-more{color:var(--cyan,#19e3ff);font-size:14px}",
     ".pl-desks .plb-fine{margin:8px 0 0;font-size:12px;color:var(--muted,#8a96ab)}",
-    ".pl-desks .plb-x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--muted,#8a96ab);font-size:20px;line-height:1;cursor:pointer}",
+    ".pl-desks .plb-x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--muted,#8a96ab);font:20px/1 var(--f-body,system-ui,sans-serif);cursor:pointer}",
     ".pl-desks .plb-x:hover,.pl-desks .plb-x:focus-visible{color:var(--ink,#fff);background:rgba(255,255,255,.06)}",
     "@media (max-width:560px){.pl-desks .plb-go{flex:1 1 100%;justify-content:center}}",
   ].join("");

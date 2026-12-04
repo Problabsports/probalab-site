@@ -2,6 +2,8 @@ import { stClass, teamInjuries, getInjuries, INJ_CSS } from "./injuries.js";
 import { gameLight, shownLight, chanceText } from "./lights.js";
 import { phoneAttrs, matchText } from "./phone-row.js";
 export { getInjuries };
+// Team colour palette + monograms for the matchup cards (Phase 2.1)
+export { TEAM_COLORS, teamColor, teamMonogram, inkOn } from "./team-colors.js";
 // Team pages: /{sport}/team and /{sport}/team/{slug}
 // Built from the live feed (NBA/NFL) or /data JSON (NHL/EPL) plus season-result files.
 import {

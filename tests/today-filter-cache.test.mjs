@@ -36,8 +36,16 @@ const O = "https://probalabsports.com";
     assert.deepEqual(sportPageCachePlan(`${O}/${s}/today?sport=${s}`), sportPageCachePlan(`${O}/${s}/today`), s);
     assert.equal(sportPageCachePlan(`${O}/${s}/today?sport=${s}&light=super`).key, `${O}/${s}/today?light=super`, s);
   }
-  // hub and game pages ignore the query: path key, so ?x= cannot bust or split the cache
-  assert.deepEqual(sportPageCachePlan(`${O}/nba?light=all`), { key: `${O}/nba`, ttl: 60 });
+  // Phase 2.1 hub: a ?light= filter with All lights as its default view. The default (any spelling) shares the
+  // path key and the page cache; a filtered view gets its own key and is never page-cached. Other params are ignored.
+  for (const q of ["", "?light=all", "?light=ALL", "?x=1"]) {
+    const plan = sportPageCachePlan(`${O}/nba${q}`);
+    assert.equal(plan.key, `${O}/nba`, q);
+    assert.equal(plan.ttl, 60, q);
+  }
+  assert.equal(sportPageCachePlan(`${O}/nba?light=green`).key, `${O}/nba?light=green`);
+  assert.equal(sportPageCachePlan(`${O}/nba?light=green`).ttl, 0);
+  // game pages ignore the query: path key, so ?x= cannot bust or split the cache
   assert.deepEqual(sportPageCachePlan(`${O}/nba/bos-vs-ny-prediction-2026-11-19-1?x=1`), { key: `${O}/nba/bos-vs-ny-prediction-2026-11-19-1`, ttl: 60 });
 }
 
@@ -76,7 +84,7 @@ const ctx = (path) => {
   };
 };
 const get = async (path) => { const c = ctx(path); const r = await handleSport(c, "nba"); const body = await r.text(); await c.done(); return { r, body }; };
-const BOS = '-9001"><span class="d">', MIA = '-9002"><span class="d">'; // visible list rows (JSON-LD and intro text name every game)
+const BOS = 'data-game="9001"', MIA = 'data-game="9002"'; // visible matchup cards (JSON-LD and intro text name every game)
 
 try {
   // 1. default (green) view: rendered, page-cached under the plain path

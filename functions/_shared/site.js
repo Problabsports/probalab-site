@@ -7,13 +7,14 @@ import { WRITTEN } from "./written.js";
 import { venueOf } from "./venues.js";
 import {
   parseGameFilters, matchesLightFilter, sortGreenFirst,
-  renderFilterBar, emptyFilterMessage, todayCachePlan,
+  renderFilterBar, renderControlBar, emptyFilterMessage, todayCachePlan,
 } from "./game-filters.js";
 import { injuryBadge, applyInjuryPreviewDemo } from "./injury-warning.js";
 import { phoneAttrs, weekLabel } from "./phone-row.js";
 import { labelLong, scaleText, shownLight, bestValueTag, isTip as isTipLight, chanceText } from "./lights.js";
 import { enrichGamesWithInjuries } from "./injury-enrich.js";
 import { discordJoin, discordNavLink, socialFooterStack, discordCta } from "./discord.js";
+import { marketIndex, cardFromFeedGame, sportBoard, sportPageHref, lightsDisclosure, groupLabel } from "./matchup-card.js";
 export const ORIGIN = "https://probalabsports.com";
 const FEED = "https://zwdpsereqicvzbtfrrnd.supabase.co/functions/v1/probalab-feed";
 const TTL = 180; // EGRESS-20261202: was 90. Seconds a data centre reuses one copy of each feed.
@@ -347,7 +348,7 @@ ${body}
   <p class="small"><b>18+ only. Gamble responsibly.</b> <a href="/responsible-gambling">Responsible gambling</a>. For free and confidential support call <a href="tel:1800858858">1800 858 858</a> or visit <a href="https://www.gamblinghelponline.org.au" rel="noopener" target="_blank">gamblinghelponline.org.au</a>.</p>
   <p class="small">${AMAZON_DISCLOSURE}</p>
   <p class="links"><a href="/about">About</a><a href="/how-it-works">How it works</a><a href="/backtest">Backtest</a><a href="/results">Results</a><a href="/lights">How the lights work</a><a href="/faq">FAQ</a><a href="/nba">NBA</a><a href="/nfl">NFL</a><a href="/nhl">NHL</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refunds</a><a href="/contact">Contact</a><a href="/tools">Odds tools</a></p>
-  <p>© ${new Date().getUTCFullYear()} ProbaLab · probalabsports.com · Not affiliated with the NBA, the NFL, the NHL, the Premier League or any team.</p>
+  <p>© ${new Date().getUTCFullYear()} ProbaLab · probalabsports.com · Not affiliated with the NBA, the NFL, the NHL or any team.</p>
 </div></footer>
 <script>
 // show times in the reader's own time zone
@@ -461,36 +462,59 @@ export function gameRow(g) {
 }
 
 // ------------------------------------------------------------------ sport hub
-export function renderHub(sport, data) {
+// Phase 2.1: direct-to-board. Title + one count line, the control bar (All · NBA · NFL · NHL, light filter, How lights
+// work), then matchup cards grouped by Sydney day (NFL: week), then Recent results as compact settled cards. The
+// long-form copy that explains the model moves below the board. Default view is All lights (every game, green first).
+export function renderHub(sport, data, { reqUrl = null, market = null } = {}) {
   const S = sportName(sport), now = Date.now();
-  const upcoming = data.games.filter((g) => g.pick && g.status !== "post" && new Date(g.start_utc).getTime() > now - 4 * 3600e3).sort((a, b) => a.start_utc.localeCompare(b.start_utc));
-  const recent = data.games.filter((g) => g.pick && g.status === "post" && g.won != null).sort((a, b) => b.start_utc.localeCompare(a.start_utc)).slice(0, 30);
+  const filters = parseGameFilters(reqUrl || `${ORIGIN}/${sport}`, { defaultLight: "all" });
+  const allUp = data.games.filter((g) => g.pick && g.status !== "post" && new Date(g.start_utc).getTime() > now - 4 * 3600e3).sort((a, b) => a.start_utc.localeCompare(b.start_utc));
+  let upcoming = allUp.filter((g) => matchesLightFilter(g, filters.light));
+  if (filters.light === "all") upcoming = sortGreenFirstByGroup(upcoming, sport);
+  const recent = data.games.filter((g) => g.pick && g.status === "post" && g.won != null).sort((a, b) => b.start_utc.localeCompare(a.start_utc)).slice(0, 12);
   const settled = data.games.filter((g) => g.pick && g.status === "post" && g.won != null), tips = settled.filter(isTip);
   const rate = (xs) => (xs.length ? `${xs.filter((g) => g.won).length}–${xs.filter((g) => !g.won).length} (${pct(xs.filter((g) => g.won).length / xs.length)})` : "no results yet");
-  const groups = {};
-  upcoming.forEach((g) => (groups[sport === "nfl" ? wkLabel(g.week) : dayET(g.start_utc)] ??= []).push(g));
   const title = sport === "nfl" ? "NFL Predictions This Week: Win Probabilities for Every Game | ProbaLab" : "NBA Predictions Today: Win Probabilities for Every Game | ProbaLab";
   const description = sport === "nfl"
     ? "NFL predictions for every game this week: win probabilities, quarterback notes and a public, timestamped record of every pick."
     : "NBA predictions for every game: win probabilities that account for injuries, rest and form, with a public, timestamped record of every pick.";
   const intro = sport === "nfl"
-    ? `<p>Every NFL game gets a win probability from our model. It rates each team from results and winning margins, adds home field and rest, and checks who is expected to start at quarterback. Picks are posted up to 8 days before kick-off, update as quarterback news comes in, and are frozen at kick-off.</p>`
-    : `<p>Every NBA game gets a win probability from our model. It rates each team on the players expected to play that night, then adjusts for injuries, rest and recent form. Picks are posted about 48 hours before game time, update as injury news comes in, and are frozen at game time.</p>`;
-  const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span>${S} predictions</span></nav>
-  <p class="eyebrow">// ${S} · win predictions · ${esc(sport === "nfl" ? `${data.season} season` : `${data.season - 1}–${String(data.season).slice(2)} season`)}</p>
-  <h1>${S} predictions</h1>
-  ${intro}
-  <p>Green picks (${scaleText(sport).GREEN}) are our top picks. Orange is a lean, red is close to a coin flip. ${settled.length ? `Record so far: all picks ${rate(settled)}; top picks ${rate(tips)}.` : "Our record starts with the first results, and every pick stays on it, win or lose."} <a href="/#${sport}-record">Full record →</a> · <a href="/${sport}/team">All ${S} teams →</a></p>
-  ${upcoming.length ? Object.entries(groups).map(([k, xs]) => `<section class="panel"><h2>${esc(k)}</h2><ul class="games">${xs.map(gameRow).join("")}</ul></section>`).join("")
-    : `<section class="panel"><h2>No upcoming picks yet</h2><p>${sport === "nfl" ? "Next week's picks appear up to 8 days before kick-off." : "Picks appear about 48 hours before game time."}</p></section>`}
-  ${recent.length ? `<section class="panel"><h2>Recent results</h2><ul class="games">${recent.map(gameRow).join("")}</ul></section>` : ""}
-  <p class="cta"><a class="btn" href="/#${sport}-predictions">Open the ${S} app view →</a></p>`;
+    ? `Every NFL game gets a win probability from our model. It rates each team from results and winning margins, adds home field and rest, and checks who is expected to start at quarterback. Picks are posted up to 8 days before kick-off, update as quarterback news comes in, and are frozen at kick-off.`
+    : `Every NBA game gets a win probability from our model. It rates each team on the players expected to play that night, then adjusts for injuries, rest and recent form. Picks are posted about 48 hours before game time, update as injury news comes in, and are frozen at game time.`;
+  const season = sport === "nfl" ? `${data.season} season` : `${data.season - 1}–${String(data.season).slice(2)} season`;
+  const countLine = `${allUp.length} upcoming pick${allUp.length === 1 ? "" : "s"} · ${tips.length ? `<a href="/results?sport=${sport}">Top picks ${esc(rate(tips))} →</a>` : esc(season)}`;
+  const bar = renderControlBar({ sport, light: filters.light }, {
+    basePath: `/${sport}`, defaultLight: "all", sportHref: sportPageHref, showSuper: sport === "nba", howHtml: lightsDisclosure(sport),
+  });
+  const emptyHtml = allUp.length
+    ? emptyFilterMessage(filters, { basePath: `/${sport}`, sport })
+    : `<p class="board-empty">No upcoming ${S} picks yet. ${sport === "nfl" ? "Next week's picks appear up to 8 days before kick-off." : "Picks appear about 48 hours before game time."}</p>`;
+  const about = `<section class="board-about"><h2>About these ${S} predictions</h2>
+    <p>${intro}</p>
+    <p>Green picks (${scaleText(sport).GREEN}) are our top picks. Orange is a lean, red is close to a coin flip. ${settled.length ? `Record so far: all picks ${rate(settled)}; top picks ${rate(tips)}.` : "Our record starts with the first results, and every pick stays on it, win or lose."}</p>
+    <p class="board-links"><a href="/results?sport=${sport}">Full record →</a> · <a href="/${sport}/team">All ${S} teams →</a> · <a href="/${sport}/today">${S} this week →</a> · <a href="/#${sport}-predictions">Open the ${S} app view →</a></p>
+  </section>`;
+  const body = sportBoard({
+    crumbs: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span>${S} predictions</span></nav>`,
+    h1: `${S} predictions`, countLine, bar, emptyHtml, afterHtml: about,
+    upcoming: upcoming.map((g) => cardFromFeedGame(g, market)),
+    recent: recent.map((g) => cardFromFeedGame(g, null)),
+  });
   // list page: an ItemList of links to the game pages (no bare SportsEvent entries here)
-  const listed = [...upcoming, ...recent].slice(0, 40);
+  const listed = [...allUp, ...recent].slice(0, 40);
   const jsonld = { "@context": "https://schema.org", "@type": "CollectionPage", name: `${S} predictions`, url: `${ORIGIN}/${sport}`, description,
     mainEntity: { "@type": "ItemList", numberOfItems: listed.length,
       itemListElement: listed.map((g, i) => ({ "@type": "ListItem", position: i + 1, url: ORIGIN + g.path, name: `${g.away_name} vs ${g.home_name} prediction` })) } };
   return shell({ title, description, path: `/${sport}`, body, jsonld });
+}
+
+/** Green first inside each day (NFL: week) group, groups in start order. */
+function sortGreenFirstByGroup(games, sport) {
+  const key = (g) => (sport === "nfl" && g.week != null ? `w${String(g.week).padStart(3, "0")}` : groupLabel({ sport, start: g.start_utc }));
+  const order = [];
+  const by = new Map();
+  for (const g of games) { const k = key(g); if (!by.has(k)) { by.set(k, []); order.push(k); } by.get(k).push(g); }
+  return order.flatMap((k) => sortGreenFirst(by.get(k)));
 }
 
 
@@ -518,8 +542,8 @@ function trendsHtml(g, all) {
     <p>${meet.length ? `These teams have already met ${meet.length} time${meet.length === 1 ? "" : "s"} this season.` : "This is the first meeting between these teams this season."} Results are taken from final scores, most recent first.</p></section>`;
 }
 
-// /nba/today: today's games plus the rest of this week
-export function renderToday(sport, data, reqUrl) {
+// /nba/today: today's games plus the rest of this week, as matchup cards (default view: green first)
+export function renderToday(sport, data, reqUrl, market = null) {
   const S = sportName(sport), now = Date.now(), wk = now + 7 * 864e5;
   const filters = parseGameFilters(reqUrl || `https://probalabsports.com/${sport}/today`, { defaultLight: "green" });
   const light = filters.light;
@@ -528,10 +552,8 @@ export function renderToday(sport, data, reqUrl) {
   let up = light === "all"
     ? allUp
     : allUp.filter((g) => g.pick && matchesLightFilter(g, light));
-  if (light === "all") up = sortGreenFirst(up);
+  if (light === "all") up = sortGreenFirstByGroup(up, sport);
   const picked = up.filter((g) => g.pick);
-  const groups = {}; up.forEach((g) => (groups[dayET(g.start_utc)] ??= []).push(g));
-  const days = Object.keys(groups);
   const strongest = [...picked].sort((a, b) => b.pick_p - a.pick_p)[0];
   const closest = [...picked].sort((a, b) => a.pick_p - b.pick_p)[0];
   const byLight = (l) => allUp.filter((g) => g.pick && g.light === l).length;
@@ -540,23 +562,20 @@ export function renderToday(sport, data, reqUrl) {
   const summary = allUp.filter((g) => g.pick).length ? `<p>Across the next seven days there are ${allUp.length} ${S} games on the schedule, and ${allUp.filter((g) => g.pick).length} already have a model prediction. ${strongest ? `The model's most confident call in this view is ${esc(strongest.pick_name)} (${chanceText(strongest.pick_p)}) in ${esc(strongest.away_name)} vs ${esc(strongest.home_name)} on ${esc(shortDay(strongest.start_utc))}.` : ""} ${closest && closest !== strongest ? `The tightest game in this view is ${esc(closest.away_name)} vs ${esc(closest.home_name)}, where ${esc(closest.pick_name)} are only ${chanceText(closest.pick_p)}.` : ""}</p>
     <p>By light: ${byLight("GREEN")} green${sport === "nba" ? `, ${byLight("SUPER")} Best value` : ""}, ${byLight("ORANGE")} orange and ${byLight("RED")} red. Games without a figure yet get one about 48 hours before the start.</p>`
     : `<p>No ${S} predictions are posted for the next seven days yet.</p>`;
-  const filterBar = renderFilterBar({ sport, light }, {
-    basePath: `/${sport}/today`,
-    availableSports: new Set([sport]),
-    showSport: false,
-    showSuper: sport === "nba",
+  const bar = renderControlBar({ sport, light }, {
+    basePath: `/${sport}/today`, showSport: false, showSuper: sport === "nba", howHtml: lightsDisclosure(sport),
   });
-  const dayBlocks = days.map((d) => `<section class="panel"><h2>${esc(d)}</h2><ul class="games">${groups[d].map(gameRow).join("")}</ul></section>`).join("") || "";
-  const list = dayBlocks || emptyFilterMessage({ sport, light }, { basePath: `/${sport}/today` });
-  const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/${sport}">${S} predictions</a> › <span>Today and this week</span></nav>
-  <p class="eyebrow">// ${S} · next 7 days · updated every 15 minutes</p>
-  <h1>${S} predictions today and this week</h1>
-  ${summary}
-  ${filterBar}
-  ${list}
-  <p class="cta"><a class="btn" href="/results?sport=${sport}">How accurate is the model? See the results →</a></p>
-  <p class="small"><a href="/${sport}/team">All ${S} teams →</a> · <a href="/today">All sports today →</a></p>
+  const about = `<section class="board-about"><h2>This week in the ${S}</h2>${summary}
+    <p class="board-links"><a href="/results?sport=${sport}">How accurate is the model? See the results →</a> · <a href="/${sport}/team">All ${S} teams →</a> · <a href="/today">All sports today →</a></p></section>
   <p class="note">Probabilities come from ProbaLab's own model. They are for entertainment, not advice.</p>`;
+  const body = sportBoard({
+    crumbs: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/${sport}">${S} predictions</a> › <span>Today and this week</span></nav>`,
+    h1: `${S} predictions today and this week`,
+    countLine: `${allUp.length} game${allUp.length === 1 ? "" : "s"} in the next 7 days · ${up.length} shown`,
+    bar, afterHtml: about,
+    upcoming: up.map((g) => cardFromFeedGame(g, market)),
+    emptyHtml: emptyFilterMessage({ sport, light }, { basePath: `/${sport}/today` }),
+  });
   const jsonld = { "@context": "https://schema.org", "@type": "CollectionPage", name: `${S} predictions today and this week`, url: `${ORIGIN}/${sport}/today`, description,
     mainEntity: { "@type": "ItemList", numberOfItems: allUp.length, itemListElement: allUp.map((g, i) => ({ "@type": "ListItem", position: i + 1, url: ORIGIN + g.path, name: `${g.away_name} vs ${g.home_name} prediction` })) } };
   return shell({ title, description, path: `/${sport}/today`, body, jsonld });
@@ -617,6 +636,7 @@ export function sportPageCachePlan(url) {
   const u = new URL(url);
   const rest = u.pathname.split("/").filter(Boolean).slice(1);
   if (rest.length === 1 && rest[0] === "today") return todayCachePlan(u, { ignoreSport: true });
+  if (!rest.length) return todayCachePlan(u, { ignoreSport: true, defaultLight: "all" }); // hub: ?light= filter, All lights by default
   return { key: `${u.origin}${u.pathname}`, ttl: PAGE_TTL };
 }
 /** The edge copy carries an edge-only max-age; give the browser back the page's own cache-control (max-age=0). */
@@ -660,8 +680,12 @@ async function renderSport(ctx, sport) {
       body: `<h1>Back in a minute</h1><section class="panel"><p>We couldn't load the predictions just now. Please refresh in a minute.</p></section>` }), 503, 0);
   }
   const data = gamesOf(sport, feed);
-  if (!p.length || p[0] === "") return html(renderHub(sport, data));
-  if (p[0] === "today" && p.length === 1) return html(renderToday(sport, data, ctx.request.url));
+  const boardMarket = async () => {
+    try { const r = await ctx.env.ASSETS.fetch(new URL("/data/market-implied.json", ctx.request.url)); return marketIndex(r.ok ? await r.json() : { games: [] }); }
+    catch (e) { return null; }
+  };
+  if (!p.length || p[0] === "") return html(renderHub(sport, data, { reqUrl: ctx.request.url, market: await boardMarket() }));
+  if (p[0] === "today" && p.length === 1) return html(renderToday(sport, data, ctx.request.url, await boardMarket()));
   if (p[0] === "team" && (p.length === 1 || p.length === 2)) {
     const { renderTeamIndex, renderTeamPage, resolveTeamSlug } = await import("./teams.js");
     if (p.length === 1) return html(renderTeamIndex(sport, data));

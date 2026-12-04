@@ -5,6 +5,8 @@ import { parseGameFilters, matchesLightFilter, sortGreenFirst, renderFilterBar, 
 import { loadSportRecord, lightTally, EPL_LIGHTS_FROM } from "./record-pages.js";
 import { nhlDataFromFiles, eplDataFromFiles } from "./teams.js";
 import { phoneAttrs } from "./phone-row.js";
+import { renderControlBar } from "./game-filters.js";
+import { marketIndex, cardFromNhlGame, sportBoard, sportPageHref, lightsDisclosure } from "./matchup-card.js";
 
 const asset = (ctx, p, d) => ctx.env.ASSETS.fetch(new URL(p, ctx.request.url)).then((r) => (r.ok ? r.json() : d)).catch(() => d);
 
@@ -146,7 +148,67 @@ function soccerOrTennisRow(g) {
 const rate = (xs) => (xs.length ? `${xs.filter((g) => g.won).length}–${xs.filter((g) => !g.won).length} (${Math.round((100 * xs.filter((g) => g.won).length) / xs.length)}%)` : "no results yet");
 const isTip = (g) => g.light === "SUPER" || g.light === "GREEN";
 
+/** /nhl (Phase 2.1): the same direct-to-board layout as /nba and /nfl. Default view: All lights, green first per day. */
+async function renderNhlBoard(ctx) {
+  const sport = "nhl", S = "NHL";
+  const [data, rec, market] = await Promise.all([
+    loadHubData(ctx, sport),
+    loadSportRecord(ctx, sport),
+    asset(ctx, "/data/market-implied.json", { games: [] }).then((m) => marketIndex(m)),
+  ]);
+  const recRows = rec.error ? [] : (rec.rows || []);
+  const gT = lightTally(recRows, "GREEN");
+  const filters = parseGameFilters(ctx.request.url, { defaultLight: "all" });
+  const now = Date.now();
+  const upcomingAll = data.games
+    .filter((g) => g.pick && g.status !== "post" && new Date(g.start_utc).getTime() > now - 4 * 3600e3)
+    .sort((a, b) => String(a.start_utc).localeCompare(String(b.start_utc)));
+  const cardsAll = upcomingAll.map((g) => cardFromNhlGame(g, market));
+  let upcoming = cardsAll.filter((c) => matchesLightFilter(c, filters.light));
+  if (filters.light === "all") {
+    // green first inside each Sydney day, days in start order
+    const by = new Map();
+    for (const c of upcoming) { const k = String(c.start).slice(0, 10); if (!by.has(k)) by.set(k, []); by.get(k).push({ ...c, start_utc: c.start }); }
+    upcoming = [...by.values()].flatMap((xs) => sortGreenFirst(xs));
+  }
+  const recent = data.games
+    .filter((g) => g.pick && g.status === "post" && g.won != null)
+    .sort((a, b) => String(b.start_utc).localeCompare(String(a.start_utc)))
+    .slice(0, 12);
+  const settled = recRows.length ? recRows : data.games.filter((g) => g.pick && g.status === "post" && g.won != null);
+  const tips = settled.filter((g) => isTip(g));
+  const countLine = `${upcomingAll.length} upcoming pick${upcomingAll.length === 1 ? "" : "s"} · ${gT.n ? `<a href="/results?sport=nhl">Green ${gT.w}–${gT.n - gT.w} (${Math.round((100 * gT.w) / gT.n)}%) →</a>` : "Green record starts with the first results"}`;
+  const bar = renderControlBar({ sport, light: filters.light }, { basePath: "/nhl", defaultLight: "all", sportHref: sportPageHref, showSuper: false, howHtml: lightsDisclosure("nhl") });
+  const about = `<section class="board-about"><h2>About these NHL predictions</h2>
+    <p>${INTRO.nhl}</p>
+    <p>${settled.length ? `Record so far: all picks ${rate(settled)}; top picks ${rate(tips)}.` : "Our record starts with the first results, and every pick stays on it, win or lose."}</p>
+    <p class="board-links"><a href="/nhl/results">Full record →</a> · <a href="/nhl/team">All NHL teams →</a> · <a href="/today">Today's games →</a> · <a href="/nhl/app">Open the full NHL board →</a></p>
+  </section>
+  <p class="note">Probabilities come from ProbaLab's own model. They are for entertainment, not advice.</p>
+  <script>(function(){var h=location.hash;if(h&&h.indexOf("#game-")===0)location.replace("/nhl/app"+h);})();</script>`;
+  const body = sportBoard({
+    crumbs: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span>NHL predictions</span></nav>`,
+    h1: "NHL predictions", countLine, bar, afterHtml: about, upcoming,
+    recent: recent.map((g) => cardFromNhlGame(g, null)),
+    emptyHtml: upcomingAll.length
+      ? emptyFilterMessage(filters, { basePath: "/nhl", sport })
+      : `<p class="board-empty">No upcoming NHL picks yet. Picks appear before puck drop.</p>`,
+  });
+  const listed = [...upcomingAll, ...recent].slice(0, 40);
+  const jsonld = {
+    "@context": "https://schema.org", "@type": "CollectionPage",
+    name: "NHL predictions", url: "https://probalabsports.com/nhl", description: DESC.nhl,
+    mainEntity: {
+      "@type": "ItemList", numberOfItems: listed.length,
+      itemListElement: listed.map((g, i) => ({ "@type": "ListItem", position: i + 1, url: `https://probalabsports.com${g.path}`, name: `${g.away_name} vs ${g.home_name} prediction` })),
+    },
+  };
+  return shell({ title: TITLE.nhl, description: DESC.nhl, path: "/nhl", body, jsonld });
+}
+
 export async function renderLeanHub(ctx, sport) {
+  if (sport === "nhl") return renderNhlBoard(ctx);
+  // Paused sports (EPL, tennis) keep the older row layout below; they are not routed while paused.
   const S = sportName(sport);
   const data = await loadHubData(ctx, sport);
   const rec = await loadSportRecord(ctx, sport);
