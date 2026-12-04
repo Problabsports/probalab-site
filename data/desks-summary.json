@@ -1,25 +1,25 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-04T05:56:09+00:00",
+ "generated_at": "2026-12-04T06:56:10+00:00",
  "note": "Aggregate desk records only (open tips, W-L, units at 1u flat). Full records are on /members.",
  "desks": [
   {
    "id": "probalab",
    "name": "ProbaLab",
-   "open": 24,
-   "w": 149,
+   "open": 23,
+   "w": 150,
    "l": 53,
-   "units": 0.04,
-   "updated": "2026-12-04T16:35:13+11:00"
+   "units": 0.54,
+   "updated": "2026-12-04T17:35:11+11:00"
   },
   {
    "id": "john",
    "name": "John's Tips",
-   "open": 26,
-   "w": 148,
-   "l": 64,
-   "units": 0.69,
-   "updated": "2026-12-04T16:35:08+11:00"
+   "open": 9,
+   "w": 159,
+   "l": 70,
+   "units": -1.31,
+   "updated": "2026-12-04T17:35:07+11:00"
   },
   {
    "id": "sniper",
@@ -28,7 +28,7 @@
    "w": 6,
    "l": 1,
    "units": 3.82,
-   "updated": "2026-12-04T16:35:13+11:00"
+   "updated": "2026-12-04T17:35:11+11:00"
   },
   {
    "id": "nfl-totals",
