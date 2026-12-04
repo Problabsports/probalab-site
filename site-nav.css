@@ -302,3 +302,4 @@ header.site-head .site-nav { font-family: var(--f-body); font-weight: 500; font-
   header.site-head::before, header.site-head::after, .nav-dd-btn::after { transition: none; }
   .nav-dd-panel:not([hidden]), .site-nav.is-open { animation: none; }
 }
+.site-nav { font-family: var(--f-body); font-weight: 500; letter-spacing: 0; word-spacing: normal; }

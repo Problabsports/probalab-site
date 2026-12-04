@@ -44,8 +44,8 @@ function chartSvg(bands) {
 }
 
 function tableHtml(bands) {
-  return `<table class="cal"><thead><tr><th>Model chance</th><th>Picks</th><th>Expected win rate</th><th>Actual win rate</th></tr></thead>
-  <tbody>${bands.map((b) => `<tr><td>${bandLabel(b.lo, b.hi)}</td><td>${b.n}</td><td>${b.n ? pct1(b.exp) : "—"}</td><td>${b.n ? `${pct1(b.hit)} (${b.wins}–${b.n - b.wins})` : "—"}</td></tr>`).join("")}</tbody></table>`;
+  return `<div class="tablewrap"><table class="cal"><thead><tr><th>Model chance</th><th>Picks</th><th>Expected win rate</th><th>Actual win rate</th></tr></thead>
+  <tbody>${bands.map((b) => `<tr><td>${bandLabel(b.lo, b.hi)}</td><td>${b.n}</td><td>${b.n ? pct1(b.exp) : "—"}</td><td>${b.n ? `${pct1(b.hit)} (${b.wins}–${b.n - b.wins})` : "—"}</td></tr>`).join("")}</tbody></table></div>`;
 }
 
 function sportPanel(id, name, rows, recordHref) {

@@ -33,8 +33,8 @@
     // Phones (up to 640px): one compact row, text + buttons side by side, so it never sits on top of content.
     var narrow = (window.matchMedia && window.matchMedia('(max-width: 640px)').matches);
     b.style.cssText = narrow
-      ? 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:none;margin:0;background:#11131f;color:#e8e9f0;border:1px solid #2a2d40;border-radius:10px;padding:6px 8px;font:12px/1.25 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.45);display:flex;align-items:center;gap:8px'
-      : 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:520px;margin:0 auto;background:#11131f;color:#e8e9f0;border:1px solid #2a2d40;border-radius:10px;padding:10px 14px;font:13px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4)';
+      ? 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:none;margin:0;background:#0d121b;color:#eef2f8;border:1px solid #1e293b;border-radius:10px;padding:6px 8px;font:13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.45);display:flex;align-items:center;gap:8px'
+      : 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:520px;margin:0 auto;background:#0d121b;color:#eef2f8;border:1px solid #1e293b;border-radius:10px;padding:10px 14px;font:13px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4)';
     var btns = '<button type="button" data-c="denied" style="padding:6px 12px;border-radius:6px;border:1px solid #555;background:transparent;color:inherit;cursor:pointer">Decline</button><button type="button" data-c="granted" style="padding:6px 12px;border-radius:6px;border:0;background:#2563eb;color:#fff;cursor:pointer">Accept</button>';
     b.innerHTML = narrow
       ? '<span style="flex:1;min-width:0">Analytics &amp; ad cookies only if you accept. <a href="/privacy" style="color:#8ab4ff">Privacy</a></span><span style="display:flex;gap:6px;flex:none">' + btns + '</span>'

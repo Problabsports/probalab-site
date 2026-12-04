@@ -582,7 +582,7 @@ export function renderRecord(sport, data) {
     <line x1="${X(0.5)}" y1="${Y(0.5)}" x2="${X(1)}" y2="${Y(1)}" stroke="#ff2fc0" stroke-dasharray="5 5"/>${dots}
     <text x="${W / 2}" y="${Hh - 6}" text-anchor="middle" fill="#94a3b8" font-size="12">Model's chance for the predicted winner</text>
     <text x="14" y="${Hh / 2}" transform="rotate(-90 14 ${Hh / 2})" text-anchor="middle" fill="#94a3b8" font-size="12">How often it happened</text></svg>`;
-  const tbl = `<table class="cal"><thead><tr><th>Model chance</th><th>Games</th><th>Average prediction</th><th>Actually won</th></tr></thead><tbody>${bands.filter((b) => b.n).map((b) => `<tr><td>${Math.round(b.lo * 100)}–${Math.min(100, Math.round(b.hi * 100))}%</td><td>${b.n}</td><td>${pct(b.exp)}</td><td>${pct(b.hit)}</td></tr>`).join("")}</tbody></table>`;
+  const tbl = `<div class="tablewrap"><table class="cal"><thead><tr><th>Model chance</th><th>Games</th><th>Average prediction</th><th>Actually won</th></tr></thead><tbody>${bands.filter((b) => b.n).map((b) => `<tr><td>${Math.round(b.lo * 100)}–${Math.min(100, Math.round(b.hi * 100))}%</td><td>${b.n}</td><td>${pct(b.exp)}</td><td>${pct(b.hit)}</td></tr>`).join("")}</tbody></table></div>`;
   const title = `${S} Prediction Record and Calibration ${data.season - 1}–${String(data.season).slice(2)} | ProbaLab`;
   const description = `Every ${S} prediction ProbaLab has made this season: ${w} of ${n} correct (${n ? pct(w / n) : "0%"}), with a calibration chart showing how often each predicted chance came true.`;
   const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/${sport}">${S} predictions</a> › <span>Record</span></nav>

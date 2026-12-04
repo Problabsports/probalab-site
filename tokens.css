@@ -76,3 +76,9 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
+
+/* 13px floor for text the per-page CSS does not size: unstyled <small>, SVG chart labels (CSS beats the
+   font-size attribute), and the free-board unlock label that free-board.js injects as 11px caps. */
+small { font-size: max(var(--text-sm), 0.85em); }
+svg text { font-size: var(--text-sm); }
+html .pl-unlock .plu-eyebrow { font: 600 var(--text-sm) var(--f-body); letter-spacing: 0; text-transform: none; }
