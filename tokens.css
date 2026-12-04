@@ -82,3 +82,4 @@
 small { font-size: max(var(--text-sm), 0.85em); }
 svg text { font-size: var(--text-sm); }
 html .pl-unlock .plu-eyebrow { font: 600 var(--text-sm) var(--f-body); letter-spacing: 0; text-transform: none; }
+html .pl-unlock .plu-fine { font-size: var(--text-sm); }
