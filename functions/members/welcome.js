@@ -18,7 +18,7 @@ export async function onRequestGet() {
       <input id="welcomePassword" type="password" required minlength="12" autocomplete="new-password" style="width:100%;max-width:360px;background:var(--bg);color:var(--ink);border:1px solid var(--line-hi);padding:10px 12px;font:15px var(--f-body);margin:0 0 10px"><br>
       <label for="welcomePassword2"><b>Confirm password</b></label><br>
       <input id="welcomePassword2" type="password" required minlength="12" autocomplete="new-password" style="width:100%;max-width:360px;background:var(--bg);color:var(--ink);border:1px solid var(--line-hi);padding:10px 12px;font:15px var(--f-body);margin:0 0 10px">
-      <div><button class="btn" type="submit" style="display:inline-block;border:0;cursor:pointer;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#07080f;background:var(--cyan);padding:10px 18px">Save password and continue</button></div>
+      <div><button class="btn" type="submit" style="display:inline-block;border:0;cursor:pointer;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#07090e;background:var(--cyan);padding:10px 18px">Save password and continue</button></div>
       <p id="welcomeMsg" class="msg" role="status"></p>
     </form>
     <p class="small">Already have a password? <a href="/members">Sign in</a>. Manage or cancel any time on <a href="https://whop.com/orders" target="_blank" rel="noopener noreferrer" data-billing="whop">Whop</a>.</p>

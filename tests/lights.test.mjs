@@ -76,7 +76,9 @@ assert.equal(CFG.lights.SUPER.label_long, "Best value", "never Super publicly");
 for (const [f, body] of Object.entries(outputs())) assert.equal(read(f).replace(/\r\n/g, "\n"), body.replace(/\r\n/g, "\n"), `${f} out of date: run node tools/build_lights.mjs`);
 for (const l of CFG.order) {
   const c = CFG.lights[l];
-  for (const f of ["page.css", "index.html"]) assert.ok(read(f).includes(`--${c.css_var}: ${c.colour}; --${c.css_var}-soft: ${c.soft};`), `${f} ${l} colour`);
+  // Phase 2: tokens.css is the one token file; page.css and index.html only reference the variables.
+  assert.ok(read("tokens.css").includes(`--${c.css_var}: ${c.colour}; --${c.css_var}-soft: ${c.soft};`), `tokens.css ${l} colour`);
+  for (const f of ["page.css", "index.html"]) assert.ok(!read(f).includes(`--${c.css_var}: ${c.colour};`), `${f} must not redefine ${l} (tokens.css owns it)`);
 }
 
 // ---------------------------------------------------------------- no cut-off or light name hard-coded outside lights.json
@@ -116,6 +118,8 @@ assert.deepEqual(P.GAME_SCALE.epl, { GREEN: "55%+", ORANGE: "Lean · 45–54%", 
 assert.equal(P.LIGHT_LABEL.SUPER, "Best value");
 // home page static key: the written fallback equals what the config fills in
 const idx = read("index.html");
+assert.ok(idx.includes('href="/tokens.css"'), "index.html loads tokens.css");
+assert.ok(read("functions/_shared/site.js").includes('href="/tokens.css"'), "shell() loads tokens.css");
 const spans = [...idx.matchAll(/<span data-lt="([^"]+)">([^<]*)<\/span>/g)];
 assert.ok(spans.length >= 4);
 for (const [, key, text] of spans) {

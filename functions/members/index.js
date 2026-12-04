@@ -7,7 +7,7 @@ export async function onRequestGet() {
   const body = `
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span>Members</span></nav>
   <p class="eyebrow">// members</p>
-  <p id="deniedNote" class="note" style="display:none;color:var(--orange)">That email doesn't have an active membership. <a href="#foundingPass">Join the Founding Pass</a> to get access.</p>
+  <p id="deniedNote" class="note note-warn">That email doesn't have an active membership. <a href="#foundingPass">Join the Founding Pass</a> to get access.</p>
 
   <section id="bootPane" class="panel">
     <p class="muted">Checking your sign-in…</p>
@@ -56,10 +56,10 @@ export async function onRequestGet() {
       <form id="memberLoginForm" class="login-box">
         <p class="whop-signin-note" id="whopSignInNote"><b>Already joined on Whop?</b> Sign in below with the exact email you used at checkout.</p>
         <label for="memberEmail">Email</label><br>
-        <input id="memberEmail" type="email" required autocomplete="username" placeholder="you@example.com" style="width:100%;max-width:360px;background:var(--bg);color:var(--ink);border:1px solid var(--line-hi);padding:10px 12px;font:15px var(--f-body);margin:0 0 10px"><br>
+        <input id="memberEmail" type="email" required autocomplete="username" placeholder="you@example.com" class="field-input"><br>
         <label for="memberPassword">Password</label><br>
-        <input id="memberPassword" type="password" required autocomplete="current-password" style="width:100%;max-width:360px;background:var(--bg);color:var(--ink);border:1px solid var(--line-hi);padding:10px 12px;font:15px var(--f-body);margin:0 0 10px">
-        <div><button class="btn" type="submit" style="display:inline-block;border:0;cursor:pointer;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#07080f;background:var(--cyan);padding:10px 18px">Open members</button>
+        <input id="memberPassword" type="password" required autocomplete="current-password" class="field-input">
+        <div><button class="btn btn-primary" type="submit">Open members</button>
 </div>
         <p id="memberLoginMsg" class="msg muted"></p>
       </form>
@@ -124,19 +124,6 @@ export async function onRequestGet() {
 
   </div>
 
-  <style>
-    .whop-cta { border: 1px solid var(--magenta, #ff2fc0); background: linear-gradient(160deg, rgba(255,47,192,.10), rgba(25,227,255,.06) 70%); box-shadow: 0 0 28px rgba(255,47,192,.16); }
-    .whop-cta h2 { margin-top: 0; }
-    .whop-cta .whop-cta-btn { display: inline-block; min-height: 48px; box-sizing: border-box; padding: 13px 20px; border-radius: 10px; background: var(--magenta, #ff2fc0); color: #fff; font-family: var(--f-display); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; box-shadow: 0 0 22px rgba(255,47,192,.45); }
-    .whop-cta .whop-cta-btn:focus-visible { outline: 2px solid var(--cyan, #19e3ff); outline-offset: 2px; }
-    .whop-signin-note { margin: 0 0 10px; padding: 8px 10px; border-left: 3px solid var(--cyan, #19e3ff); background: rgba(25,227,255,.07); font-size: 14px; }
-    .pw-setup { margin: 16px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line-hi, #2a3150); }
-    .pw-setup-q { margin: 0 0 6px; }
-    .pw-setup .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-    .pw-setup .link-btn { min-height: 44px; border: 1px solid var(--cyan, #19e3ff); border-radius: 8px; background: none; color: var(--cyan, #19e3ff); cursor: pointer; font: 600 14px var(--f-body); padding: 10px 16px; }
-    .pw-setup .link-btn:disabled { opacity: .6; cursor: progress; }
-    @media (max-width: 480px) { .whop-cta .whop-cta-btn { display: block; text-align: center; } }
-  </style>
   <link rel="stylesheet" href="/members-tips.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="/members-tips-model.js"></script>

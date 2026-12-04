@@ -44,7 +44,7 @@ export async function renderStripeJoinPage(ctx) {
       <p class="join-signin">Already a member? <a href="/members#memberSignIn">Sign in</a></p>
       <label for="joinEmail"><b>Email</b></label>
       <p class="note">We'll send your welcome email and sign-in to this address.</p>
-      <input id="joinEmail" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" style="width:100%;max-width:420px;background:var(--bg);color:var(--ink);border:1px solid var(--line-hi);padding:10px 12px;font:15px var(--f-body);margin:0 0 16px">
+      <input id="joinEmail" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" class="field-input field-input-wide">
 
       <fieldset class="join-plans">
         <legend>Choose a plan</legend>
@@ -71,22 +71,12 @@ export async function renderStripeJoinPage(ctx) {
         <span>I am 18 or over and agree to the <a href="/terms">Terms</a>, <a href="/privacy">Privacy policy</a> and <a href="/refund">Refunds</a>. I understand this is not betting advice.</span>
       </label>
 
-      <div><button class="btn" type="submit" style="display:inline-block;border:0;cursor:pointer;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#07080f;background:var(--cyan);padding:10px 18px;margin-top:12px">Continue to payment</button></div>
+      <div><button class="btn btn-primary btn-spaced" type="submit">Continue to payment</button></div>
       <p id="joinMsg" class="msg" role="status"></p>
       <p class="small">Checkout is in US dollars, through Stripe. Cancel any time from <a href="/members/billing">Manage billing</a>. 18+. <a href="/responsible-gambling">Gamble responsibly</a>.</p>
     </section>
   </form>
 
-  <style>
-    .join-plans { border:0; padding:0; margin:0 0 16px; display:grid; gap:10px; max-width:520px; }
-    .join-plan { display:flex; gap:12px; align-items:flex-start; border:1px solid var(--line-hi); padding:12px 14px; cursor:pointer; }
-    .join-plan:has(input:checked) { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan); }
-    .join-plan b { display:block; }
-    .join-price { display:block; font-family:var(--f-display); font-weight:700; font-size:22px; margin:4px 0; }
-    .join-signin { margin:0 0 14px; font-size:14px; color:var(--muted); }
-    .join-signin a { font-weight:600; }
-    .join-agree { display:flex; gap:10px; align-items:flex-start; max-width:520px; }
-  </style>
   <script>
   (function () {
     var f = document.getElementById("joinForm");

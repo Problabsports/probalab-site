@@ -144,7 +144,7 @@ assert.ok(SW.SHELL.includes("/offline") && !SW.SHELL.includes("/offline.html"), 
 // ---------------------------------------------------------------- manifest + icons
 const man = JSON.parse(read("site.webmanifest"));
 assert.equal(man.display, "standalone");
-assert.equal(man.theme_color, "#07080f");
+assert.equal(man.theme_color, "#07090e");
 assert.equal(man.start_url, "/");
 assert.ok(man.icons.some((i) => i.purpose === "maskable" && i.sizes === "512x512"));
 for (const i of man.icons) assert.ok(fs.existsSync(path.join(repo, i.src)), i.src);

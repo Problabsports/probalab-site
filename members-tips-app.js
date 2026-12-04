@@ -127,7 +127,7 @@
     g+='<text x="'+L+'" y="'+(H-6)+'" fill="rgba(138,150,171,.85)" font-size="11">Cumulative units</text>';
     const primary='#2fd7a0';
     const lineLab = tipsterId === 'nfl-weather' ? 'NFL Totals' : (tipster.shortLabel || 'Tips');
-    const endLab=(pts,c,lab)=>{ if(!pts.length) return ''; const q=pts[pts.length-1]; return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="5" fill="'+c+'" stroke="#07080f" stroke-width="2"/><text x="'+(q[0]+10)+'" y="'+(q[1]+4)+'" fill="'+c+'" style="fill:'+c+'" font-weight="700">'+lab+' '+fu(q[2])+'</text>'; };
+    const endLab=(pts,c,lab)=>{ if(!pts.length) return ''; const q=pts[pts.length-1]; return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="5" fill="'+c+'" stroke="#07090e" stroke-width="2"/><text x="'+(q[0]+10)+'" y="'+(q[1]+4)+'" fill="'+c+'" style="fill:'+c+'" font-weight="700">'+lab+' '+fu(q[2])+'</text>'; };
     const data=JSON.stringify(pa.map(q=>[q[0],dfmt(q[3]),fu(q[2])]));
     const legend='<p class="note"><span style="color:'+primary+'">● '+esc(lineLab)+'</span></p>';
     // Summary row: Total, Best month, ROI

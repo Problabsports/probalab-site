@@ -264,17 +264,20 @@ function navDropdown(id, label, items, path, extra = "") {
   </div>`;
 }
 
-export function renderHeader(path = "/") {
+// One header for every page (Phase 2). index.html carries renderHeader("/", { staticHome: true }) verbatim
+// (tests/header-sync.test.mjs): the home page fills #topPick and #discordNavSlot on the client.
+export function renderHeader(path = "/", { staticHome = false } = {}) {
   const links = NAV_LINKS.map(([href, label]) => {
     const on = navLinkOn(path, href);
     return `<a href="${href}"${on ? ' aria-current="page"' : ""}>${label}</a>`;
   });
   links.push(navDropdown("nav-sports-menu", "Sports", NAV_SPORTS, path));
   links.push(navDropdown("nav-more-menu", "More", NAV_MORE, path));
-  const discord = discordNavLink();
+  const discord = staticHome ? '<span id="discordNavSlot"></span>' : discordNavLink();
   if (discord) links.push(discord);
-  return `<header class="top site-head"><div class="wrap">
-  <a class="brand" href="/">Proba<b>Lab</b></a>
+  const slot = staticHome ? '<span class="toppick-slot"><a class="toppick" id="topPick" hidden></a></span>' : "";
+  return `<header class="site top site-head" data-site-head><div class="wrap">
+  <div class="brandwrap"><a class="brand" href="/"${staticHome ? " data-home" : ""}>Proba<b>Lab</b></a>${slot}</div>
   <a class="nav-today" href="/today">Today</a>
   <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">Menu</button>
   <nav id="site-menu" class="site-nav" aria-label="Main">${links.join("")}</nav>
@@ -289,7 +292,7 @@ export const asHead = async (get, ctx) => {
 // ogImage: the share card for this page (1200x630, at the site root). Bump the file name when the art changes:
 // X and Discord cache cards by image URL, so overwriting a file in place never refreshes old cards.
 export const OG_IMAGE = "/og-image-v2.png";
-export function shell({ title, description, path, body, jsonld, noindex = false, ogType = "website", signup = true, ogImage = OG_IMAGE }) {
+export function shell({ title, description, path, body, jsonld, noindex = false, ogType = "website", signup = true, ogImage = OG_IMAGE, afterScripts = "" }) {
   const url = ORIGIN + path;
   return `<!doctype html>
 <html lang="en-AU">
@@ -298,7 +301,7 @@ export function shell({ title, description, path, body, jsonld, noindex = false,
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9777350158785226" crossorigin="anonymous"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#07080f">
+<meta name="theme-color" content="#07090e">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${noindex ? `<meta name="robots" content="noindex">` : `<link rel="canonical" href="${esc(url)}">`}
@@ -321,7 +324,8 @@ ${noindex ? `<meta name="robots" content="noindex">` : `<link rel="canonical" hr
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/page.css">
 <link rel="stylesheet" href="/site-nav.css">
 <link rel="stylesheet" href="/phone.css">
@@ -350,7 +354,7 @@ ${body}
 document.querySelectorAll("time[data-local]").forEach(function (t) {
   try { t.textContent = new Intl.DateTimeFormat(undefined, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(new Date(t.getAttribute("datetime"))); } catch (e) {}
 });
-</script>
+</script>${afterScripts}
 <script src="/site-nav.js"></script>
 <script src="/lights.js"></script>
 <script src="/phone-core.js"></script>
@@ -571,13 +575,13 @@ export function renderRecord(sport, data) {
   const lights = ["GREEN", "SUPER", "ORANGE", "RED"].map((l) => { const xs = done.filter((g) => g.light === l); return [l, xs.length, xs.filter((g) => g.won).length]; });
   // SVG calibration chart: x = predicted chance, y = actual win rate, dot size = games
   const W = 560, Hh = 360, pad = 44, X = (p) => pad + ((p - 0.5) / 0.5) * (W - 2 * pad), Y = (p) => Hh - pad - p * (Hh - 2 * pad);
-  const grid = [0, 0.25, 0.5, 0.75, 1].map((v) => `<line x1="${pad}" x2="${W - pad}" y1="${Y(v)}" y2="${Y(v)}" stroke="#232a42"/><text x="${pad - 8}" y="${Y(v) + 4}" text-anchor="end" fill="#8b93b0" font-size="11">${v * 100}%</text>`).join("")
-    + [0.5, 0.6, 0.7, 0.8, 0.9, 1].map((v) => `<text x="${X(v)}" y="${Hh - pad + 18}" text-anchor="middle" fill="#8b93b0" font-size="11">${Math.round(v * 100)}%</text>`).join("");
+  const grid = [0, 0.25, 0.5, 0.75, 1].map((v) => `<line x1="${pad}" x2="${W - pad}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1e293b"/><text x="${pad - 8}" y="${Y(v) + 4}" text-anchor="end" fill="#94a3b8" font-size="11">${v * 100}%</text>`).join("")
+    + [0.5, 0.6, 0.7, 0.8, 0.9, 1].map((v) => `<text x="${X(v)}" y="${Hh - pad + 18}" text-anchor="middle" fill="#94a3b8" font-size="11">${Math.round(v * 100)}%</text>`).join("");
   const dots = bands.filter((b) => b.n).map((b) => `<circle cx="${X(b.exp).toFixed(1)}" cy="${Y(b.hit).toFixed(1)}" r="${(4 + Math.sqrt(b.n) * 2).toFixed(1)}" fill="#19e3ff" fill-opacity=".75"><title>${Math.round(b.lo * 100)}–${Math.min(100, Math.round(b.hi * 100))}%: predicted ${pct(b.exp)}, happened ${pct(b.hit)} (${b.n} games)</title></circle>`).join("");
   const chart = `<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Calibration chart: predicted chance against how often it happened">${grid}
     <line x1="${X(0.5)}" y1="${Y(0.5)}" x2="${X(1)}" y2="${Y(1)}" stroke="#ff2fc0" stroke-dasharray="5 5"/>${dots}
-    <text x="${W / 2}" y="${Hh - 6}" text-anchor="middle" fill="#8b93b0" font-size="12">Model's chance for the predicted winner</text>
-    <text x="14" y="${Hh / 2}" transform="rotate(-90 14 ${Hh / 2})" text-anchor="middle" fill="#8b93b0" font-size="12">How often it happened</text></svg>`;
+    <text x="${W / 2}" y="${Hh - 6}" text-anchor="middle" fill="#94a3b8" font-size="12">Model's chance for the predicted winner</text>
+    <text x="14" y="${Hh / 2}" transform="rotate(-90 14 ${Hh / 2})" text-anchor="middle" fill="#94a3b8" font-size="12">How often it happened</text></svg>`;
   const tbl = `<table class="cal"><thead><tr><th>Model chance</th><th>Games</th><th>Average prediction</th><th>Actually won</th></tr></thead><tbody>${bands.filter((b) => b.n).map((b) => `<tr><td>${Math.round(b.lo * 100)}–${Math.min(100, Math.round(b.hi * 100))}%</td><td>${b.n}</td><td>${pct(b.exp)}</td><td>${pct(b.hit)}</td></tr>`).join("")}</tbody></table>`;
   const title = `${S} Prediction Record and Calibration ${data.season - 1}–${String(data.season).slice(2)} | ProbaLab`;
   const description = `Every ${S} prediction ProbaLab has made this season: ${w} of ${n} correct (${n ? pct(w / n) : "0%"}), with a calibration chart showing how often each predicted chance came true.`;

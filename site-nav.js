@@ -3,6 +3,15 @@
    Sports: desktop hover + click + keyboard; mobile expands as a sub-list.
    On the drawer breakpoint the nav is moved to document.body so position:fixed
    is viewport-relative (a sticky/filtered header would otherwise trap it). */
+// Phase 2: header gets data-scrolled once the page moves, so a surface layer + hairline fade in (CSS).
+(function () {
+  var head = document.querySelector("[data-site-head]");
+  if (!head) return;
+  var ticking = false;
+  function apply() { ticking = false; head.toggleAttribute("data-scrolled", (window.scrollY || 0) > 4); }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(apply); } }, { passive: true });
+  apply();
+})();
 (function () {
   var btn = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-menu");

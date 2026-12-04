@@ -261,13 +261,13 @@ function calibChart(bands, xmin) {
   const Y = (p) => Hh - pad - p * (Hh - 2 * pad);
   const xticks = [];
   for (let v = Math.ceil(minX * 10) / 10; v <= 1.001; v += 0.1) xticks.push(Math.round(v * 10) / 10);
-  const grid = [0, 0.25, 0.5, 0.75, 1].map((v) => `<line x1="${pad}" x2="${W - pad}" y1="${Y(v)}" y2="${Y(v)}" stroke="#232a42"/><text x="${pad - 8}" y="${Y(v) + 4}" text-anchor="end" fill="#8b93b0" font-size="11">${v * 100}%</text>`).join("")
-    + xticks.map((v) => `<text x="${X(v)}" y="${Hh - pad + 18}" text-anchor="middle" fill="#8b93b0" font-size="11">${Math.round(v * 100)}%</text>`).join("");
+  const grid = [0, 0.25, 0.5, 0.75, 1].map((v) => `<line x1="${pad}" x2="${W - pad}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1e293b"/><text x="${pad - 8}" y="${Y(v) + 4}" text-anchor="end" fill="#94a3b8" font-size="11">${v * 100}%</text>`).join("")
+    + xticks.map((v) => `<text x="${X(v)}" y="${Hh - pad + 18}" text-anchor="middle" fill="#94a3b8" font-size="11">${Math.round(v * 100)}%</text>`).join("");
   const dots = bands.filter((b) => b.n).map((b) => `<circle cx="${X(b.exp).toFixed(1)}" cy="${Y(b.hit).toFixed(1)}" r="${(4 + Math.sqrt(b.n) * 2).toFixed(1)}" fill="#19e3ff" fill-opacity=".75"><title>${b.label}: predicted ${pct(b.exp)}, happened ${pct(b.hit)} (${b.n} games)</title></circle>`).join("");
   return `<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Calibration chart: predicted chance against how often it happened">${grid}
     <line x1="${X(Math.max(minX, 0.4))}" y1="${Y(Math.max(minX, 0.4))}" x2="${X(1)}" y2="${Y(1)}" stroke="#ff2fc0" stroke-dasharray="5 5"/>${dots}
-    <text x="${W / 2}" y="${Hh - 6}" text-anchor="middle" fill="#8b93b0" font-size="12">Model's chance for the predicted winner</text>
-    <text x="14" y="${Hh / 2}" transform="rotate(-90 14 ${Hh / 2})" text-anchor="middle" fill="#8b93b0" font-size="12">How often it happened</text></svg>`;
+    <text x="${W / 2}" y="${Hh - 6}" text-anchor="middle" fill="#94a3b8" font-size="12">Model's chance for the predicted winner</text>
+    <text x="14" y="${Hh / 2}" transform="rotate(-90 14 ${Hh / 2})" text-anchor="middle" fill="#94a3b8" font-size="12">How often it happened</text></svg>`;
 }
 
 function timeCell(iso, fallback) {
@@ -589,7 +589,7 @@ function resultsGrowthChart(allRows, filters) {
     }
   });
   const last = series[series.length - 1];
-  const endDot = `<circle cx="${x(last.date)}" cy="${y(last.units)}" r="5" fill="#2fd7a0" stroke="#07080f" stroke-width="2"/>`
+  const endDot = `<circle cx="${x(last.date)}" cy="${y(last.units)}" r="5" fill="#2fd7a0" stroke="#07090e" stroke-width="2"/>`
     + `<text x="${x(last.date) - 8}" y="${y(last.units) - 10}" text-anchor="end" fill="#2fd7a0" font-weight="700">${fu(last.units)}u</text>`;
 
   let bestM = null, bestV = -Infinity;

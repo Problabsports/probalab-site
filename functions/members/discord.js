@@ -2,7 +2,7 @@
 import { shell, html } from "../_shared/site.js";
 import { DISCORD_INVITE_URL } from "../_shared/discord.js";
 
-const BTN = "display:inline-block;border:0;cursor:pointer;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#07080f;background:var(--cyan);padding:10px 18px;margin:0 8px 8px 0";
+const BTN = "display:inline-block;border:0;cursor:pointer;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#07090e;background:var(--cyan);padding:10px 18px;margin:0 8px 8px 0";
 const BTN2 = "display:inline-block;cursor:pointer;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);background:transparent;border:1px solid var(--line-hi);padding:9px 16px;margin:0 8px 8px 0";
 
 export async function onRequestGet() {
