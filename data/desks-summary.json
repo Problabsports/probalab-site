@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-05T13:56:13+00:00",
+ "generated_at": "2026-12-05T14:56:15+00:00",
  "note": "Aggregate desk records only (open tips, W-L, units at 1u flat). Full records are on /members.",
  "desks": [
   {
@@ -10,7 +10,7 @@
    "w": 80,
    "l": 24,
    "units": 9.56,
-   "updated": "2026-12-06T00:56:02+11:00"
+   "updated": "2026-12-06T01:56:02+11:00"
   },
   {
    "id": "john",
