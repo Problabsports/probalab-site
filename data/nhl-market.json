@@ -383,6 +383,42 @@
       "vs_close": 0.3509
     }
   },
+  "2026020403": {
+    "away": {
+      "close_price": 1.853,
+      "posted_price": 2.2,
+      "vs_close": 0.1875
+    },
+    "home": {
+      "close_price": 2.173,
+      "posted_price": 2.8,
+      "vs_close": 0.2887
+    }
+  },
+  "2026020406": {
+    "away": {
+      "close_price": 1.928,
+      "posted_price": 2.35,
+      "vs_close": 0.2189
+    },
+    "home": {
+      "close_price": 2.078,
+      "posted_price": 2.55,
+      "vs_close": 0.2274
+    }
+  },
+  "2026020410": {
+    "away": {
+      "close_price": 1.513,
+      "posted_price": 1.79,
+      "vs_close": 0.1827
+    },
+    "home": {
+      "close_price": 2.948,
+      "posted_price": 3.7,
+      "vs_close": 0.2552
+    }
+  },
   "2026020413": {
     "away": {
       "close_price": 2.209,
@@ -393,6 +429,54 @@
       "close_price": 1.827,
       "posted_price": 2.14,
       "vs_close": 0.1712
+    }
+  },
+  "2026020422": {
+    "away": {
+      "close_price": 1.757,
+      "posted_price": 2.3,
+      "vs_close": 0.3094
+    },
+    "home": {
+      "close_price": 2.322,
+      "posted_price": 2.65,
+      "vs_close": 0.1413
+    }
+  },
+  "2026020423": {
+    "away": {
+      "close_price": 1.867,
+      "posted_price": 2.35,
+      "vs_close": 0.2584
+    },
+    "home": {
+      "close_price": 2.153,
+      "posted_price": 2.55,
+      "vs_close": 0.1845
+    }
+  },
+  "2026020431": {
+    "away": {
+      "close_price": 1.556,
+      "posted_price": 1.5,
+      "vs_close": -0.0361
+    },
+    "home": {
+      "close_price": 2.798,
+      "posted_price": 2.75,
+      "vs_close": -0.0172
+    }
+  },
+  "2026020475": {
+    "away": {
+      "close_price": 1.287,
+      "posted_price": 1.41,
+      "vs_close": 0.0955
+    },
+    "home": {
+      "close_price": 4.483,
+      "posted_price": 6.25,
+      "vs_close": 0.3942
     }
   }
 }
