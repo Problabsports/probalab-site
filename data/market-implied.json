@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-06T07:55:03Z",
+  "generated_utc": "2026-12-06T08:55:04Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -146,8 +146,8 @@
       "away_name": "Miami Dolphins",
       "home_name": "Denver Broncos",
       "start_utc": "2026-12-06T21:05:00Z",
-      "market_home": 0.9007,
-      "market_away": 0.0993
+      "market_home": 0.9017,
+      "market_away": 0.0983
     },
     {
       "sport": "nfl",
