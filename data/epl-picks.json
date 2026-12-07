@@ -1262,5 +1262,21 @@
     "home_score": null,
     "away_score": null,
     "result": null
+  },
+  {
+    "game_id": "401879205",
+    "round": 15,
+    "start_utc": "2026-12-14T20:00:00Z",
+    "home": "Hull City",
+    "away": "Tottenham Hotspur",
+    "p_home": 0.308,
+    "p_draw": 0.272,
+    "p_away": 0.42,
+    "pick": "away",
+    "light": "RED",
+    "status": "pre",
+    "home_score": null,
+    "away_score": null,
+    "result": null
   }
 ]
