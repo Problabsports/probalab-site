@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-08T06:55:04Z",
+  "generated_utc": "2026-12-08T07:55:04Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -194,47 +194,14 @@
     },
     {
       "sport": "nhl",
-      "game_id": "ff0a8c2b49b00276753ddd05aeb56f7e",
-      "away": "CBJ",
-      "home": "TBL",
-      "away_name": "Columbus Blue Jackets",
-      "home_name": "Tampa Bay Lightning",
-      "start_utc": "2026-12-08T00:09:31Z",
-      "market_home": 0.3725,
-      "market_away": 0.6275
-    },
-    {
-      "sport": "nhl",
-      "game_id": "9d93c623423eec36efdac5ce24a6d018",
-      "away": "NJD",
-      "home": "NYR",
-      "away_name": "New Jersey Devils",
-      "home_name": "New York Rangers",
-      "start_utc": "2026-12-08T00:08:27Z",
-      "market_home": 0.3199,
-      "market_away": 0.6801
-    },
-    {
-      "sport": "nhl",
-      "game_id": "573d9b8ae3e2f618032243b97266ea81",
-      "away": "WSH",
-      "home": "VAN",
-      "away_name": "Washington Capitals",
-      "home_name": "Vancouver Canucks",
-      "start_utc": "2026-12-08T02:10:00Z",
-      "market_home": 0.2863,
-      "market_away": 0.7137
-    },
-    {
-      "sport": "nhl",
       "game_id": "ff2137dfd6aad32ac9b777e5ae5fafad",
       "away": "ANA",
       "home": "OTT",
       "away_name": "Anaheim Ducks",
       "home_name": "Ottawa Senators",
       "start_utc": "2026-12-09T00:00:00Z",
-      "market_home": 0.6282,
-      "market_away": 0.3718
+      "market_home": 0.6252,
+      "market_away": 0.3748
     },
     {
       "sport": "nhl",
@@ -244,8 +211,8 @@
       "away_name": "Boston Bruins",
       "home_name": "Florida Panthers",
       "start_utc": "2026-12-09T00:00:00Z",
-      "market_home": 0.5733,
-      "market_away": 0.4267
+      "market_home": 0.5761,
+      "market_away": 0.4239
     },
     {
       "sport": "nhl",
@@ -255,8 +222,8 @@
       "away_name": "New York Rangers",
       "home_name": "Carolina Hurricanes",
       "start_utc": "2026-12-09T00:00:00Z",
-      "market_home": 0.7282,
-      "market_away": 0.2718
+      "market_home": 0.7345,
+      "market_away": 0.2655
     },
     {
       "sport": "nhl",
@@ -266,8 +233,8 @@
       "away_name": "Vegas Golden Knights",
       "home_name": "Montr\u00e9al Canadiens",
       "start_utc": "2026-12-09T00:00:00Z",
-      "market_home": 0.4997,
-      "market_away": 0.5003
+      "market_home": 0.4967,
+      "market_away": 0.5033
     },
     {
       "sport": "nhl",
@@ -277,8 +244,8 @@
       "away_name": "Philadelphia Flyers",
       "home_name": "Winnipeg Jets",
       "start_utc": "2026-12-09T00:00:00Z",
-      "market_home": 0.5632,
-      "market_away": 0.4368
+      "market_home": 0.5558,
+      "market_away": 0.4442
     },
     {
       "sport": "nhl",
@@ -299,8 +266,8 @@
       "away_name": "Nashville Predators",
       "home_name": "Calgary Flames",
       "start_utc": "2026-12-09T01:00:00Z",
-      "market_home": 0.4384,
-      "market_away": 0.5616
+      "market_home": 0.4363,
+      "market_away": 0.5637
     },
     {
       "sport": "nhl",
@@ -310,8 +277,8 @@
       "away_name": "Colorado Avalanche",
       "home_name": "St Louis Blues",
       "start_utc": "2026-12-09T01:00:00Z",
-      "market_home": 0.4964,
-      "market_away": 0.5036
+      "market_home": 0.4893,
+      "market_away": 0.5107
     },
     {
       "sport": "nhl",
@@ -321,8 +288,8 @@
       "away_name": "Edmonton Oilers",
       "home_name": "Minnesota Wild",
       "start_utc": "2026-12-09T01:00:00Z",
-      "market_home": 0.5923,
-      "market_away": 0.4077
+      "market_home": 0.5889,
+      "market_away": 0.4111
     },
     {
       "sport": "nhl",
@@ -332,8 +299,8 @@
       "away_name": "Seattle Kraken",
       "home_name": "San Jose Sharks",
       "start_utc": "2026-12-09T03:00:00Z",
-      "market_home": 0.5421,
-      "market_away": 0.4579
+      "market_home": 0.5434,
+      "market_away": 0.4566
     }
   ]
 }
