@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-08T05:55:03Z",
+  "generated_utc": "2026-12-08T06:55:04Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -14,8 +14,8 @@
       "away_name": "Boston Celtics",
       "home_name": "Atlanta Hawks",
       "start_utc": "2026-12-09T00:10:00Z",
-      "market_home": 0.3744,
-      "market_away": 0.6256
+      "market_home": 0.3669,
+      "market_away": 0.6331
     },
     {
       "sport": "nba",
@@ -27,50 +27,6 @@
       "start_utc": "2026-12-09T02:40:00Z",
       "market_home": 0.2529,
       "market_away": 0.7471
-    },
-    {
-      "sport": "nba",
-      "game_id": "940d19d7badf9ce2d7ed05d9a8554024",
-      "away": "MIA",
-      "home": "IND",
-      "away_name": "Miami Heat",
-      "home_name": "Indiana Pacers",
-      "start_utc": "2026-12-08T00:11:00Z",
-      "market_home": 0.8785,
-      "market_away": 0.1215
-    },
-    {
-      "sport": "nba",
-      "game_id": "59ebce97464775b69a51777d9647b2e8",
-      "away": "CHA",
-      "home": "TOR",
-      "away_name": "Charlotte Hornets",
-      "home_name": "Toronto Raptors",
-      "start_utc": "2026-12-08T00:42:00Z",
-      "market_home": 0.8045,
-      "market_away": 0.1955
-    },
-    {
-      "sport": "nba",
-      "game_id": "47d21aa0e127c074ea66dd811163731b",
-      "away": "BKN",
-      "home": "CHI",
-      "away_name": "Brooklyn Nets",
-      "home_name": "Chicago Bulls",
-      "start_utc": "2026-12-08T01:11:00Z",
-      "market_home": 0.2476,
-      "market_away": 0.7524
-    },
-    {
-      "sport": "nba",
-      "game_id": "a7a7abf6dcc5b365e26e34e4205f08db",
-      "away": "GS",
-      "home": "NO",
-      "away_name": "Golden State Warriors",
-      "home_name": "New Orleans Pelicans",
-      "start_utc": "2026-12-08T01:11:00Z",
-      "market_home": 0.3518,
-      "market_away": 0.6482
     },
     {
       "sport": "nfl",
