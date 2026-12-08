@@ -2301,5 +2301,19 @@
   "away_score": 2,
   "result": "away",
   "correct": true
+ },
+ "2026020483": {
+  "graded": true,
+  "home_score": 2,
+  "away_score": 3,
+  "result": "away",
+  "correct": false
+ },
+ "2026020484": {
+  "graded": true,
+  "home_score": 2,
+  "away_score": 9,
+  "result": "away",
+  "correct": true
  }
 }
