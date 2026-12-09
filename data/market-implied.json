@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-08T23:55:03Z",
+  "generated_utc": "2026-12-09T00:55:03Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -13,9 +13,9 @@
       "home": "ATL",
       "away_name": "Boston Celtics",
       "home_name": "Atlanta Hawks",
-      "start_utc": "2026-12-09T00:10:00Z",
-      "market_home": 0.3667,
-      "market_away": 0.6333
+      "start_utc": "2026-12-09T00:15:00Z",
+      "market_home": 0.3568,
+      "market_away": 0.6432
     },
     {
       "sport": "nba",
