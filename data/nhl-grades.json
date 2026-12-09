@@ -2322,5 +2322,47 @@
   "away_score": 4,
   "result": "away",
   "correct": true
+ },
+ "2026020486": {
+  "graded": true,
+  "home_score": 3,
+  "away_score": 5,
+  "result": "away",
+  "correct": true
+ },
+ "2026020487": {
+  "graded": true,
+  "home_score": 6,
+  "away_score": 1,
+  "result": "home",
+  "correct": true
+ },
+ "2026020488": {
+  "graded": true,
+  "home_score": 7,
+  "away_score": 3,
+  "result": "home",
+  "correct": true
+ },
+ "2026020490": {
+  "graded": true,
+  "home_score": 6,
+  "away_score": 0,
+  "result": "home",
+  "correct": true
+ },
+ "2026020492": {
+  "graded": true,
+  "home_score": 4,
+  "away_score": 3,
+  "result": "home",
+  "correct": true
+ },
+ "2026020489": {
+  "graded": true,
+  "home_score": 5,
+  "away_score": 3,
+  "result": "home",
+  "correct": true
  }
 }
