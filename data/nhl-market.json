@@ -598,5 +598,113 @@
       "posted_price": 5,
       "vs_close": 0.3256
     }
+  },
+  "2026020486": {
+    "away": {
+      "close_price": 1.969,
+      "posted_price": 2.43,
+      "vs_close": 0.2344
+    },
+    "home": {
+      "close_price": 2.032,
+      "posted_price": 2.5,
+      "vs_close": 0.23
+    }
+  },
+  "2026020487": {
+    "away": {
+      "close_price": 2.76,
+      "posted_price": 3.5,
+      "vs_close": 0.268
+    },
+    "home": {
+      "close_price": 1.568,
+      "posted_price": 1.83,
+      "vs_close": 0.167
+    }
+  },
+  "2026020488": {
+    "away": {
+      "close_price": 2.209,
+      "posted_price": 2.95,
+      "vs_close": 0.3355
+    },
+    "home": {
+      "close_price": 1.827,
+      "posted_price": 2.05,
+      "vs_close": 0.1219
+    }
+  },
+  "2026020489": {
+    "away": {
+      "close_price": 3.256,
+      "posted_price": 3.85,
+      "vs_close": 0.1825
+    },
+    "home": {
+      "close_price": 1.443,
+      "posted_price": 1.75,
+      "vs_close": 0.2125
+    }
+  },
+  "2026020490": {
+    "away": {
+      "close_price": 4.908,
+      "posted_price": 5.1,
+      "vs_close": 0.0392
+    },
+    "home": {
+      "close_price": 1.256,
+      "posted_price": 1.48,
+      "vs_close": 0.1784
+    }
+  },
+  "2026020491": {
+    "away": {
+      "close_price": 2.049,
+      "posted_price": 2.35,
+      "vs_close": 0.147
+    },
+    "home": {
+      "close_price": 1.953,
+      "posted_price": 2.55,
+      "vs_close": 0.3054
+    }
+  },
+  "2026020492": {
+    "away": {
+      "close_price": 2.118,
+      "posted_price": 2.7,
+      "vs_close": 0.2747
+    },
+    "home": {
+      "close_price": 1.894,
+      "posted_price": 2.23,
+      "vs_close": 0.1772
+    }
+  },
+  "2026020493": {
+    "away": {
+      "close_price": 1.726,
+      "posted_price": 2.07,
+      "vs_close": 0.1994
+    },
+    "home": {
+      "close_price": 2.378,
+      "posted_price": 2.95,
+      "vs_close": 0.2406
+    }
+  },
+  "2026020494": {
+    "away": {
+      "close_price": 2.473,
+      "posted_price": 3.1,
+      "vs_close": 0.2533
+    },
+    "home": {
+      "close_price": 1.679,
+      "posted_price": 2,
+      "vs_close": 0.1914
+    }
   }
 }
