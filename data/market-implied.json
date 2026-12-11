@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-10T23:55:04Z",
+  "generated_utc": "2026-12-11T00:55:02Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -14,8 +14,8 @@
       "away_name": "New York Knicks",
       "home_name": "Charlotte Hornets",
       "start_utc": "2026-12-11T00:10:00Z",
-      "market_home": 0.3841,
-      "market_away": 0.6159
+      "market_home": 0.3961,
+      "market_away": 0.6039
     },
     {
       "sport": "nba",
@@ -25,8 +25,8 @@
       "away_name": "Indiana Pacers",
       "home_name": "Washington Wizards",
       "start_utc": "2026-12-11T00:10:00Z",
-      "market_home": 0.3538,
-      "market_away": 0.6462
+      "market_home": 0.36,
+      "market_away": 0.64
     },
     {
       "sport": "nba",
@@ -36,8 +36,8 @@
       "away_name": "New Orleans Pelicans",
       "home_name": "Brooklyn Nets",
       "start_utc": "2026-12-11T00:40:00Z",
-      "market_home": 0.4783,
-      "market_away": 0.5217
+      "market_home": 0.4846,
+      "market_away": 0.5154
     },
     {
       "sport": "nba",
@@ -80,8 +80,8 @@
       "away_name": "Chicago Bulls",
       "home_name": "Orlando Magic",
       "start_utc": "2026-12-11T00:10:00Z",
-      "market_home": 0.7524,
-      "market_away": 0.2476
+      "market_home": 0.7461,
+      "market_away": 0.2539
     },
     {
       "sport": "nba",
@@ -102,8 +102,8 @@
       "away_name": "Detroit Pistons",
       "home_name": "Philadelphia 76ers",
       "start_utc": "2026-12-11T00:10:00Z",
-      "market_home": 0.6241,
-      "market_away": 0.3759
+      "market_home": 0.6359,
+      "market_away": 0.3641
     },
     {
       "sport": "nba",
@@ -113,8 +113,8 @@
       "away_name": "Cleveland Cavaliers",
       "home_name": "Miami Heat",
       "start_utc": "2026-12-11T00:40:00Z",
-      "market_home": 0.5217,
-      "market_away": 0.4783
+      "market_home": 0.548,
+      "market_away": 0.452
     },
     {
       "sport": "nba",
@@ -168,8 +168,8 @@
       "away_name": "Minnesota Vikings",
       "home_name": "New England Patriots",
       "start_utc": "2026-12-11T01:15:00Z",
-      "market_home": 0.3236,
-      "market_away": 0.6764
+      "market_home": 0.3258,
+      "market_away": 0.6742
     },
     {
       "sport": "nfl",
