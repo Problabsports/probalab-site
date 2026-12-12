@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-12T11:55:04Z",
+  "generated_utc": "2026-12-12T12:55:02Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -14,8 +14,8 @@
       "away_name": "Milwaukee Bucks",
       "home_name": "Memphis Grizzlies",
       "start_utc": "2026-12-12T22:10:00Z",
-      "market_home": 0.7671,
-      "market_away": 0.2329
+      "market_home": 0.7698,
+      "market_away": 0.2302
     },
     {
       "sport": "nba",
@@ -25,8 +25,8 @@
       "away_name": "Charlotte Hornets",
       "home_name": "Washington Wizards",
       "start_utc": "2026-12-13T00:10:00Z",
-      "market_home": 0.5116,
-      "market_away": 0.4884
+      "market_home": 0.5129,
+      "market_away": 0.4871
     },
     {
       "sport": "nba",
@@ -36,8 +36,8 @@
       "away_name": "Orlando Magic",
       "home_name": "Philadelphia 76ers",
       "start_utc": "2026-12-13T00:40:00Z",
-      "market_home": 0.5779,
-      "market_away": 0.4221
+      "market_home": 0.5768,
+      "market_away": 0.4232
     },
     {
       "sport": "nba",
@@ -47,8 +47,8 @@
       "away_name": "Golden State Warriors",
       "home_name": "Cleveland Cavaliers",
       "start_utc": "2026-12-13T01:10:00Z",
-      "market_home": 0.5707,
-      "market_away": 0.4293
+      "market_home": 0.5743,
+      "market_away": 0.4257
     },
     {
       "sport": "nba",
@@ -69,8 +69,8 @@
       "away_name": "Minnesota Timberwolves",
       "home_name": "Phoenix Suns",
       "start_utc": "2026-12-13T02:10:00Z",
-      "market_home": 0.4604,
-      "market_away": 0.5396
+      "market_home": 0.4807,
+      "market_away": 0.5193
     },
     {
       "sport": "nba",
@@ -80,8 +80,8 @@
       "away_name": "Denver Nuggets",
       "home_name": "Utah Jazz",
       "start_utc": "2026-12-13T02:40:00Z",
-      "market_home": 0.3403,
-      "market_away": 0.6597
+      "market_home": 0.338,
+      "market_away": 0.662
     },
     {
       "sport": "nba",
