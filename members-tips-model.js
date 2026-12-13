@@ -169,7 +169,7 @@
     },
     probalab: {
       id: 'probalab',
-      name: 'ProbaLab',
+      name: 'ProbaLab Members',
       shortLabel: 'Tips',
       focus: 'NBA, NFL & NHL',
       pitch: "Tips the site's green and Best value picks (about 65%+) across NBA, NFL & NHL.",
@@ -224,8 +224,9 @@
   // Visibility: members see MEMBER_DESKS only. OWNER_ONLY_DESKS stay on for John.
   // Move a desk id from OWNER_ONLY_DESKS into MEMBER_DESKS to show it to members again.
   // 29 Nov 2026: NFL Totals is a member desk (same as functions/_shared/members-desks.js and Supabase RLS).
-  const MEMBER_DESKS = ['john', 'probalab', 'sniper', 'nfl-weather'];
-  const OWNER_ONLY_DESKS = ['nhl-value', 'nba-price-gap'];
+  // 13 Dec 2026: one members system (ProbaLab Members). The retired desks stay owner-only (= members-desks.js).
+  const MEMBER_DESKS = ['probalab'];
+  const OWNER_ONLY_DESKS = ['john', 'sniper', 'nfl-weather', 'nhl-value', 'nba-price-gap'];
   const OWNER_EMAILS = ['jwcobley@gmail.com'];
   function canonicalDeskId(id) {
     const t = String(id || 'john').toLowerCase();

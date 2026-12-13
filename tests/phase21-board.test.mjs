@@ -71,7 +71,8 @@ assert.match(matchupCard(cardFromFeedGame({ ...feedGame, pick: null, pick_p: nul
 
 // board chrome
 assert.match(lightsDisclosure("all"), /^<details class="lights-how"><summary>How lights work<\/summary>/);
-assert.match(foundingBridge(), /Founding Pass desks[\s\S]*John's Tips, Closing Line Sniper &amp; NFL Totals[\s\S]*href="\/join"/);
+assert.match(foundingBridge(), /ProbaLab Members[\s\S]*The ProbaLab System[\s\S]*href="\/join"/);
+assert.doesNotMatch(foundingBridge(), /John's Tips|Sniper|NFL Totals/);
 assert.equal((foundingBridge().match(/<a /g) || []).length, 1, "a single CTA");
 const board = sportBoard({ crumbs: "", h1: "NBA predictions", countLine: "", bar: "", upcoming: [cardFromFeedGame(feedGame, null)], recent: [], emptyHtml: "" });
 assert.match(board, /<div class="mc-grid today-games">/);
@@ -101,24 +102,24 @@ const rows = [
   { sport: "nba", light: "SUPER", won: true, start_utc: "2026-11-03T00:00:00Z", posted_price: 2.2 },
   { sport: "nba", light: "ORANGE", won: false, start_utc: "2026-11-03T00:00:00Z", posted_price: 1.9 },
 ];
-assert.deepEqual(sparkSeries(rows).pts.map((v) => Math.round(v * 100) / 100), [0.5, -0.5, 0.7]);
-assert.equal(sparkSeries(rows).kind, "units");
-assert.equal(sparkSeries(rows.map((r) => ({ ...r, posted_price: null }))).kind, "net", "no prices: net wins");
+// Net green wins (GREEN light only, prices ignored): win +1, loss −1.
+assert.deepEqual(sparkSeries(rows).pts, [1, 0]);
+assert.equal(sparkSeries(rows).kind, "net");
+assert.deepEqual(sparkSeries(rows.map((r) => ({ ...r, posted_price: null }))).pts, [1, 0], "prices play no part");
 assert.match(sparklineSvg([0.5, -0.5, 0.7], "nba"), /class="sb-spark sb-up"[\s\S]*<path class="sb-line" d="M/);
 assert.match(sparklineSvg([-1, -2], "x"), /sb-down/);
-assert.equal(sparkSeries(rows, 20).kind, "net", "too few priced picks for a units line: net wins");
 const sb = scoreboard([
   { sport: "nba", name: "NBA", season: "2026–27", rows },
   { sport: "epl", name: "Premier League", season: "2026–27", rows: [{ sport: "epl", light: "GREEN", won: true, start_utc: "2026-11-01T00:00:00Z" }] },
   { sport: "nhl", name: "NHL", season: "2026–27", rows: [] },
-], { minPriced: 1 });
-const small = scoreboard([{ sport: "nba", name: "NBA", season: "2026–27", rows }]);
-assert.match(small, /<b class="">—<\/b><span>Units<\/span>/, "fewer than 20 priced picks: no units headline");
-assert.match(small, /units from 20 priced picks/);
+]);
 assert.deepEqual([...sb.matchAll(/data-sport="(\w+)"/g)].map((m) => m[1]), ["nba", "nhl"], "live sports only, in order");
 assert.match(sb, /<b>50<small>%<\/small><\/b><span>Green win rate<br>1–1<\/span>/);
-assert.match(sb, /<b class="pos">\+0\.7u<\/b><span>Units<\/span>/);
-assert.match(sb, /<b class="pos">\+23\.3%<\/b><span>ROI<\/span>/);
+// 13 Dec 2026: every card is model accuracy only: green win rate, all picks, net green wins and green calibration.
+assert.match(sb, /<b>50<small>%<\/small><\/b><span>All picks<br>2–2<\/span>/);
+assert.match(sb, /<b class="pos">0<\/b><span>Net green<br>wins<\/span>/);
+assert.match(sb, /Net green wins · 0/);
+assert.doesNotMatch(sb, /Units|ROI|priced|1u flat/);
 assert.doesNotMatch(sb, /Premier League|Championship|Tennis|Props/);
 
 // ---------------------------------------------------------------- header + service worker

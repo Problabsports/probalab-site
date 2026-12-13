@@ -9,7 +9,7 @@ export async function onRequestGet() {
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/members">Members</a> › <span>Welcome</span></nav>
   <p class="eyebrow">// welcome</p>
   <h1>Welcome to ProbaLab Members</h1>
-  <p id="welcomeLede">Set a password for the email you used at checkout, then open the members desks. You will see John, ProbaLab and Sniper.</p>
+  <p id="welcomeLede">Set a password for the email you used at checkout, then open ProbaLab Members (The ProbaLab System).</p>
   <section class="panel">
     <form id="welcomeForm">
       <input type="hidden" id="welcomeSession" name="session_id">
@@ -50,7 +50,7 @@ export async function onRequestGet() {
         ready = sb.auth.getSession().then(function (r) {
           linkSession = r && r.data && r.data.session;
           if (linkSession) {
-            document.getElementById("welcomeLede").textContent = "Set a password for " + linkSession.user.email + ", then open the members desks: ProbaLab, John's Tips, Sniper and NFL Totals (Beta).";
+            document.getElementById("welcomeLede").textContent = "Set a password for " + linkSession.user.email + ", then open ProbaLab Members (The ProbaLab System).";
             if (history.replaceState) history.replaceState(null, "", location.pathname); // drop the tokens from the address bar
           } else {
             m.innerHTML = EXPIRED.replace("members page", '<a href="/members#memberSignIn">members page</a>');
@@ -72,7 +72,7 @@ export async function onRequestGet() {
           m.textContent = "Saving…";
           return sb.auth.updateUser({ password: p1 }).then(function (res) {
             if (res.error) { m.textContent = res.error.message || "Could not save that password."; b.disabled = false; return; }
-            m.textContent = "Password saved — opening the members desks…";
+            m.textContent = "Password saved — opening ProbaLab Members…";
             location.replace("/members");
           });
         }).catch(function () { m.textContent = "Could not save that password. Please try again."; b.disabled = false; });

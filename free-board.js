@@ -284,7 +284,8 @@
 
   // ------------------------------------------------------------------ Live Member Desks strip (home page only)
   // Once the free board is unlocked on this device, the home sign-up card (desktop hero + phone home) is swapped
-  // for a compact strip of the paid desks: name, open tips, W–L and units, plus the $29/mo Founding Pass CTA.
+  // for a compact strip of the paid system: ProbaLab Members (13 Dec 2026: one system, not four desks), with its open
+  // picks, settled W–L, units and ROI, plus the $29/mo Founding Pass CTA.
   // Never shown to a signed-in member (the sign-up card just goes); dismissable (remembered on this device).
   // Numbers come from /data/desks-summary.json: a static file written by tools/build_desks_summary.py from the
   // local desk snapshots and served by the CDN. No Supabase call from here, ever; if the file is missing or older
@@ -293,7 +294,7 @@
   var DESKS_KEY = "pl_bridge_dismissed"; // same key as the old upgrade bridge, so a past dismissal still holds
   var DESKS_URL = "/data/desks-summary.json";
   var DESKS_STALE_MS = 48 * 3600e3;
-  var DESKS = [["probalab", "ProbaLab"], ["john", "John's Tips"], ["sniper", "Closing Line Sniper"], ["nfl-totals", "NFL Totals", "Beta"]];
+  var DESKS = [["probalab", "ProbaLab Members"]];
   var DESKS_CSS = [
     ".pl-desks{position:relative;margin:14px 0 4px;padding:14px 44px 14px 16px;border:1px solid var(--line-hi,#2a3150);border-left:3px solid var(--magenta,#ff2fc0);border-radius:12px;",
     "background:linear-gradient(120deg,rgba(255,47,192,.08),rgba(25,227,255,.05) 60%);color:var(--ink,#e8ecf5)}",
@@ -314,17 +315,17 @@
   ].join("");
   function desksHtml() {
     return '<button type="button" class="plb-x" aria-label="Dismiss">×</button>' +
-      '<p class="pld-eyebrow">✓ Free board unlocked · Live member desks</p>' +
-      '<p class="pld-title">Want the staked desks?</p>' +
+      '<p class="pld-eyebrow">✓ Free board unlocked · ProbaLab Members</p>' +
+      '<p class="pld-title">Want the priced picks? The ProbaLab System</p>' +
       '<ul class="pld-list">' + DESKS.map(function (d) {
         return '<li data-desk="' + esc(d[0]) + '"><span><b>' + esc(d[1]) + "</b>" + (d[2] ? '<span class="pld-beta">' + esc(d[2]) + "</span>" : "") +
           '</span><span class="pld-stat" data-desk-stat="' + esc(d[0]) + '"></span></li>';
       }).join("") + "</ul>" +
       '<div class="plb-row"><a class="plb-go" href="' + WHOP_FOUNDING_URL + '" target="_blank" rel="noopener noreferrer" data-whop-cta="home-desks">Join Founding Pass — $29/mo</a>' +
-      '<a class="plb-more" href="/members">See the members desks →</a></div>' +
-      '<p class="plb-fine">All 4 desks + Discord pick &amp; result alerts. 10 founding spots. No guaranteed winners. 18+.</p>';
+      '<a class="plb-more" href="/members">See ProbaLab Members →</a></div>' +
+      '<p class="plb-fine">Every settled pick on the record + Discord pick &amp; result alerts. 10 founding spots. No guaranteed winners. 18+.</p>';
   }
-  /** "25 open · 146–52 · +0.1u" from one desk row of desks-summary.json ("" when there is nothing to show). */
+  /** "25 open · 146–52 · +0.1u · ROI +9.8%" from one desk row of desks-summary.json ("" when there is nothing to show). */
   function deskStatHtml(d) {
     if (!d) return "";
     var parts = [];
@@ -333,6 +334,9 @@
     if (typeof d.units === "number" && isFinite(d.units) && d.w + d.l > 0) {
       var u = Math.round(d.units * 10) / 10;
       parts.push('<span class="' + (u >= 0 ? "pos" : "neg") + '">' + (u > 0 ? "+" : u < 0 ? "−" : "") + Math.abs(u).toFixed(1) + "u</span>");
+    }
+    if (typeof d.roi_pct === "number" && isFinite(d.roi_pct) && d.w + d.l > 0) {
+      parts.push('<span class="' + (d.roi_pct >= 0 ? "pos" : "neg") + '">ROI ' + (d.roi_pct > 0 ? "+" : d.roi_pct < 0 ? "−" : "") + Math.abs(d.roi_pct).toFixed(1) + "%</span>");
     }
     return parts.join(" · ");
   }
@@ -378,7 +382,7 @@
     var b = document.createElement("aside");
     b.id = where === "phone-home" ? "plDesksPhone" : "plDesks";
     b.className = "pl-desks";
-    b.setAttribute("aria-label", "ProbaLab live member desks");
+    b.setAttribute("aria-label", "ProbaLab Members");
     b.innerHTML = desksHtml();
     b.querySelector(".plb-x").addEventListener("click", function () { store.set(DESKS_KEY, "1"); refreshHome(); });
     fillDesks(b);

@@ -1,4 +1,5 @@
-/* Members tipster lobby. Logged-out → sign in (waitlist secondary). Logged-in → tipster cards. */
+/* ProbaLab Members lobby. Logged-out → sign in (waitlist secondary). Logged-in → the ProbaLab System card.
+   13 Dec 2026: one members system. John's Tips, Closing Line Sniper and NFL Totals are owner-only private cards. */
 (function () {
   const SB_URL = "https://zwdpsereqicvzbtfrrnd.supabase.co";
   const SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp3ZHBzZXJlcWljdnpidGZycm5kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwNDM4MjYsImV4cCI6MjEwNzYxOTgyNn0.c19K-qMceIR0Jp2HpyO_FCL3rE2AWcP_YbGcYi-8iBg";
@@ -49,6 +50,7 @@
       + '<dl class="stat-grid tipster-stats">'
       + '<div><dt>W–L</dt><dd>' + esc(wl) + '</dd></div>'
       + '<div><dt>Net units</dt><dd class="' + clsU(st.units) + '">' + fmtU(st.units) + '</dd></div>'
+      + (opts.roi ? '<div><dt>ROI</dt><dd class="' + clsU(st.roi) + '">' + (st.roi == null ? "—" : (st.roi > 0 ? "+" : st.roi < 0 ? "−" : "") + Math.abs(st.roi * 100).toFixed(1) + "%") + '</dd></div>' : '')
       + '</dl>'
       + '<p class="note tipster-footnote">' + esc(opts.footnote) + '</p>'
       + '<span class="tipster-cta">Open desk →</span></a>';
@@ -79,47 +81,24 @@
     $("lobbyMeta").textContent = "Updated " + gen;
     $("tipsterCards").innerHTML =
       liveCard({
-        id: "john",
-        name: "John's Tips",
-        focus: "NBA · NFL · NHL",
-        pitch: "Sports betting with laser-focused, data-driven analysis.",
-        footnote: "Card matches the desk headline.",
-        href: "/members/tips/john",
-        stats: john,
-      })
-      + liveCard({
-        id: "sniper",
-        name: "Closing Line Sniper",
-        focus: "",
-        pitch: "Flat 1u head-to-head value backs: 65%+ model chance in NBA, NFL & NHL, with at least a 3-point model edge.",
-        footnote: "Every tip that was sent counts, including ones John did not take.",
-        href: "/members/tips/sniper",
-        stats: sniper,
-      })
-      + liveCard({
         id: "probalab",
-        name: "ProbaLab",
-        focus: "NBA · NFL · NHL",
-        pitch: "Tips the site's green and Best value picks (about 65%+) across NBA, NFL & NHL.",
-        footnote: "Every green and Best value site pick counts, at the site's fair price.",
+        name: "ProbaLab Members",
+        focus: "The ProbaLab System · NBA · NFL · NHL",
+        pitch: "The model's green and Best value picks, taken on price across NBA, NFL & NHL. One system, one record.",
+        footnote: "Every settled pick counts, 1 unit at the price taken, wins and losses both.",
         href: "/members/tips/probalab",
         stats: probalab,
-      })
-      + liveCard({
-        id: "nfl-weather",
-        name: "NFL Totals",
-        focus: "NFL totals · Unders only · early sample",
-        pitch: "NFL game totals, unders only. A beta desk on an early, small sample. Flat 1u.",
-        footnote: "Every totals tip counts, flat 1 unit.",
-        href: "/members/tips/nfl-weather",
-        stats: weather,
-        badge: "Beta",
-        badgeClass: "taken",
+        roi: true,
       })
       + propsCard();
     if (isOwner) {
+      // Retired from the members site on 13 Dec 2026; pipelines still run, so the owner keeps a private view.
+      const priv = "Private — retired from the members site. Pipeline still runs; only you can see this desk.";
       $("tipsterCards").innerHTML +=
-        liveCard({
+        liveCard({ id: "john", name: "John's Tips", focus: "NBA · NFL · NHL", pitch: "Sports betting with laser-focused, data-driven analysis.", footnote: priv, href: "/members/tips/john", stats: john, badge: "Private", badgeClass: "warn" })
+        + liveCard({ id: "sniper", name: "Closing Line Sniper", focus: "", pitch: "Flat 1u head-to-head value backs: 65%+ model chance in NBA, NFL & NHL, with at least a 3-point model edge.", footnote: priv, href: "/members/tips/sniper", stats: sniper, badge: "Private", badgeClass: "warn" })
+        + liveCard({ id: "nfl-weather", name: "NFL Totals", focus: "NFL totals · Unders only · early sample", pitch: "NFL game totals, unders only. Flat 1u.", footnote: priv, href: "/members/tips/nfl-weather", stats: weather, badge: "Private", badgeClass: "warn" })
+        + liveCard({
           id: "nba-price-gap",
           name: "NBA Price Gap",
           focus: "NBA moneylines",
@@ -256,7 +235,7 @@
           password: $("memberPassword").value
         }).then((res) => {
           if (res.error) { msg.textContent = res.error.message; return; }
-          msg.textContent = "Signed in — opening tipsters…";
+          msg.textContent = "Signed in — opening ProbaLab Members…";
           location.replace(nextPath() || "/members");
         });
       });
@@ -374,7 +353,7 @@
       await loadSnapshot();
       $("lobbyMsg").textContent = "";
     } catch (err) {
-      $("lobbyMsg").textContent = "Could not load tipster cards: " + (err.message || err);
+      $("lobbyMsg").textContent = "Could not load the members record: " + (err.message || err);
       // Still show coming-soon + empty live shells so the lobby is usable
       renderLobby({ results: [], tipsters: { sniper: { results: [] } } });
     }

@@ -1,7 +1,7 @@
 // Shared HTML for a tipster's 4-tab tips desk. tipsterId: "john" | "sniper" | "probalab"
 export function tipsDeskBody(tipsterId = "john") {
   const id = String(tipsterId || "john").toLowerCase();
-  const known = { john: "John's Tips", sniper: "Closing Line Sniper", probalab: "ProbaLab", "nfl-weather": "NFL Totals", "nfl-totals": "NFL Totals", "nba-price-gap": "NBA Price Gap", "nhl-value": "NHL Value" };
+  const known = { john: "John's Tips", sniper: "Closing Line Sniper", probalab: "ProbaLab Members", "nfl-weather": "NFL Totals", "nfl-totals": "NFL Totals", "nba-price-gap": "NBA Price Gap", "nhl-value": "NHL Value" };
   const safe = known[id] ? id : "john";
   const title = known[safe];
   // NFL Totals is a beta desk (unders only, early sample): flag it on the desk header like its lobby card.
@@ -9,7 +9,7 @@ export function tipsDeskBody(tipsterId = "john") {
   return `
   <div class="tips-app" data-tipster="${safe}">
     <p class="eyebrow">// private · members · units only</p>
-    <p class="crumbs tips-back"><a href="/members">← All tipsters</a></p>
+    <p class="crumbs tips-back"><a href="/members">← ProbaLab Members</a></p>
     <h1 id="deskTitle">${title}${betaBadge}</h1>
     <p class="note" id="deskPitch"></p>
     <p class="note">Units only. Bankroll never shown.</p>
@@ -127,7 +127,7 @@ export function ownerDeskGateResponse(shell, html, tipsterId = "john") {
 
 export function tipsDeskResponse(shell, html, tipsterId = "john") {
   const id = String(tipsterId || "john").toLowerCase();
-  const known = { john: "John's Tips", sniper: "Closing Line Sniper", probalab: "ProbaLab", "nfl-weather": "NFL Totals", "nfl-totals": "NFL Totals", "nba-price-gap": "NBA Price Gap", "nhl-value": "NHL Value" };
+  const known = { john: "John's Tips", sniper: "Closing Line Sniper", probalab: "ProbaLab Members", "nfl-weather": "NFL Totals", "nfl-totals": "NFL Totals", "nba-price-gap": "NBA Price Gap", "nhl-value": "NHL Value" };
   const safe = known[id] ? id : "john";
   const title = known[safe];
   const page = shell({

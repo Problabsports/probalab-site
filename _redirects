@@ -7,3 +7,9 @@
 #   /props*          -> /  functions/props/_middleware.js (+ [[path]].js for /props and unknown paths)
 #   /tennis*         -> /  functions/tennis/[[path]].js        (/tennis/results and /record(.csv) still go to the record)
 #   /championship*   -> /  functions/championship/[[path]].js  (same)
+
+# 13 Dec 2026: one members system (ProbaLab Members). Any old multi-desk link lands on /members.
+/desks /members 301
+/desks/* /members 301
+/tipsters /members 301
+/tipsters/* /members 301

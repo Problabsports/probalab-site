@@ -296,8 +296,8 @@ export function fillWelcomeEmail({ price, portalLink, founding = true }) {
   const subject = "You're in! Welcome to ProbaLab Members 🎉";
   const headline = "You're now an official ProbaLab member 🎉";
   const opening = founding
-    ? `You're one of the first 10 founding members, and your price of ${priceLabel} is locked for life. Your desks, tips and Discord are ready — here's how to get in.`
-    : `Your membership is live, and your price is ${priceLabel}. Your desks, tips and Discord are ready — here's how to get in.`;
+    ? `You're one of the first 10 founding members, and your price of ${priceLabel} is locked for life. Your ProbaLab Members access, picks and Discord are ready — here's how to get in.`
+    : `Your membership is live, and your price is ${priceLabel}. Your ProbaLab Members access, picks and Discord are ready — here's how to get in.`;
   const discordStepText = `One last step: get your Discord access 🔓
 
 Join our Discord here: ${DISCORD_INVITE}
@@ -316,8 +316,8 @@ Here's how to get started:
 1. Join the members Discord and link your account: ${DISCORD_LINK_URL}
    Start in #how-to. The pinned posts cover channels, alerts, lights, results, and billing.
 
-2. Open the members desks: ${membersUrl}
-   You will see John, ProbaLab, and Sniper. Sniper alerts are in #sniper-tips.
+2. Open ProbaLab Members: ${membersUrl}
+   You will see The ProbaLab System: its live picks and full settled record. Pick alerts come through Discord.
 
 3. The members newsletter goes out Tuesday and Friday, and is also posted in #premium-news.
 
@@ -421,8 +421,8 @@ ProbaLab Sports
             <td style="padding:0 28px 24px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#e8ecf8;">
               <p class="email-ink" style="margin:0 0 12px;font-weight:700;color:#e8ecf8;">Here's how to get started:</p>
               <p class="email-ink" style="margin:0 0 6px;color:#e8ecf8;">1. Join the members Discord and link your account. Start in #how-to. The pinned posts cover channels, alerts, lights, results, and billing.</p>
-              <p class="email-ink" style="margin:0 0 16px;color:#e8ecf8;">2. Open the members desks. You will see John, ProbaLab, and Sniper. Sniper alerts are in #sniper-tips.</p>
-              ${btn(membersUrl, "Open members desks")}
+              <p class="email-ink" style="margin:0 0 16px;color:#e8ecf8;">2. Open ProbaLab Members. You will see The ProbaLab System: its live picks and full settled record. Pick alerts come through Discord.</p>
+              ${btn(membersUrl, "Open ProbaLab Members")}
               <p class="email-ink" style="margin:16px 0 0;color:#e8ecf8;">3. The members newsletter goes out Tuesday and Friday, and is also posted in #premium-news.</p>
             </td>
           </tr>

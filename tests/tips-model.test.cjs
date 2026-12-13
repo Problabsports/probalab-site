@@ -50,12 +50,15 @@ assert.match(snap.source, /External NHL Value scanner publishes alerts/);
 console.log('Tips model tipster helpers: ok');
 
 assert.equal(M.canonicalDeskId('nfl-totals'), 'nfl-weather');
-assert.equal(M.canViewDesk('john', false), true);
+// 13 Dec 2026: one members system. John's Tips, Sniper and NFL Totals are owner-only.
+assert.equal(M.canViewDesk('john', false), false);
+assert.equal(M.canViewDesk('john', true), true);
+assert.equal(M.canViewDesk('probalab', false), true);
 assert.equal(M.canViewDesk('nhl-value', false), false);
 assert.equal(M.canViewDesk('nhl-value', true), true);
 assert.equal(M.isOwnerAccount('jwcobley@gmail.com', 'member'), true);
 assert.equal(M.isOwnerAccount('other@example.com', 'member'), false);
-assert.deepEqual(M.desksFor(false), ['john', 'probalab', 'sniper', 'nfl-weather']);
-assert.equal(M.canViewDesk('nfl-totals', false), true, 'NFL Totals is a member desk (Founding Pass)');
+assert.deepEqual(M.desksFor(false), ['probalab']);
+assert.equal(M.canViewDesk('nfl-totals', false), false, 'NFL Totals is retired to owner-only (13 Dec 2026)');
 assert.equal(M.canViewDesk('nba-price-gap', false), false);
 console.log('Tips model visibility helpers: ok');

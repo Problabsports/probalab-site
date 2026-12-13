@@ -271,7 +271,7 @@ export function sportBoard({ crumbs, h1, countLine, bar, upcoming, recent = [], 
 /** The single, quiet Founding Pass row at the foot of /today. */
 export function foundingBridge() {
   return `<aside class="founding-bridge" aria-label="Founding Pass">
-    <p><b>Founding Pass desks</b><span>John's Tips, Closing Line Sniper &amp; NFL Totals</span></p>
+    <p><b>ProbaLab Members</b><span>The ProbaLab System: priced picks &amp; its full settled record</span></p>
     <a class="btn" href="/join">See the Founding Pass →</a>
   </aside>`;
 }

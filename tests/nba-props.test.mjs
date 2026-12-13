@@ -272,7 +272,7 @@ assert.equal(jr.status, 302);
 assert.equal(jr.headers.get("location"), "https://x.test/members#foundingPass");
 const jh = await (await joinPage({ request: new Request("https://x.test/join"), env: {} })).text();
 assert.ok(/<form id="joinForm"[\s\S]{0,200}Already a member\? <a href="\/members#memberSignIn">Sign in<\/a>/.test(jh), "join: sign-in link at the top of the form");
-assert.ok(jh.includes("Members get the John, ProbaLab and Sniper desks, every NBA player prop prediction, live tip alerts in Discord, and the members newsletter."));
+assert.ok(jh.includes("Members get ProbaLab Members (The ProbaLab System): every system pick across NBA, NFL &amp; NHL before game time with its full settled record, live pick alerts in Discord, and the members newsletter."));
 
 // light toggles: the Today page chips (.game-filters.lights .gf-btn), all on by default, no "Greens only"
 const lightsNav = rh.match(/<nav class="game-filters lights" id="ppLights"[\s\S]*?<\/nav>/);
@@ -289,9 +289,9 @@ assert.ok(propsFn.includes('href="/props/nba"') && propsFn.includes('<span class
 assert.ok(propsFn.includes("Every NBA player: points, rebounds, assists and threes, with the line, our predictions. Updated every morning."));
 assert.ok(propsFn.includes("Open props →") && !/W–L|units|stat-grid/i.test(propsFn), "no W-L or units on the props card");
 const lobbyAll = fs.readFileSync(new URL("../members-lobby.js", import.meta.url), "utf8");
-// 29 Nov 2026: NFL Totals is the 4th member desk, so it comes before the props card and the owner-only desks
-const deskOrder = ['id: "john"', 'id: "sniper"', 'id: "probalab"', 'name: "NFL Totals"', "+ propsCard()", 'name: "NBA Price Gap"'].map((k) => lobbyAll.indexOf(k));
-assert.ok(deskOrder.every((i) => i > 0) && deskOrder.every((v, i) => i === 0 || v > deskOrder[i - 1]), "desk order: four member desks, props card, then owner-only desks");
+// 13 Dec 2026: one members system: ProbaLab Members, then the (paused) props card, then the owner-only private desks
+const deskOrder = ['id: "probalab"', "+ propsCard()", "if (isOwner) {", 'id: "john"', 'id: "sniper"', 'id: "nfl-weather"', 'name: "NBA Price Gap"'].map((k) => lobbyAll.indexOf(k));
+assert.ok(deskOrder.every((i) => i > 0) && deskOrder.every((v, i) => i === 0 || v > deskOrder[i - 1]), "desk order: ProbaLab Members, props card, then owner-only desks");
 
 // members-lobby next= guard: same-site paths only
 const lobbySrc = fs.readFileSync(new URL("../members-lobby.js", import.meta.url), "utf8");

@@ -681,7 +681,7 @@
     ["today", "/today", "Today's games", "Every game, next 24 hours"],
     ["tips", "/members/tips/probalab", "Tips", "Members tip desk"],
     ["results", "/results", "Results", "Every pick, wins and losses"],
-    ["tipsters", "/members", "Tipsters", "All members desks"],
+    ["tipsters", "/members", "Members", "The ProbaLab System"],
     ["account", "/members/billing", "Account", "Billing and sign-in"],
   ];
   // Not signed in: the Tips / Account tiles only lead to a sign-in wall, so one Founding Pass tile replaces them.

@@ -38,5 +38,7 @@ assert.ok(keep > 0 && keep < 48, "kept file is always younger than the strip's 4
 for (const f of ["free-board.js", "tools/build_desks_summary.py", "functions/members/index.js", "functions/members/welcome.js", "functions/_shared/password-setup.js", "index.html"]) {
   assert.ok(!read(f).includes("John's Desk"), `${f}: "John's Tips", not "John's Desk"`);
 }
-assert.ok(read("free-board.js").includes(`["john", "John's Tips"]`) && builder.includes(`("john", "John's Tips"`), "strip and builder agree");
+// 13 Dec 2026: the home strip shows the single ProbaLab Members system, which the builder still writes first.
+assert.ok(read("free-board.js").includes(`["probalab", "ProbaLab Members"]`) && builder.includes(`("probalab", "ProbaLab"`), "strip and builder agree");
+assert.ok(builder.includes('"roi_pct"'), "builder writes ROI for the system record");
 console.log("desks builder + John's Tips label ok");

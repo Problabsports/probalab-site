@@ -293,13 +293,7 @@
         box.innerHTML = '<div class="pf-empty"><b>Today\'s picks are loading slowly.</b><span>Open Today for every game.</span></div>';
       });
   }
-  // Flat 1u ROI at posted price, Green + Best value (from /api/green-record units).
-  function roiHtml(u) {
-    if (!u || !(u.priced_picks > 0) || u.roi_pct == null) return "";
-    var sg = function (v, dp) { return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(dp); };
-    return '<span class="pf-rec-roi ' + (u.pnl_u >= 0 ? "pos" : "neg") + '" title="' + esc(u.priced_picks) + ' priced picks, 1 unit each">' +
-      esc(sg(u.pnl_u, 2)) + "u · ROI " + esc(sg(u.roi_pct, 1)) + "%</span>";
-  }
+  // 13 Dec 2026: the public green record is model accuracy only (no units or ROI; those live on ProbaLab Members).
   function loadRecord() {
     fetch("/api/green-record", { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -308,7 +302,7 @@
         if (g.n == null || g.w == null) return;
         var el = document.getElementById("pfRecord");
         el.innerHTML = '<span class="pf-rec-dot" aria-hidden="true"></span><span class="pf-rec-lab">Green record</span><b>' + esc(g.w) + "–" + esc(g.n - g.w) + "</b>" +
-          (g.pct != null ? '<span class="pf-rec-pct">' + esc(g.pct) + "%</span>" : "") + roiHtml(d.units) + '<span class="pf-rec-go" aria-hidden="true">›</span>';
+          (g.pct != null ? '<span class="pf-rec-pct">' + esc(g.pct) + "%</span>" : "") + '<span class="pf-rec-go" aria-hidden="true">›</span>';
       })
       .catch(function () {});
   }

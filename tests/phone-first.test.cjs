@@ -121,7 +121,7 @@ assert.equal(P.activeTab("/props/nba", ""), ""); // props paused: no Props tab t
 assert.equal(P.activeTab("/props/results", ""), "results");
 assert.equal(P.activeTab("/results", ""), "results");
 assert.equal(P.activeTab("/members/tips/john", ""), "members");
-assert.deepEqual(P.HOME_TILES.map((t) => t[2]), ["Today's games", "Tips", "Results", "Tipsters", "Account"]);
+assert.deepEqual(P.HOME_TILES.map((t) => t[2]), ["Today's games", "Tips", "Results", "Members", "Account"]);
 assert.ok(!P.HOME_TILES.concat(P.TAB_BAR).some((t) => /^\/props/.test(t[1])), "no tab or tile links to /props");
 // not signed in: no tiles that only lead to a sign-in wall; one Founding Pass tile instead
 assert.deepEqual(P.HOME_TILES_FREE.map((t) => t[1]), ["/today", "/results", "/members#foundingPass", "/members"]);

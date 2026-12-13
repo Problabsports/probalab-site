@@ -44,11 +44,11 @@ export function onRequestGet() {
 </section>
 <section class="panel prose">
   <h2>Who can join Members?</h2>
-  <p>Anyone 18+ can join. Members get access to the live tipster desks, each with its own record, plus the members Discord channels. <a href="/join">Join here</a>, or <a href="/members">sign in</a> if you already have an account. ${offerLineHtml()} Cancel any time.</p>
+  <p>Anyone 18+ can join. Members get ProbaLab Members (The ProbaLab System): its priced picks and full settled record, plus the members Discord channels. <a href="/join">Join here</a>, or <a href="/members">sign in</a> if you already have an account. ${offerLineHtml()} Cancel any time.</p>
 </section>
 <section class="panel prose">
   <h2>How are members tips delivered?</h2>
-  <p>On the members tipster desks on this site, with Discord alerts for some desks. There is no Telegram. Tip volume varies day to day — value only, no fixed quota.</p>
+  <p>On the ProbaLab Members desk on this site, with Discord pick and result alerts. There is no Telegram. Pick volume varies day to day — value only, no fixed quota.</p>
 </section>
 <section class="panel prose">
   <h2>How are results verified?</h2>

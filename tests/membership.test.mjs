@@ -60,7 +60,7 @@ assert(mail.html.includes("https://discord.gg/B8Q2hH26hV"), "html discord invite
 assert(!mail.text.includes("KPZ2BdfHuU") && !mail.html.includes("KPZ2BdfHuU"), "old invite gone");
 assert(mail.html.includes("https://probalabsports.com/icon-192.png"), "logo url");
 assert(mail.html.includes(">Join Discord<"), "join discord button");
-assert(mail.html.includes(">Open members desks<"), "open desks button");
+assert(mail.html.includes(">Open ProbaLab Members<"), "open ProbaLab Members button");
 assert(mail.text.includes("One last step: get your Discord access"), "discord access heading");
 assert(mail.text.includes("Then link your Discord account here: https://probalabsports.com/members/discord"), "link step points to /members/discord");
 assert(mail.html.includes('href="https://probalabsports.com/members/discord"') && mail.html.includes(">Link Discord<"), "html link discord button");
@@ -77,7 +77,7 @@ assert(mail.html.includes("Start in #how-to."), "html how-to remains reading cha
 assert(mail.html.includes("One last step: get your Discord access"), "html discord access heading");
 assert(!mail.text.includes("DM @John"), "does not use @John handle");
 assert(!mail.html.includes("DM @John"), "html does not use @John handle");
-assert(mail.text.includes("John, ProbaLab, and Sniper"), "three desks");
+assert(mail.text.includes("The ProbaLab System") && !/John's Tips|John, ProbaLab|Sniper/.test(mail.text + mail.html), "one members system (13 Dec 2026)");
 assert(!mail.text.includes("first 50"), "no first-50 copy");
 assert(!mail.text.includes("*"), "no asterisks");
 assert(!mail.html.includes("*"), "no asterisks in html");

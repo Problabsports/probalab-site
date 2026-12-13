@@ -33,15 +33,15 @@ const plCardStart = lobby.indexOf('id: "probalab"');
 assert.ok(plCardStart > 0, "ProbaLab lobby card found");
 const plCard = lobby.slice(plCardStart, lobby.indexOf("})", plCardStart));
 assert.ok(!EPL.test(plCard), "ProbaLab lobby card must not mention EPL");
-assert.match(plCard, /focus: "NBA · NFL · NHL",/);
+assert.match(plCard, /focus: "The ProbaLab System · NBA · NFL · NHL",/);
 assert.match(plCard, /across NBA, NFL & NHL\./);
 
-// public desk list on /members
+// public system panel on /members (13 Dec 2026: one members system, no desk list)
 const page = await (await membersGet()).text();
-const plLine = page.match(/<li><button[^>]*data-tipster-info="probalab"[\s\S]*?<\/li>/);
-assert.ok(plLine, "ProbaLab line in the /members desk list");
-assert.ok(!EPL.test(plLine[0]), "ProbaLab desk-list line must not mention EPL");
-assert.match(plLine[0], /across NBA, NFL &amp; NHL<\/li>/);
+const plLine = page.match(/<section class="panel" id="probalabSystem">[\s\S]*?<\/section>/);
+assert.ok(plLine, "The ProbaLab System panel on /members");
+assert.ok(!EPL.test(plLine[0]), "ProbaLab System panel must not mention EPL");
+assert.match(plLine[0], /across NBA, NFL &amp; NHL/);
 
 // ---------------------------------------------------------------- 2. Manage billing → Whop
 assert.equal(WHOP_ORDERS_URL, WHOP_ORDERS);

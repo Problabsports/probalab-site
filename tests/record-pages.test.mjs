@@ -73,6 +73,9 @@ assert.equal(nbaT.byLight.RED.w, 0);
 assert.equal(nbaT.close.n, 2);
 assert.equal(nbaT.close.beat, 1);
 assert.equal(seasonLabel("nba", nbaRows, 2027), "2026–27");
+// 13 Dec 2026: the NFL feed names its season by the start year (2026 = Sep 2026 – Feb 2027), so it reads 2026–27 too.
+assert.equal(seasonLabel("nfl", [], 2026), "2026–27");
+assert.equal(seasonLabel("nhl", []), "2026–27");
 
 const csv = renderRecordCsv({ sport: "nba", rows: nbaRows });
 assert.match(csv, /^sport,game_id,/);
@@ -221,7 +224,9 @@ assert.doesNotMatch(htmlNba.split("record-picks")[1] ?? "", />Miami Heat</);
   assert.equal(neg.roi_pct, -100);
   assert.match(unitsLine(neg), /^−1\.00u · ROI −100\.0%/);
   const page = renderResultsPage([{ sport: "nba", name: "NBA", season: "2026–27", rows: rows.map((r, i) => ({ ...r, id: String(i), sport: "nba", start_utc: "2026-11-0" + (i + 1) + "T00:00:00Z", home: "A", away: "B", pick: "A", pick_p: 0.7, score: "1–0", href: "/nba/x" })) }]);
-  assert.ok(page.includes("ROI +10.0%"), "Results headline + card show ROI");
+  // 13 Dec 2026: /results is model accuracy only. Units and ROI moved to the ProbaLab Members record.
+  assert.ok(!/ROI [+−-]?\d|[+−-]\d+\.\d+u\b|Green units|units-line|1u flat/.test(page), "no units or ROI figures on the public Results page");
+  assert.match(page, /ProbaLab Members<\/a> record, where picks are chosen on price/);
 }
 
 console.log("Record pages: assertions passed");

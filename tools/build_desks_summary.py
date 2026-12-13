@@ -49,12 +49,19 @@ def desk_row(desk_id: str, name: str, snap: dict, key: str | None) -> dict:
         if bw + bl > w + l:
             w, l = bw, bl
             units = sum(_num((v or {}).get("units")) for v in by.values())
+    # ROI on staked units (13 Dec 2026, for the single ProbaLab Members record): from the desk's own summary when it has
+    # one, else units / stakes; null when neither is on file.
+    roi = _num(s.get("roi"), None)
+    stakes = _num(s.get("stakes_units"), None)
+    if roi is None and units is not None and stakes:
+        roi = float(units) / float(stakes)
     open_n = _num(s.get("open_bets"), None)
     if open_n is None:
         open_n = len(snap.get("open_bets") or [])
     return {
         "id": desk_id, "name": name, "open": int(open_n), "w": int(w), "l": int(l),
         "units": round(float(units), 2) if units is not None else None,
+        "roi_pct": round(100 * float(roi), 1) if roi is not None else None,
         "updated": snap.get("generated_at"),
     }
 
