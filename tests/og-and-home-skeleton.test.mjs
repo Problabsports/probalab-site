@@ -7,15 +7,21 @@ import { onRequestGet as members } from "../functions/members/index.js";
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
 assert.equal(OG_IMAGE, "/og-image-v2.png");
-for (const f of ["og-image-v2.png", "og-members.png"]) {
+for (const f of ["og-image-v2.png", "og-members.png", "og-members-v2.png"]) {
   assert.ok(existsSync(new URL(`../${f}`, import.meta.url)) && statSync(new URL(`../${f}`, import.meta.url)).size > 20000, `${f} shipped`);
 }
 const page = shell({ title: "T", description: "D", path: "/x", body: "" });
 assert.match(page, /<meta property="og:image" content="https:\/\/probalabsports\.com\/og-image-v2\.png">/);
 assert.match(page, /<meta name="twitter:image" content="https:\/\/probalabsports\.com\/og-image-v2\.png">/);
 const m = await (await members({ request: new Request("https://probalabsports.com/members"), env: {} })).text();
-assert.match(m, /og:image" content="https:\/\/probalabsports\.com\/og-members\.png"/);
-assert.match(m, /twitter:image" content="https:\/\/probalabsports\.com\/og-members\.png"/);
+assert.match(m, /og:image" content="https:\/\/probalabsports\.com\/og-members-v2\.png"/);
+assert.match(m, /twitter:image" content="https:\/\/probalabsports\.com\/og-members-v2\.png"/);
+// 13 Dec 2026: the members share card shows only the single ProbaLab Members system
+const ogSrc = read("tools/og/og-members.html");
+assert.match(ogSrc, /The ProbaLab <em>System\.<\/em>/);
+assert.match(ogSrc, /NBA · NFL · NHL/);
+assert.match(ogSrc, /US\$29\/MO/);
+assert.doesNotMatch(ogSrc, /John|Sniper|NFL Totals|4 live desks|TIPSTER/i);
 for (const f of ["index.html", "404.html", "contact.html", "privacy.html", "terms.html"]) {
   assert.ok(!read(f).includes("/og-image.png\""), `${f}: no old card URL`);
 }

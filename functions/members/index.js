@@ -173,7 +173,7 @@ export async function onRequestGet(ctx) {
     body,
     noindex: false,
     signup: false,
-    ogImage: "/og-members.png", // desk names + Founding Pass $29/mo (tools/og/og-members.html)
+    ogImage: "/og-members-v2.png", // 13 Dec 2026: ProbaLab Members · The ProbaLab System + Founding Pass US$29/mo (tools/og/og-members.html)
   });
   return html(page, 200, 60);
 }
