@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-12T23:55:03Z",
+  "generated_utc": "2026-12-13T00:55:04Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -25,8 +25,8 @@
       "away_name": "Charlotte Hornets",
       "home_name": "Washington Wizards",
       "start_utc": "2026-12-13T00:10:00Z",
-      "market_home": 0.4796,
-      "market_away": 0.5204
+      "market_home": 0.467,
+      "market_away": 0.533
     },
     {
       "sport": "nba",
@@ -36,8 +36,8 @@
       "away_name": "Orlando Magic",
       "home_name": "Philadelphia 76ers",
       "start_utc": "2026-12-13T00:40:00Z",
-      "market_home": 0.5418,
-      "market_away": 0.4582
+      "market_home": 0.5242,
+      "market_away": 0.4758
     },
     {
       "sport": "nba",
@@ -146,8 +146,8 @@
       "away_name": "Tennessee Titans",
       "home_name": "Detroit Lions",
       "start_utc": "2026-12-13T18:00:00Z",
-      "market_home": 0.7893,
-      "market_away": 0.2107
+      "market_home": 0.7907,
+      "market_away": 0.2093
     },
     {
       "sport": "nfl",
