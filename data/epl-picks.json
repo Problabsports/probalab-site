@@ -1422,5 +1422,21 @@
     "home_score": null,
     "away_score": null,
     "result": null
+  },
+  {
+    "game_id": "401879202",
+    "round": 16,
+    "start_utc": "2026-12-21T20:00:00Z",
+    "home": "Chelsea",
+    "away": "Aston Villa",
+    "p_home": 0.489,
+    "p_draw": 0.217,
+    "p_away": 0.294,
+    "pick": "home",
+    "light": "RED",
+    "status": "pre",
+    "home_score": null,
+    "away_score": null,
+    "result": null
   }
 ]
