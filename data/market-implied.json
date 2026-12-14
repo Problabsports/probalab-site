@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-14T04:55:03Z",
+  "generated_utc": "2026-12-14T05:55:03Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -96,25 +96,14 @@
     },
     {
       "sport": "nfl",
-      "game_id": "c4877c048defcb80e0ab37c0688f37f6",
-      "away": "BUF",
-      "home": "GB",
-      "away_name": "Buffalo Bills",
-      "home_name": "Green Bay Packers",
-      "start_utc": "2026-12-14T01:22:57Z",
-      "market_home": 0.3539,
-      "market_away": 0.6461
-    },
-    {
-      "sport": "nfl",
       "game_id": "690e2ee2ed5f0875f7cbaecdc51373f5",
       "away": "PIT",
       "home": "JAX",
       "away_name": "Pittsburgh Steelers",
       "home_name": "Jacksonville Jaguars",
       "start_utc": "2026-12-15T01:15:00Z",
-      "market_home": 0.7047,
-      "market_away": 0.2953
+      "market_home": 0.6972,
+      "market_away": 0.3028
     },
     {
       "sport": "nfl",
@@ -124,8 +113,8 @@
       "away_name": "San Francisco 49ers",
       "home_name": "Los Angeles Chargers",
       "start_utc": "2026-12-18T01:15:00Z",
-      "market_home": 0.1425,
-      "market_away": 0.8575
+      "market_home": 0.1432,
+      "market_away": 0.8568
     },
     {
       "sport": "nfl",
@@ -135,8 +124,19 @@
       "away_name": "Seattle Seahawks",
       "home_name": "Philadelphia Eagles",
       "start_utc": "2026-12-19T22:00:00Z",
-      "market_home": 0.2037,
-      "market_away": 0.7963
+      "market_home": 0.2013,
+      "market_away": 0.7987
+    },
+    {
+      "sport": "nfl",
+      "game_id": "784568b1df055bf7eb8780c110d5e910",
+      "away": "CHI",
+      "home": "BUF",
+      "away_name": "Chicago Bears",
+      "home_name": "Buffalo Bills",
+      "start_utc": "2026-12-20T01:20:00Z",
+      "market_home": 0.5584,
+      "market_away": 0.4416
     },
     {
       "sport": "nfl",
@@ -184,14 +184,25 @@
     },
     {
       "sport": "nfl",
+      "game_id": "99719df35bc2efdcc72096f865ed8841",
+      "away": "MIA",
+      "home": "GB",
+      "away_name": "Miami Dolphins",
+      "home_name": "Green Bay Packers",
+      "start_utc": "2026-12-20T18:00:00Z",
+      "market_home": 0.8747,
+      "market_away": 0.1253
+    },
+    {
+      "sport": "nfl",
       "game_id": "29211b6e78461220a2833184233f70e5",
       "away": "JAX",
       "home": "HOU",
       "away_name": "Jacksonville Jaguars",
       "home_name": "Houston Texans",
       "start_utc": "2026-12-20T18:00:00Z",
-      "market_home": 0.4584,
-      "market_away": 0.5416
+      "market_home": 0.4368,
+      "market_away": 0.5632
     },
     {
       "sport": "nfl",
@@ -201,8 +212,8 @@
       "away_name": "Indianapolis Colts",
       "home_name": "Tennessee Titans",
       "start_utc": "2026-12-20T18:00:00Z",
-      "market_home": 0.5026,
-      "market_away": 0.4974
+      "market_home": 0.5,
+      "market_away": 0.5
     },
     {
       "sport": "nfl",
@@ -212,8 +223,8 @@
       "away_name": "New Orleans Saints",
       "home_name": "Tampa Bay Buccaneers",
       "start_utc": "2026-12-20T18:00:00Z",
-      "market_home": 0.7197,
-      "market_away": 0.2803
+      "market_home": 0.7231,
+      "market_away": 0.2769
     },
     {
       "sport": "nfl",
@@ -223,8 +234,8 @@
       "away_name": "New York Jets",
       "home_name": "Arizona Cardinals",
       "start_utc": "2026-12-20T21:05:00Z",
-      "market_home": 0.3829,
-      "market_away": 0.6171
+      "market_home": 0.3735,
+      "market_away": 0.6265
     },
     {
       "sport": "nfl",
@@ -234,8 +245,8 @@
       "away_name": "Dallas Cowboys",
       "home_name": "Los Angeles Rams",
       "start_utc": "2026-12-20T21:25:00Z",
-      "market_home": 0.6809,
-      "market_away": 0.3191
+      "market_home": 0.6772,
+      "market_away": 0.3228
     },
     {
       "sport": "nfl",
@@ -256,8 +267,8 @@
       "away_name": "Detroit Lions",
       "home_name": "Minnesota Vikings",
       "start_utc": "2026-12-21T01:20:00Z",
-      "market_home": 0.6171,
-      "market_away": 0.3829
+      "market_home": 0.6298,
+      "market_away": 0.3702
     },
     {
       "sport": "epl",
