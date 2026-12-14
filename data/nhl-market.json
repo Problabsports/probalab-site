@@ -455,6 +455,18 @@
       "vs_close": 0.1845
     }
   },
+  "2026020426": {
+    "away": {
+      "close_price": 2.357,
+      "posted_price": 2.9,
+      "vs_close": 0.2303
+    },
+    "home": {
+      "close_price": 1.737,
+      "posted_price": 2.1,
+      "vs_close": 0.2091
+    }
+  },
   "2026020431": {
     "away": {
       "close_price": 1.556,
