@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-16T19:55:03Z",
+  "generated_utc": "2026-12-16T20:55:03Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -343,8 +343,8 @@
       "away_name": "New York Rangers",
       "home_name": "Philadelphia Flyers",
       "start_utc": "2026-12-17T00:40:00Z",
-      "market_home": 0.5752,
-      "market_away": 0.4248
+      "market_home": 0.5808,
+      "market_away": 0.4192
     },
     {
       "sport": "nhl",
@@ -354,8 +354,8 @@
       "away_name": "Vancouver Canucks",
       "home_name": "Anaheim Ducks",
       "start_utc": "2026-12-17T02:10:00Z",
-      "market_home": 0.7003,
-      "market_away": 0.2997
+      "market_home": 0.6985,
+      "market_away": 0.3015
     },
     {
       "sport": "nhl",
@@ -365,8 +365,8 @@
       "away_name": "New York Islanders",
       "home_name": "Colorado Avalanche",
       "start_utc": "2026-12-17T02:10:00Z",
-      "market_home": 0.6935,
-      "market_away": 0.3065
+      "market_home": 0.6948,
+      "market_away": 0.3052
     },
     {
       "sport": "nhl",
@@ -376,8 +376,96 @@
       "away_name": "San Jose Sharks",
       "home_name": "Vegas Golden Knights",
       "start_utc": "2026-12-17T03:10:00Z",
-      "market_home": 0.6696,
-      "market_away": 0.3304
+      "market_home": 0.6779,
+      "market_away": 0.3221
+    },
+    {
+      "sport": "nhl",
+      "game_id": "3b3e455113b3bc8dc82fb33d50601d10",
+      "away": "CGY",
+      "home": "TBL",
+      "away_name": "Calgary Flames",
+      "home_name": "Tampa Bay Lightning",
+      "start_utc": "2026-12-18T00:00:00Z",
+      "market_home": 0.6198,
+      "market_away": 0.3802
+    },
+    {
+      "sport": "nhl",
+      "game_id": "bda63b60d7d323a16cece54a23287ede",
+      "away": "St Louis Blues",
+      "home": "BOS",
+      "away_name": "St Louis Blues",
+      "home_name": "Boston Bruins",
+      "start_utc": "2026-12-18T00:10:00Z",
+      "market_home": 0.5361,
+      "market_away": 0.4639
+    },
+    {
+      "sport": "nhl",
+      "game_id": "f36d84cfb242735cb3fb2b8cdf3befea",
+      "away": "SEA",
+      "home": "CBJ",
+      "away_name": "Seattle Kraken",
+      "home_name": "Columbus Blue Jackets",
+      "start_utc": "2026-12-18T00:10:00Z",
+      "market_home": 0.6059,
+      "market_away": 0.3941
+    },
+    {
+      "sport": "nhl",
+      "game_id": "1ff4f5e390985f6c07a0829fa5ff616e",
+      "away": "DET",
+      "home": "WSH",
+      "away_name": "Detroit Red Wings",
+      "home_name": "Washington Capitals",
+      "start_utc": "2026-12-18T00:10:00Z",
+      "market_home": 0.6323,
+      "market_away": 0.3677
+    },
+    {
+      "sport": "nhl",
+      "game_id": "9f389d3b654443ab556f79e892f6ae37",
+      "away": "LAK",
+      "home": "PIT",
+      "away_name": "Los Angeles Kings",
+      "home_name": "Pittsburgh Penguins",
+      "start_utc": "2026-12-18T00:10:00Z",
+      "market_home": 0.5316,
+      "market_away": 0.4684
+    },
+    {
+      "sport": "nhl",
+      "game_id": "c6153628c4406ad7018a23bf1708dc15",
+      "away": "TOR",
+      "home": "NJD",
+      "away_name": "Toronto Maple Leafs",
+      "home_name": "New Jersey Devils",
+      "start_utc": "2026-12-18T00:40:00Z",
+      "market_home": 0.662,
+      "market_away": 0.338
+    },
+    {
+      "sport": "nhl",
+      "game_id": "3c423eb32849c807946625f1a425c92f",
+      "away": "DAL",
+      "home": "EDM",
+      "away_name": "Dallas Stars",
+      "home_name": "Edmonton Oilers",
+      "start_utc": "2026-12-18T01:10:00Z",
+      "market_home": 0.5072,
+      "market_away": 0.4928
+    },
+    {
+      "sport": "nhl",
+      "game_id": "3bf64a67ae15fbffa53486b06dcd0ffc",
+      "away": "CAR",
+      "home": "UTA",
+      "away_name": "Carolina Hurricanes",
+      "home_name": "Utah Mammoth",
+      "start_utc": "2026-12-18T02:10:00Z",
+      "market_home": 0.3751,
+      "market_away": 0.6249
     }
   ]
 }
