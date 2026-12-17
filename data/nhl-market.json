@@ -587,6 +587,18 @@
       "vs_close": 0.1753
     }
   },
+  "2026020454": {
+    "away": {
+      "close_price": 2.765,
+      "posted_price": 3.75,
+      "vs_close": 0.3562
+    },
+    "home": {
+      "close_price": 1.567,
+      "posted_price": 1.79,
+      "vs_close": 0.1426
+    }
+  },
   "2026020460": {
     "away": {
       "close_price": 2.464,
@@ -597,6 +609,18 @@
       "close_price": 1.683,
       "posted_price": 1.91,
       "vs_close": 0.1347
+    }
+  },
+  "2026020469": {
+    "away": {
+      "close_price": 2.469,
+      "posted_price": 3,
+      "vs_close": 0.2153
+    },
+    "home": {
+      "close_price": 1.681,
+      "posted_price": 2.07,
+      "vs_close": 0.2314
     }
   },
   "2026020472": {
