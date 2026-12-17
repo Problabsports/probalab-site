@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-17T11:55:04Z",
+  "generated_utc": "2026-12-17T12:55:09Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -168,8 +168,8 @@
       "away_name": "New York Jets",
       "home_name": "Arizona Cardinals",
       "start_utc": "2026-12-20T21:05:00Z",
-      "market_home": 0.3288,
-      "market_away": 0.6712
+      "market_home": 0.3235,
+      "market_away": 0.6765
     },
     {
       "sport": "nfl",
