@@ -692,7 +692,43 @@
     ["members", "/members", "Sign in", "Already a member"],
   ];
 
+  // ---------------------------------------------------------------- Fair price warning pills (18 Dec 2026)
+  // Same code as functions/_shared/injury-warning.js (tests/injury-pills.test.mjs checks they agree). The win % and
+  // fair price always stay visible; red = key players ruled out, amber = questionable / doubtful / day-to-day / GTD.
+  var PILL_OUT = /^(out|ruled out|injured reserve|ir|suspended|suspension)$/i;
+  var PILL_Q = /questionable|doubtful|day-to-day|day to day|dtd|gtd|game-time|game time|uncertain|^q$|^d$/i;
+  function injuryPills(note) {
+    var t = String(note == null ? "" : note).replace(/^⚠️?\s*/, "").trim();
+    if (!t) return null;
+    var out = [], outAny = false, q = false, seen = false, m;
+    var re = /([A-Z][^,:;()]*?)\s*\(([^)]+)\)/g;
+    while ((m = re.exec(t))) {
+      var who = m[1].trim(), st = m[2].split(",")[0].trim();
+      if (PILL_OUT.test(st)) { seen = outAny = true; if (out.indexOf(who) < 0) out.push(who); }
+      else if (PILL_Q.test(st)) { seen = q = true; }
+    }
+    if (!seen) {
+      outAny = /\bruled out\b|\b(?:is|are) out\b/i.test(t);
+      q = /\b(?:uncertain|questionable|doubtful|day-to-day|game-time|gtd)\b/i.test(t) || !outAny;
+    }
+    return { out: out, outAny: outAny, questionable: q };
+  }
+  function injuryPillTexts(note) {
+    var p = injuryPills(note), res = [];
+    if (!p) return res;
+    if (p.outAny) res.push({ level: "out", text: "Key players ruled out" + (p.out.length && p.out.length <= 3 ? ": " + p.out.join(", ") : "") + ". Fair price may not be valid until refreshed." });
+    if (p.questionable) res.push({ level: "questionable", text: "Key players questionable. Fair price pending final lineup." });
+    return res;
+  }
+  function injuryPillsHtml(note, cls) {
+    var c = cls || "inj-pill";
+    return injuryPillTexts(note).map(function (x) {
+      return '<p class="' + c + " " + c + "-" + x.level + '" role="note">' + esc(x.text) + "</p>";
+    }).join("");
+  }
+
   return {
+    injuryPills: injuryPills, injuryPillTexts: injuryPillTexts, injuryPillsHtml: injuryPillsHtml,
     PHONE_MQ: PHONE_MQ, LIGHT_LABEL: LIGHT_LABEL, BANNED: BANNED, SPORT_NAME: SPORT_NAME,
     MATCH_TABS: MATCH_TABS, TAB_BAR: TAB_BAR, SPORTS_SHEET: SPORTS_SHEET, rowFromCard: rowFromCard, HOME_TILES: HOME_TILES, HOME_TILES_FREE: HOME_TILES_FREE, PROPS_PAUSED: PROPS_PAUSED,
     esc: esc, lightOf: lightOf, lightRank: lightRank, isGreen: isGreen, sortGreenFirst: sortGreenFirst, topGreens: topGreens,

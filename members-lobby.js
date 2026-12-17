@@ -84,8 +84,8 @@
         id: "probalab",
         name: "ProbaLab Members",
         focus: "The ProbaLab System · NBA · NFL · NHL",
-        pitch: "The model's green and Best value picks, taken on price across NBA, NFL & NHL. One system, one record.",
-        footnote: "Every settled pick counts, 1 unit at the price taken, wins and losses both.",
+        pitch: "Qualified ProbaLab picks across NBA, NFL, and NHL, graded at real Australian bookmaker odds.",
+        footnote: "Every settled pick counts, 1 unit at real bookmaker odds, wins and losses both.",
         href: "/members/tips/probalab",
         stats: probalab,
         roi: true,
@@ -134,6 +134,15 @@
   }
 
   async function loadSnapshot() {
+    if (!isOwner) {
+      // 18 Dec 2026: members read only tips_page_snapshot id=probalab (RLS allows nothing else). No John document.
+      const { data: plRow, error: plErr } = await sb.from("tips_page_snapshot").select("payload, generated_at").eq("id", "probalab").maybeSingle();
+      if (plErr) throw plErr;
+      const plPayload = (plRow && plRow.payload) || null;
+      const gen = (plPayload && plPayload.generated_at) || (plRow && plRow.generated_at) || null;
+      renderLobby({ generated_at: gen, results: [] }, null, plPayload);
+      return;
+    }
     const { data: row, error } = await sb.from("tips_page_snapshot").select("payload, generated_at").eq("id", "latest").maybeSingle();
     if (error) throw error;
     if (!row) throw new Error("No tips snapshot yet");
@@ -149,7 +158,7 @@
     const { data: plRow } = await sb.from("tips_page_snapshot").select("payload").eq("id", "probalab").maybeSingle();
     if (plRow && plRow.payload) plPayload = plRow.payload;
     let weatherPayload = null, gapPayload = null, nhlPayload = null;
-    // NFL Totals is a member desk (29 Nov 2026): its snapshot row is readable by every active member (RLS).
+    // Owner only from here (NFL Totals was retired from members on 13 Dec 2026).
     for (const snapId of ["nfl-totals", "nfl-weather"]) {
       const { data: wxRow } = await sb.from("tips_page_snapshot").select("payload").eq("id", snapId).maybeSingle();
       if (wxRow && wxRow.payload) { weatherPayload = wxRow.payload; break; }

@@ -120,6 +120,13 @@
     return (n > 0 ? '+' : '') + n.toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1') + 'u';
   };
   const fmtPct = (x) => (number(x) == null ? '—' : (Number(x) * 100).toFixed(1).replace(/\.0$/, '') + '%');
+  // ProbaLab desk: the muted line under the headline for games left out of the units (no bookmaker price on file).
+  // '' when there are none or the snapshot has no count.
+  function unpricedLine(count) {
+    const n = number(count);
+    if (!n || n <= 0) return '';
+    return n + (n === 1 ? ' game' : ' games') + ' with no bookmaker price on file ' + (n === 1 ? 'is' : 'are') + ' left out of the units.';
+  }
   // Headline record exactly as the page prints it.
   function headline(rows) {
     const st = stats(rows);
@@ -172,9 +179,10 @@
       name: 'ProbaLab Members',
       shortLabel: 'Tips',
       focus: 'NBA, NFL & NHL',
-      pitch: "Tips the site's green and Best value picks (about 65%+) across NBA, NFL & NHL.",
-      blurb: "Tips the site's green and Best value model picks (about 65%+) across NBA, NFL & NHL. 1 unit per tip at the site fair price.",
-      countNote: 'Every green and Best value site pick on this desk counts — 1 unit each at the site fair price, wins and losses both.',
+      // 18 Dec 2026: graded at real bookmaker odds (price_taken = graded_price). No price floor in any copy.
+      pitch: 'Qualified ProbaLab picks across NBA, NFL, and NHL, graded at real Australian bookmaker odds.',
+      blurb: 'Qualified ProbaLab picks across NBA, NFL, and NHL, graded at real Australian bookmaker odds.',
+      countNote: 'Every settled pick counts, wins and losses both, 1 unit each at real bookmaker odds. Games with no price on file are left out of the units and listed.',
       openNote: 'Green and Best value site picks awaiting tip-off or settlement.',
     },
     'nfl-weather': {
@@ -250,7 +258,7 @@
   function tipsterMeta(id) {
     return TIPSTERS[canonicalDeskId(id)] || TIPSTERS.john;
   }
-  const api = {number, colours, colour, displayLight, settled, valid, visible, visibleFor, day, date, pnl, stats, series, bindJohnDocument, tipsterMeta, deskRows, headline, toCsv, csvFilename, fmtUnits, fmtPct, TIPSTERS, comingWindow, MEMBER_DESKS, OWNER_ONLY_DESKS, OWNER_EMAILS, canonicalDeskId, isOwnerOnlyDesk, isMemberDesk, isOwnerEmail, isOwnerAccount, canViewDesk, desksFor};
+  const api = {number, colours, colour, displayLight, settled, valid, visible, visibleFor, day, date, pnl, stats, series, bindJohnDocument, tipsterMeta, deskRows, headline, unpricedLine, toCsv, csvFilename, fmtUnits, fmtPct, TIPSTERS, comingWindow, MEMBER_DESKS, OWNER_ONLY_DESKS, OWNER_EMAILS, canonicalDeskId, isOwnerOnlyDesk, isMemberDesk, isOwnerEmail, isOwnerAccount, canViewDesk, desksFor};
   if (typeof module !== 'undefined' && module.exports) module.exports=api;
   root.TipsModel=api;
 })(typeof window !== 'undefined' ? window : globalThis);

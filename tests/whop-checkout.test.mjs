@@ -46,7 +46,8 @@ for (const [f, src] of [["members-lobby.js", lobbySrc], ["members-tips-model.js"
   assert.ok(!/green and super|crosshair|mostly unders/i.test(src), `${f}: no outdated desk wording`);
   assert.match(src, /Flat 1u head-to-head value backs: 65%\+ model chance in NBA, NFL & NHL, with at least a 3-point model edge\./, `${f}: Sniper described as h2h value backs`);
   assert.ok(!/55%\+ in EPL/.test(src), `${f}: Sniper copy is NBA/NFL/NHL only`);
-  assert.match(src, /green and Best value picks/, `${f}: ProbaLab uses Best value`);
+  // 18 Dec 2026: the ProbaLab card and desk are graded at real bookmaker odds (tests/probalab-real-odds.test.mjs)
+  assert.match(src, /Qualified ProbaLab picks across NBA, NFL, and NHL, graded at real Australian bookmaker odds\./, `${f}: ProbaLab real-odds pitch`);
 }
 assert.match(read("functions/_shared/members-tips-desk.js"), /safe === "nfl-weather" \|\| safe === "nfl-totals" \? ' <span class="badge taken">Beta<\/span>'/, "desk header Beta badge");
 assert.match(read("members-tips-app.js"), /tipsterId === "nfl-weather"\) \{[\s\S]{0,120}b\.textContent = "Beta"/, "desk app keeps the Beta badge on re-render");

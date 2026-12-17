@@ -9,7 +9,7 @@ import {
   parseGameFilters, matchesLightFilter, sortGreenFirst,
   renderFilterBar, renderControlBar, emptyFilterMessage, todayCachePlan,
 } from "./game-filters.js";
-import { injuryBadge, applyInjuryPreviewDemo } from "./injury-warning.js";
+import { injuryBadge, applyInjuryPreviewDemo, injuryOf, injuryPillsHtml } from "./injury-warning.js";
 import { phoneAttrs, weekLabel } from "./phone-row.js";
 import { labelLong, scaleText, shownLight, bestValueTag, isTip as isTipLight, chanceText } from "./lights.js";
 import { enrichGamesWithInjuries } from "./injury-enrich.js";
@@ -413,6 +413,7 @@ export function renderGame(g, all, rec, review = null, inj = null) {
         <span class="team r ${g.pick === g.home ? "on" : ""}"><a class="team-link" href="/${g.sport}/team/${slug(H)}"><span class="ab">${esc(g.home)}</span>${esc(H)}</a><span class="pc">${chanceText(1 - pAway)}</span></span></div>
       <div class="bar" role="img" aria-label="${esc(A)} ${chanceText(pAway)}, ${esc(H)} ${chanceText(1 - pAway)}"><i class="${g.pick === g.away ? "pk" : ""}" style="width:${(pAway * 100).toFixed(1)}%"></i><i class="${g.pick === g.home ? "pk" : ""}" style="width:${((1 - pAway) * 100).toFixed(1)}%"></i></div>
       <dl class="kv"><div><dt>Pick</dt><dd>${esc(g.pick_name)}</dd></div><div><dt>Chance</dt><dd>${chanceText(g.pick_p)}</dd></div><div><dt>Light</dt><dd>${chip(g.light)}${bvTag(g)}</dd></div><div><dt>Confidence</dt><dd>${esc(confLabel(g.light))}</dd></div></dl>
+      ${post ? "" : injuryPillsHtml((injuryOf(g) || {}).note)}
       ${injuryBadge(g)}
     </section>` : `<section class="panel"><p>Our prediction for this game is posted ${g.sport === "nfl" ? "up to 8 days before kick-off" : "about 48 hours before game time"}. Check back soon.</p></section>`;
   const body = `<a class="back" href="/#${g.sport}-predictions">← Back to ${S} predictions</a>

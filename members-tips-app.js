@@ -5,7 +5,6 @@
   window.__SB_ANON = SB_ANON;
   const M = window.TipsModel;
   const selectedColours = new Set(M.colours);
-  const summarySports = new Set(["NBA", "NFL", "NHL", "EPL", "CHAMP", "TENNIS"]);
   // Sport codes in the snapshot -> label shown on the desk (CHAMP = EFL Championship, added 7 Nov 2026; TENNIS = ATP/WTA, added 10 Nov 2026)
   const SPORT_LABEL = { CHAMP: "Championship", TENNIS: "Tennis" };
   const sportLabel = (s) => SPORT_LABEL[String(s || "").toUpperCase()] || s || "";
@@ -19,6 +18,9 @@
   }
   const tipsterId = (function (t) { if (t === "nfl-totals") t = "nfl-weather"; return (t === "sniper" || t === "probalab" || t === "nfl-weather" || t === "nba-price-gap" || t === "nhl-value") ? t : "john"; })(resolveTipster());
   const tipster = M.tipsterMeta(tipsterId);
+  // 18 Dec 2026: the ProbaLab desk covers NBA, NFL & NHL only. Owner-only desks keep the full list.
+  const sports = tipsterId === "probalab" ? ["NBA", "NFL", "NHL"] : ["NBA", "NFL", "NHL", "EPL", "CHAMP", "TENNIS"];
+  const summarySports = new Set(sports);
   let sb, data = null, tipsterData = null, tab = "today";
   const $ = (id) => document.getElementById(id);
   const fmtPct = M.fmtPct;
@@ -51,6 +53,8 @@
   }
   const warnTag = (r) => { const t = injuryText(r.sport, r.pick_id); return t ? '<span class="badge warn" title="' + esc(t) + '">⚠️ ' + esc(t) + "</span>" : ""; };
   function betFlags(r) {
+    // ProbaLab desk: no price-rule badges or minimum-price tooltips, only the injury note on open picks.
+    if (tipsterId === "probalab") return r.result === "open" || r.result == null ? warnTag(r) : "";
     const f = r.rule_flags || [];
     const no = f.some((x) => /BREAK|UNDER_MIN/.test(x)), yes = f.includes("NBA_RULE_V2");
     const why = f.includes("UNDER_MIN") ? "Taken at " + Number(r.price_taken).toFixed(2) + ", below the minimum " + Number(r.min_price).toFixed(2) + (r.win_pct ? " (fair price for " + fmtPct(r.win_pct) + " win chance)" : "") : "Does not meet this desk's price rule";
@@ -61,7 +65,6 @@
       try { const f = await (await fetch("/api/feed?sport=" + sp)).json(); (f.games || []).forEach((g) => { feedById[String(g.game_id)] = g; }); } catch (_) {}
     }
   }
-  const sports = ["NBA", "NFL", "NHL", "EPL", "CHAMP", "TENNIS"];
   const CODES = {"Atlanta Hawks": "ATL", "Boston Celtics": "BOS", "Brooklyn Nets": "BKN", "Charlotte Hornets": "CHA", "Chicago Bulls": "CHI", "Cleveland Cavaliers": "CLE", "Dallas Mavericks": "DAL", "Denver Nuggets": "DEN", "Detroit Pistons": "DET", "Golden State Warriors": "GSW", "Houston Rockets": "HOU", "Indiana Pacers": "IND", "LA Clippers": "LAC", "Los Angeles Clippers": "LAC", "Los Angeles Lakers": "LAL", "Memphis Grizzlies": "MEM", "Miami Heat": "MIA", "Milwaukee Bucks": "MIL", "Minnesota Timberwolves": "MIN", "New Orleans Pelicans": "NOP", "New York Knicks": "NYK", "Oklahoma City Thunder": "OKC", "Orlando Magic": "ORL", "Philadelphia 76ers": "PHI", "Phoenix Suns": "PHX", "Portland Trail Blazers": "POR", "Sacramento Kings": "SAC", "San Antonio Spurs": "SAS", "Toronto Raptors": "TOR", "Utah Jazz": "UTA", "Washington Wizards": "WAS", "Anaheim Ducks": "ANA", "Boston Bruins": "BOS", "Buffalo Sabres": "BUF", "Calgary Flames": "CGY", "Carolina Hurricanes": "CAR", "Chicago Blackhawks": "CHI", "Colorado Avalanche": "COL", "Columbus Blue Jackets": "CBJ", "Dallas Stars": "DAL", "Detroit Red Wings": "DET", "Edmonton Oilers": "EDM", "Florida Panthers": "FLA", "Los Angeles Kings": "LAK", "Minnesota Wild": "MIN", "Montreal Canadiens": "MTL", "Montr\u00e9al Canadiens": "MTL", "Nashville Predators": "NSH", "New Jersey Devils": "NJD", "New York Islanders": "NYI", "New York Rangers": "NYR", "Ottawa Senators": "OTT", "Philadelphia Flyers": "PHI", "Pittsburgh Penguins": "PIT", "San Jose Sharks": "SJS", "Seattle Kraken": "SEA", "St. Louis Blues": "STL", "St Louis Blues": "STL", "Tampa Bay Lightning": "TBL", "Toronto Maple Leafs": "TOR", "Utah Mammoth": "UTA", "Utah Hockey Club": "UTA", "Vancouver Canucks": "VAN", "Vegas Golden Knights": "VGK", "Washington Capitals": "WSH", "Winnipeg Jets": "WPG"};
   const short = (x) => String(x || "").split(" @ ").map((t) => CODES[t.trim()] || t.trim()).join(" @ ");
   const shortSel = (x) => CODES[String(x || "").trim()] || x;
@@ -188,7 +191,7 @@
       : tipsterId === 'john'
         ? ''
         : '<p class="note"><b>'+esc(tipster.countNote)+'</b> Sport buttons apply to this tipster\'s record and the chart. Colour and date filters above apply too. The sport dropdown is for the other tabs.</p>';
-    const cards = '<div class="cards">'+statsHtml(tipLabel+' settled',mine)+'</div>'
+    const cards = '<div class="cards">'+statsHtml(tipLabel+' settled',mine)+'</div>'+(tipsterId === 'probalab' ? unpricedHtml(tipsterData) : '')
       +'<p class="csv-row"><button type="button" id="csvDownload" class="btn-secondary">Download CSV</button> <span class="note">The rows behind this record, with the same sport, colour and date filters, plus a TOTAL row.</span></p>';
     const comparison = tipsterId === 'nfl-weather'
       ? '<p class="note">Win % excludes ties/voids. Flat 1u. One growth line for this desk only. Dates are Australia/Sydney.</p>'
@@ -212,6 +215,19 @@
       else summarySports.has(sp)?summarySports.delete(sp):summarySports.add(sp);
       renderSummary();
     }));
+  }
+  // ProbaLab: games with no bookmaker price on file are not in results (so not in the units). One muted line + list.
+  function unpricedHtml(block) {
+    const u = block && block.summary && block.summary.unpriced;
+    const n = u ? M.number(u.count) : null;
+    if (!n || n <= 0) return "";
+    const rows = (block.unpriced || []);
+    const list = rows.length
+      ? '<details class="unpriced-list"><summary>Show them</summary><div class="table-wrap"><table class="tips compact"><thead><tr><th>Game day</th><th>Game</th><th>Pick</th><th>Res</th></tr></thead><tbody>'
+        + rows.map((r) => "<tr><td>" + esc(shortDate(r.kickoff_utc || r.placed_utc)) + "</td>" + gameCell(r) + "<td>" + esc(shortSel(r.selection)) + "</td><td>" + esc(r.result || "—") + "</td></tr>").join("")
+        + "</tbody></table></div></details>"
+      : "";
+    return '<p class="note muted" id="unpricedNote">' + esc(M.unpricedLine(n)) + "</p>" + list;
   }
   // CSV download: exactly the rows behind the headline record on screen (same snapshot, same sport / colour / date filters).
   let headlineRows = [];
@@ -608,9 +624,10 @@
     rows.forEach((p) => { (by[p.sport] ??= []).push(p); });
     const order = sports.filter((s) => by[s]).concat(Object.keys(by).filter((s) => !sports.includes(s)).sort());
     if (!order.length) { $("today").innerHTML = '<p class="muted">No upcoming picks.</p>'; return; }
+    const noMin = tipsterId === "probalab";
     $("today").innerHTML = order.map((sport) => {
       const body = by[sport].map((p) => {
-        const q = qualifies(p);
+        const q = tipsterId === "probalab" ? null : qualifies(p);
         const qBadge = q === true ? '<span class="badge ok">QUALIFIES</span>' : q === false ? '<span class="badge break" title="Does not meet this desk&#39;s price rule">NO</span>' : "";
         const taken = p.taken ? '<span class="badge taken">TAKEN</span>' : "";
         return "<tr><td>" + esc(dateTime(p.tipoff_utc)) + "</td>"
@@ -618,12 +635,12 @@
           + "<td>" + esc(shortSel(p.selection)) + "</td>"
           + "<td>" + lightCell(p) + "</td>"
           + "<td>" + fmtPct(p.win_pct) + "</td>"
-          + "<td>" + fmtOdds(p.min_price) + "</td>"
+          + (noMin ? "" : "<td>" + fmtOdds(p.min_price) + "</td>")
           + "<td>" + fmtOdds(p.current_price) + "</td>"
           + "<td>" + qBadge + " " + taken + " " + warnTag(p) + "</td></tr>";
       }).join("");
       return '<div class="sport-block panel"><div class="oddsfmt-bar"><h3>' + esc(sportLabel(sport)) + '</h3><button type="button" class="oddsfmt" aria-label="Odds format">DEC ⇄</button></div><div class="table-wrap"><table class="tips"><thead><tr>'
-        + "<th>Tip-off</th><th>Game</th><th>Pick</th><th>Light</th><th>Win %</th><th>Min</th><th>Price</th><th>Flags</th>"
+        + "<th>Tip-off</th><th>Game</th><th>Pick</th><th>Light</th><th>Win %</th>" + (noMin ? "" : "<th>Min</th>") + "<th>Price</th><th>Flags</th>"
         + "</tr></thead><tbody>" + body + "</tbody></table></div></div>";
     }).join("");
   }
@@ -809,11 +826,11 @@
     renderToday();
     renderOpen();
     renderResults();
-    if (window.JohnMultis) window.JohnMultis.setUpcoming((data && data.today) || []);
+    if (isOwner && window.JohnMultis) window.JohnMultis.setUpcoming((data && data.today) || []);
   }
   let memberRole = null, memberSession = null, isOwner = false;
   async function wireJohnMultis(session) {
-    if (tipsterId !== "john" || !window.JohnMultis) return;
+    if (tipsterId !== "john" || !isOwner || !window.JohnMultis) return;
     const owner = memberRole === "owner";
     window.JohnMultis.init(sb, session, owner, (data && data.today) || []);
   }
@@ -851,6 +868,8 @@
       results: Array.isArray(p.results) ? p.results : [],
       generated_at: p.generated_at || row.generated_at || null,
       summary: p.summary || null,
+      unpriced: Array.isArray(p.unpriced) ? p.unpriced : [],
+      today: Array.isArray(p.today) ? p.today : [],
       found: true,
     };
   }
@@ -894,6 +913,14 @@
       data = { generated_at: null, today: [], open_bets: [], results: [], pl_results: [], needs_attention: [] };
       tipsterData = await loadNflTotalsBlock();
       if (tipsterData && tipsterData.generated_at) data.generated_at = tipsterData.generated_at;
+      renderAll();
+      return;
+    }
+    if (tipsterId === "probalab" && !isOwner) {
+      // 18 Dec 2026: members read only tips_page_snapshot id=probalab (RLS allows nothing else). No John document.
+      await loadInjuries();
+      tipsterData = await loadIsolatedBlock("probalab");
+      data = { generated_at: tipsterData.generated_at || null, today: tipsterData.today || [], open_bets: [], results: [], pl_results: [], needs_attention: [] };
       renderAll();
       return;
     }

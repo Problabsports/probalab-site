@@ -186,7 +186,7 @@
   // Price info the Today board already shows, carried into the match view's Overview.
   function rememberPrice(g) {
     if (!g || !g.id) return;
-    store.set("pf-price:" + g.id, JSON.stringify({ fair: g.fair, market: g.market, value: g.value, valued: g.valued, when: g.when, sport: g.sport }));
+    store.set("pf-price:" + g.id, JSON.stringify({ fair: g.fair, market: g.market, value: g.value, valued: g.valued, when: g.when, sport: g.sport, injury: g.injury || g.injuryFull || g.injuryText || "" }));
   }
   function wireCards(box, rows) {
     box.addEventListener("click", function (e) {
@@ -315,7 +315,7 @@
         var w = d.greens.filter(function (g) { return g.won; }).length, n = d.greens.length;
         el.innerHTML = '<div class="pf-yest-head"><h2 class="pf-h2">Yesterday\'s greens</h2><span class="pf-yest-score">' + w + "–" + (n - w) + "</span></div>" +
           '<ul class="pf-yest-list">' + d.greens.map(function (g) {
-            var p = g.chance != null ? Math.round(Number(g.chance) * 100) + "%" : "";
+            var p = g.chance != null ? window.PLLights.chanceText(g.chance) : ""; // rounded down, like its light
             return '<li class="' + (g.won ? "win" : "loss") + '"><span class="pf-yl-mark" aria-label="' + (g.won ? "Won" : "Lost") + '">' + (g.won ? "✓" : "✕") + "</span>" +
               '<span class="pf-yl-sp">' + esc(String(g.sport || "").toUpperCase()) + "</span><b>" + esc(g.pick) + "</b>" + (p ? "<span>" + p + "</span>" : "") + "</li>";
           }).join("") + "</ul>" +
@@ -409,7 +409,17 @@
       '<span class="pf-mhero-chips">' + P.lightChip(light) + "</span>" +
       (priceRows.length ? '<dl class="pf-price">' + priceRows.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") + "</dl>" +
         '<span class="pf-price-note">From Today\'s board' + (price.when ? " · " + esc(price.when) : "") + "</span>" : "") +
+      '<div class="pf-ipills"></div>' +
       "</div>";
+    // Injury warning pills right under Fair price (the win % and fair price stay). The preview page already renders
+    // them (.inj-pill): move those here so they show once; otherwise build them from the note the board carried.
+    var pillBox = $(".pf-ipills", hero), served = $$(".inj-pill", view);
+    if (served.length) served.forEach(function (el) { pillBox.appendChild(el); });
+    else if (!(g && g.status === "post")) {
+      var injNote = (g && g.injury_warning && (g.injury_note || "Key players are uncertain.")) || (price && price.injury) || "";
+      if (injNote) pillBox.innerHTML = P.injuryPillsHtml(injNote, "inj-pill");
+    }
+    if (!pillBox.firstChild) pillBox.remove();
     var firstOverview = $(":scope > [data-pf-tab='overview']", view) || $("[data-pf-tab='overview']", view);
     if (firstOverview && firstOverview.parentNode === view) view.insertBefore(hero, firstOverview); else view.insertBefore(hero, view.firstElementChild.nextSibling);
     used.overview = true;

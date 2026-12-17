@@ -6,6 +6,7 @@ import { loadSportRecord, lightTally, EPL_LIGHTS_FROM } from "./record-pages.js"
 import { nhlDataFromFiles, eplDataFromFiles } from "./teams.js";
 import { phoneAttrs } from "./phone-row.js";
 import { renderControlBar } from "./game-filters.js";
+import { chanceText } from "./lights.js";
 import { marketIndex, cardFromNhlGame, sportBoard, sportPageHref, lightsDisclosure } from "./matchup-card.js";
 
 const asset = (ctx, p, d) => ctx.env.ASSETS.fetch(new URL(p, ctx.request.url)).then((r) => (r.ok ? r.json() : d)).catch(() => d);
@@ -142,7 +143,7 @@ function soccerOrTennisRow(g) {
     : "";
   const when = g.sport === "tennis" ? tennisShortDay(g) : shortDay(g.start_utc);
   return `<li id="game-${esc(g.game_id)}"${phoneAttrs(g, g.sport)}><a href="${esc(g.path)}"><span class="d">${esc(when)}</span><span class="m">${match}</span>
-    <span class="p">${g.pick ? `${esc(g.pick_name || g.pick)} ${g.pick_p == null || !Number.isFinite(Number(g.pick_p)) ? "—" : `${Math.round(Number(g.pick_p) * 100)}%`}` : "soon"}</span>${chip(g.light)}${result}</a></li>`;
+    <span class="p">${g.pick ? `${esc(g.pick_name || g.pick)} ${chanceText(g.pick_p)}` : "soon"}</span>${chip(g.light)}${result}</a></li>`;
 }
 
 const rate = (xs) => (xs.length ? `${xs.filter((g) => g.won).length}–${xs.filter((g) => !g.won).length} (${Math.round((100 * xs.filter((g) => g.won).length) / xs.length)}%)` : "no results yet");

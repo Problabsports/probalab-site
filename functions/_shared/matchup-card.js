@@ -12,7 +12,7 @@
 // free-board.js read the card itself rather than its text. No bookmaker names, no new data.
 import { teamColor, teamMonogram, inkOn } from "./team-colors.js";
 import { chanceText, shown, labelLong, scaleText } from "./lights.js";
-import { injuryOf, injuryCount, injuryCountLabel } from "./injury-warning.js";
+import { injuryOf, injuryCount, injuryCountLabel, injuryPillsHtml } from "./injury-warning.js";
 import { weekLabel } from "./phone-row.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -176,6 +176,7 @@ export function matchupCard(c) {
     + `<div class="mc-top"><span class="mc-meta"><b class="mc-sport">${esc(SPORT_SHORT[sport] || sport.toUpperCase())}</b><span class="mc-when">${esc(when)}</span></span>${lightPills(light, c.bestValue)}</div>`
     + `<div class="mc-body"><ul class="mc-teams">${team({ ...A, score: c.result?.away }, "away")}${team({ ...H, score: c.result?.home }, "home")}</ul>${done ? resultPill : gaugeSvg(c.p, light)}</div>`
     + (done ? "" : priceStrip({ p: c.p, marketP: c.marketP, showMarket: c.showMarket }))
+    + (done || fairDec(c.p) == null ? "" : injuryPillsHtml(c.injury, "mc-ipill")) // right under Fair price; the % stays
     + held
     + (done ? "" : injuryFold(c.injury))
     + `</article>`;

@@ -1,4 +1,9 @@
 // Shared HTML for a tipster's 4-tab tips desk. tipsterId: "john" | "sniper" | "probalab"
+// 18 Dec 2026: the ProbaLab desk filters NBA, NFL & NHL only; the owner-only desks keep the full list.
+export function sportOptions(id) {
+  const core = '<option value="">All</option><option>NBA</option><option>NFL</option><option>NHL</option>';
+  return id === "probalab" ? core : core + '<option>EPL</option><option value="CHAMP">Championship</option><option value="TENNIS">Tennis</option>';
+}
 export function tipsDeskBody(tipsterId = "john") {
   const id = String(tipsterId || "john").toLowerCase();
   const known = { john: "John's Tips", sniper: "Closing Line Sniper", probalab: "ProbaLab Members", "nfl-weather": "NFL Totals", "nfl-totals": "NFL Totals", "nba-price-gap": "NBA Price Gap", "nhl-value": "NHL Value" };
@@ -74,7 +79,7 @@ export function tipsDeskBody(tipsterId = "john") {
       </div>
 
       <div id="filters" class="tips-filters hidden">
-        <label>Sport<select id="fSport"><option value="">All</option><option>NBA</option><option>NFL</option><option>NHL</option><option>EPL</option><option value="CHAMP">Championship</option><option value="TENNIS">Tennis</option></select></label>
+        <label>Sport<select id="fSport">${sportOptions(safe)}</select></label>
         <div id="colourFilters" class="colour-filters" role="group" aria-label="Pick colours"></div>
         <label>From<input id="fFrom" type="date"></label>
         <label>To<input id="fTo" type="date"></label>
