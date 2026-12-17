@@ -1,47 +1,69 @@
+// 18 Dec 2026: ProbaLab Members is the only desk on /members and /members/tips/* for everyone, owner included.
+// The retired desks (john, sniper, nfl-weather / nfl-totals, nba-price-gap, nhl-value) 301 to /members, and their
+// static JSON files 404 for everyone. Supabase snapshot rows are untouched (RLS lets members read only 'probalab').
 import {
-  MEMBER_DESKS, OWNER_ONLY_DESKS, RETIRED_DESKS, isRetiredDesk, canonicalDeskId, isKnownDesk, isMemberDesk,
+  MEMBER_DESKS, OWNER_ONLY_DESKS, RETIRED_DESKS, HIDDEN_SNAPSHOT_FILES, isRetiredDesk, canonicalDeskId, isKnownDesk, isMemberDesk,
   isOwnerOnlyDesk, isHiddenSnapshotFile, isOwnerEmail, isOwnerAccount, canViewDesk, desksFor,
 } from "../functions/_shared/members-desks.js";
 
 function assert(cond, msg) { if (!cond) throw new Error(msg); }
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const RETIRED_SLUGS = ["john", "sniper", "nfl-weather", "nfl-totals", "nba-price-gap", "nhl-value"];
 
+assert(same(MEMBER_DESKS, ["probalab"]), "MEMBER_DESKS is [probalab]");
+assert(same(OWNER_ONLY_DESKS, []), "OWNER_ONLY_DESKS is empty");
+assert(same(RETIRED_DESKS, ["john", "sniper", "nfl-weather", "nhl-value", "nba-price-gap"]), "every other desk is retired");
 assert(canonicalDeskId("nfl-totals") === "nfl-weather", "nfl-totals aliases nfl-weather");
-assert(isKnownDesk("john") && isKnownDesk("NHL-Value") && isKnownDesk("nfl-totals"), "known desks");
+assert(isMemberDesk("probalab") && canViewDesk("probalab", false) && canViewDesk("probalab", true), "ProbaLab Members for members and owner");
+for (const id of RETIRED_SLUGS) {
+  assert(!canViewDesk(id, false) && !canViewDesk(id, true), `${id}: nobody can view it, owner included`);
+  assert(isRetiredDesk(id) && isKnownDesk(id) && !isMemberDesk(id) && !isOwnerOnlyDesk(id), `${id}: retired`);
+}
 assert(!isKnownDesk("edgebot") && !isKnownDesk(""), "unknown desks");
-// 13 Dec 2026: one members system. ProbaLab Members is the only member desk; the other three are retired to owner-only.
-assert(isMemberDesk("probalab") && !isMemberDesk("sniper") && !isMemberDesk("john"), "member desks");
-assert(!isMemberDesk("nfl-totals") && isOwnerOnlyDesk("nfl-totals") && isRetiredDesk("nfl-totals"), "NFL Totals is retired");
-assert(JSON.stringify(RETIRED_DESKS) === JSON.stringify(["john", "sniper", "nfl-weather"]) && isRetiredDesk("john") && !isRetiredDesk("nhl-value") && !isRetiredDesk("probalab"), "retired desks");
-assert(!isMemberDesk("nhl-value") && !isMemberDesk("nba-price-gap"), "paper desks are not member-visible");
-assert(isOwnerOnlyDesk("nhl-value") && isOwnerOnlyDesk("nba-price-gap"), "owner-only desks");
-assert(isHiddenSnapshotFile("nhl-value.json") && isHiddenSnapshotFile("data/nba-price-gap.json"), "hidden snapshots");
-assert(!isHiddenSnapshotFile("probalab.json") && !isHiddenSnapshotFile("sniper.json"), "member snapshots stay public");
+assert(same(desksFor(true), ["probalab"]) && same(desksFor(false), ["probalab"]), "desksFor is [probalab] for everyone");
+assert(same(HIDDEN_SNAPSHOT_FILES, ["nhl-value.json", "nba-price-gap.json", "nfl-weather.json", "sniper.json"]), "retired static files");
+assert(isHiddenSnapshotFile("sniper.json") && isHiddenSnapshotFile("data/nba-price-gap.json") && !isHiddenSnapshotFile("probalab.json"), "only probalab.json is served");
 assert(isOwnerEmail("jwcobley@gmail.com") && isOwnerEmail("  JwCobley@Gmail.com "), "owner email");
 assert(!isOwnerEmail("member@example.com"), "other emails are not owner by default");
 assert(isOwnerAccount("someone@example.com", "owner") && isOwnerAccount("a@b.com", "admin"), "owner/admin role");
 assert(!isOwnerAccount("someone@example.com", "member"), "member role is not owner");
-assert(canViewDesk("probalab", false) && !canViewDesk("john", false) && !canViewDesk("sniper", false) && !canViewDesk("nfl-totals", false), "members see ProbaLab Members only");
-assert(canViewDesk("john", true) && canViewDesk("sniper", true), "owner keeps the retired desks");
-assert(!canViewDesk("nhl-value", false) && !canViewDesk("nba-price-gap", false), "members cannot view hidden desks");
-assert(canViewDesk("nhl-value", true) && canViewDesk("nfl-totals", true), "owner can view every desk");
-assert(JSON.stringify(desksFor(false)) === JSON.stringify(MEMBER_DESKS), "member desk list");
-assert(desksFor(true).length === MEMBER_DESKS.length + OWNER_ONLY_DESKS.length, "owner sees all desks");
-assert(MEMBER_DESKS.length === 1 && OWNER_ONLY_DESKS.length === 5, "one visible, five owner-only");
-assert(isHiddenSnapshotFile("nfl-weather.json"), "the static NFL Totals fallback file stays owner-only (members read the RLS row)");
 console.log("members-desks: ok");
 
-// 13 Dec 2026: old desk links redirect to /members for anyone but the owner (zero broken links).
+// Routes: retired desks 301 to /members for everyone (no owner branch); the ProbaLab desk serves; unknown slugs 404.
 const { onRequestGet: tipsRoute } = await import("../functions/members/tips/[[path]].js");
-for (const id of ["john", "sniper", "nfl-weather", "nfl-totals"]) {
-  const r = await tipsRoute({ params: { path: [id] }, request: new Request(`https://x.test/members/tips/${id}`) });
-  assert(r.status === 301 && r.headers.get("location") === "https://x.test/members", `${id} -> 301 /members`);
+const ownerCookie = { headers: { cookie: "pl_owner_session=anything" } };
+for (const id of RETIRED_SLUGS) {
+  for (const init of [{}, ownerCookie]) {
+    const r = await tipsRoute({ params: { path: [id] }, request: new Request(`https://x.test/members/tips/${id}`, init), env: {} });
+    assert(r.status === 301 && r.headers.get("location") === "https://x.test/members", `${id} -> 301 /members`);
+  }
 }
+const unknown = await tipsRoute({ params: { path: ["edgebot"] }, request: new Request("https://x.test/members/tips/edgebot") });
+assert(unknown.status === 404, "unknown slug -> 404");
+const bare = await tipsRoute({ params: { path: [] }, request: new Request("https://x.test/members/tips") });
+assert(bare.status === 302 && bare.headers.get("location") === "https://x.test/members/tips/probalab", "/members/tips -> the ProbaLab desk");
 const q = await tipsRoute({ params: { path: [] }, request: new Request("https://x.test/members/tips?tipster=sniper") });
 assert(q.headers.get("location") === "https://x.test/members", "?tipster=sniper -> /members");
 const pl = await tipsRoute({ params: { path: [] }, request: new Request("https://x.test/members/tips?tipster=probalab") });
 assert(pl.headers.get("location") === "https://x.test/members/tips/probalab", "?tipster=probalab -> its desk");
 const plDesk = await tipsRoute({ params: { path: ["probalab"] }, request: new Request("https://x.test/members/tips/probalab") });
-assert(plDesk.status === 200 && (await plDesk.text()).includes("ProbaLab Members"), "ProbaLab Members desk serves");
+const deskHtml = await plDesk.text();
+assert(plDesk.status === 200 && deskHtml.includes("ProbaLab Members"), "ProbaLab Members desk serves");
+const sel = deskHtml.match(/<select id="fSport">([\s\S]*?)<\/select>/)[1];
+assert(sel === '<option value="">All</option><option>NBA</option><option>NFL</option><option>NHL</option>', "NBA/NFL/NHL only");
+const desk = deskHtml.slice(deskHtml.indexOf('<div class="tips-app"'));
+assert(!/sportsbet|ladbrokes|pointsbet|\bneds\b|bet365|unibet|pinnacle|betfair|bookie|#john|multiForm|members-john-multis/i.test(desk), "no bookmaker names, #john or multi form on the ProbaLab desk");
+
+// Retired static JSON: 404 for everyone, owner included; probalab.json still served
+const { onRequestGet: dataRoute } = await import("../functions/data/tipsters/[[path]].js");
+const ASSETS = { fetch: async (u) => new Response(`{"file":"${new URL(u).pathname}"}`, { status: 200 }) };
+for (const f of ["sniper.json", "nhl-value.json", "nba-price-gap.json", "nfl-weather.json"]) {
+  const r = await dataRoute({ params: { path: [f] }, request: new Request(`https://x.test/data/tipsters/${f}`, ownerCookie), env: { ASSETS } });
+  assert(r.status === 404, `${f} -> 404 (owner included)`);
+}
+const plJson = await dataRoute({ params: { path: ["probalab.json"] }, request: new Request("https://x.test/data/tipsters/probalab.json"), env: { ASSETS } });
+assert(plJson.status === 200, "probalab.json served");
+
 const { readFileSync } = await import("node:fs");
 const redirects = readFileSync(new URL("../_redirects", import.meta.url), "utf8");
 assert(/^\/desks\/\* \/members 301$/m.test(redirects) && /^\/desks \/members 301$/m.test(redirects), "/desks/* -> /members");

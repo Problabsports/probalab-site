@@ -1506,7 +1506,7 @@ async function loadYesterdayStrip() {
     const ticks = d.greens.map((g, i) => {
       const mark = g.won ? "✓" : "✗";
       const cls = g.won ? "win" : "loss";
-      const pctN = g.chance != null ? Math.round(Number(g.chance) * 100) + "%" : "";
+      const pctN = g.chance != null ? chance(g.chance) : ""; // rounded down, like its light
       const lab = g.light === "SUPER" ? LNAME.SUPER : g.best_value ? "Green · Best value" : "Green";
       return `<li class="${cls}" style="--i:${Math.min(i, 8)}" title="${esc(lab)} · ${esc(g.sport_name || g.sport)}"><span class="mark" aria-hidden="true">${mark}</span><span class="sp">${esc(String(g.sport || "").toUpperCase())}</span><span>${esc(g.pick)}</span>${pctN ? `<span>${pctN}</span>` : ""}</li>`;
     }).join("");

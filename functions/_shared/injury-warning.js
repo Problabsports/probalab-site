@@ -62,6 +62,46 @@ export function injuryBadge(g) {
   return `<span class="injury-watch" role="note"><span class="injury-watch-label">⚠️ Injury watch</span><span class="injury-watch-note">${esc(text)}</span></span>`;
 }
 
+// ---------------------------------------------------------------- Fair price warning pills (18 Dec 2026)
+// When key players are ruled out or uncertain, the fair price can look much shorter than the market. The win % and fair
+// price always stay visible; a pill under Fair price says why to wait. Red: key players ruled out (Out / IR /
+// suspended). Amber: questionable, doubtful, day-to-day or game-time. Both can show, red first.
+// ES5 on purpose: the same code is in phone-core.js; tests/injury-pills.test.mjs checks they agree.
+var PILL_OUT = /^(out|ruled out|injured reserve|ir|suspended|suspension)$/i;
+var PILL_Q = /questionable|doubtful|day-to-day|day to day|dtd|gtd|game-time|game time|uncertain|^q$|^d$/i;
+/** { out: [names], outAny, questionable } from an injury note, or null with no note. */
+export function injuryPills(note) {
+  var t = String(note == null ? "" : note).replace(/^⚠️?\s*/, "").trim();
+  if (!t) return null;
+  var out = [], outAny = false, q = false, seen = false, m;
+  var re = /([A-Z][^,:;()]*?)\s*\(([^)]+)\)/g; // "Name (Out)" / "Name (Questionable, 31 min)"
+  while ((m = re.exec(t))) {
+    var who = m[1].trim(), st = m[2].split(",")[0].trim();
+    if (PILL_OUT.test(st)) { seen = outAny = true; if (out.indexOf(who) < 0) out.push(who); }
+    else if (PILL_Q.test(st)) { seen = q = true; }
+  }
+  if (!seen) { // prose: "Barnes is out", "Barnes and Quickley are uncertain"
+    outAny = /\bruled out\b|\b(?:is|are) out\b/i.test(t);
+    q = /\b(?:uncertain|questionable|doubtful|day-to-day|game-time|gtd)\b/i.test(t) || !outAny;
+  }
+  return { out: out, outAny: outAny, questionable: q };
+}
+/** The pills, red first: [{ level: "out" | "questionable", text }]. [] with no note. */
+export function injuryPillTexts(note) {
+  var p = injuryPills(note), res = [];
+  if (!p) return res;
+  if (p.outAny) res.push({ level: "out", text: "Key players ruled out" + (p.out.length && p.out.length <= 3 ? ": " + p.out.join(", ") : "") + ". Fair price may not be valid until refreshed." });
+  if (p.questionable) res.push({ level: "questionable", text: "Key players questionable. Fair price pending final lineup." });
+  return res;
+}
+/** The pills as HTML; cls is the class prefix ("inj-pill" → inj-pill inj-pill-out). "" with no note. */
+export function injuryPillsHtml(note, cls) {
+  var c = cls || "inj-pill";
+  return injuryPillTexts(note).map(function (x) {
+    return '<p class="' + c + " " + c + "-" + x.level + '" role="note">' + esc(x.text) + "</p>";
+  }).join("");
+}
+
 /**
  * Preview-only demo: when the feed has not shipped injury_* keys yet, mark MEM@TOR
  * so the preview branch can be visually checked. Never runs once any game carries the key,

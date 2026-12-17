@@ -22,7 +22,7 @@ export async function loadSystemRecord(ctx) {
   }
 }
 
-/** "101–29 · +12.69u · ROI +9.8%" (settled, 1 unit per pick at the price taken), or "" with nothing settled. */
+/** "101–29 · +12.69u · ROI +9.8%" (settled, 1 unit per pick at real bookmaker odds), or "" with nothing settled. */
 export function systemRecordLine(d) {
   if (!d || !(d.w + d.l > 0)) return "";
   const parts = [`${d.w}–${d.l}`];
@@ -40,7 +40,7 @@ function systemRecordHtml(d) {
   if (!line) return `<p class="system-record muted">The settled record loads from the members desk. Every settled pick, wins and losses both, stays on it.</p>`;
   const when = d.updated ? new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZoneName: "short" }).format(new Date(d.updated)) : "";
   return `<p class="system-record"><span class="muted">Settled record</span> <b>${esc(line)}</b></p>
-      <p class="small muted">1 unit per pick at the price taken, every settled pick counted, wins and losses both.${d.open > 0 ? ` ${esc(d.open)} pick${d.open === 1 ? "" : "s"} open.` : ""}${when ? ` Updated ${esc(when)}.` : ""}</p>`;
+      <p class="small muted">1 unit per pick at real bookmaker odds, every settled pick counted, wins and losses both.${d.open > 0 ? ` ${esc(d.open)} pick${d.open === 1 ? "" : "s"} open.` : ""}${when ? ` Updated ${esc(when)}.` : ""}</p>`;
 }
 
 export async function onRequestGet(ctx) {
@@ -115,7 +115,7 @@ export async function onRequestGet(ctx) {
 
     <section class="panel" id="probalabSystem">
       <h2>The ProbaLab System</h2>
-      <p>The system takes the model's green and Best value picks across NBA, NFL &amp; NHL and records every one at the price taken: 1 unit per pick, settled, wins and losses both.</p>
+      <p>The system takes the model's qualified picks across NBA, NFL &amp; NHL and records every one at real bookmaker odds (the best available price before the start): 1 unit per pick, settled, wins and losses both.</p>
       ${systemRecordHtml(rec)}
       <p>This is the priced record. The public <a href="/results">Results</a> page measures how accurate the model's win chances are; units and ROI live here, where picks are taken on price.</p>
       <p>All of it is in the Founding Pass: US$29/mo, 10 founding spots, locked in for as long as you stay subscribed. <a href="${WHOP_FOUNDING_URL}" target="_blank" rel="noopener noreferrer" data-whop-cta="members-desks">Join on Whop</a>.</p>
@@ -141,7 +141,7 @@ export async function onRequestGet(ctx) {
         <p>It varies. The system only posts picks that pass its rules — some days several, some days none. There is no fixed daily quota.</p>
       </details>
       <details class="faq-item"><summary>What is a unit?</summary>
-        <p>A unit is a flat stake size used to keep the record comparable. The ProbaLab System records 1 unit per pick at the price taken. Units are for tracking, not a staking plan.</p>
+        <p>A unit is a flat stake size used to keep the record comparable. The ProbaLab System records 1 unit per pick at real bookmaker odds (the best available price before the start). Units are for tracking, not a staking plan.</p>
       </details>
       <details class="faq-item"><summary>How are results verified?</summary>
         <p>Picks are timestamped before the start and frozen when the game begins. Finished results stay on the public <a href="/results">Results</a> page and in the downloadable CSV — nothing is deleted after a loss.</p>

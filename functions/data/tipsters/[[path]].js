@@ -1,7 +1,6 @@
-// Hide owner-only tipster snapshot JSON from the public site.
-// Member-visible files (probalab.json, sniper.json) stay publicly fetchable.
+// Tipster snapshot JSON. 18 Dec 2026: only probalab.json is served; the retired desks' files
+// (nhl-value, nba-price-gap, nfl-weather, sniper) return 404 for everyone, owner included.
 import { isHiddenSnapshotFile } from "../../_shared/members-desks.js";
-import { verifyOwner } from "../../_shared/owner-session.js";
 
 function denied() {
   return new Response(JSON.stringify({ error: "not found" }), {
@@ -14,18 +13,8 @@ export async function onRequestGet(ctx) {
   const parts = [].concat(ctx.params.path ?? []).filter(Boolean);
   if (parts.length !== 1) return denied();
   const file = String(parts[0] || "").toLowerCase();
-  const assetUrl = new URL("/data/tipsters/" + file, ctx.request.url);
-  if (!isHiddenSnapshotFile(file)) {
-    return ctx.env.ASSETS.fetch(assetUrl);
-  }
-  const owner = await verifyOwner(ctx.request);
-  if (!owner) return denied();
-  const res = await ctx.env.ASSETS.fetch(assetUrl);
-  if (!res.ok) return denied();
-  const headers = new Headers(res.headers);
-  headers.set("cache-control", "no-store");
-  headers.set("x-robots-tag", "noindex, nofollow");
-  return new Response(res.body, { status: res.status, headers });
+  if (isHiddenSnapshotFile(file)) return denied();
+  return ctx.env.ASSETS.fetch(new URL("/data/tipsters/" + file, ctx.request.url));
 }
 
 export const onRequestHead = async (ctx) => {

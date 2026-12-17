@@ -81,7 +81,8 @@ assert.equal(M.colours[0], "GREEN", "green first in the desk filters");
 const app = read("members-tips-app.js");
 assert.ok(app.includes("esc(lightName(c))") && !/\(c===.UNRATED.\?.Off-pick.:c\)/.test(app), "filter buttons use the light names, never SUPER");
 assert.equal((app.match(/lightCell\((p|r)\)/g) || []).length, 3, "every tip row uses the green-first cell");
-assert.ok(/const lightOk = p\.light === "GREEN";/.test(app), "the QUALIFIES rule still uses the stored light");
+// 18 Dec 2026: the ProbaLab-only desk shows no price rule (no QUALIFIES badge, no minimum price)
+assert.ok(!/QUALIFIES|min_price|UNDER_MIN/.test(app), "no price rule on the ProbaLab desk");
 assert.ok(read("members-tips.css").includes(".bv-tag"));
 
 // ---------------------------------------------------------------- the mini loader agrees with the site (Python)

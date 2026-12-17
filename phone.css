@@ -268,6 +268,11 @@
   html.pf .pf-mhero-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   html.pf .pf-price { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 4px 14px; margin: 6px 0 0; }
   html.pf .pf-price div { display: grid; }
+  /* injury warning pills under Fair price (same look as page.css .inj-pill; index.html does not load page.css) */
+  html.pf .pf-ipills { display: grid; gap: 6px; margin: 8px 0 0; }
+  html.pf .pf-ipills .inj-pill { margin: 0; padding: 4px 10px; border-radius: 999px; border: 1px solid; font-size: var(--text-sm, 13px); line-height: 1.35; font-weight: 600; }
+  html.pf .pf-ipills .inj-pill-out { color: #ff4f6e; border-color: #ff4f6e; background: rgba(255, 79, 110, 0.13); }
+  html.pf .pf-ipills .inj-pill-questionable { color: #ffad33; border-color: #ffad33; background: rgba(255, 173, 51, 0.12); }
   html.pf .pf-price dt { font-family: var(--f-mono, monospace); font-size: var(--text-sm); color: var(--pf-muted); font-variant-numeric: tabular-nums; font-feature-settings: var(--num-features); }
   html.pf .pf-price dd { margin: 0; font-family: var(--f-mono, monospace); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; font-feature-settings: var(--num-features); }
   html.pf .pf-price-note { font-size: var(--text-sm); color: var(--pf-muted); }

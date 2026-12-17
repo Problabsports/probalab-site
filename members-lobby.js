@@ -1,5 +1,5 @@
 /* ProbaLab Members lobby. Logged-out → sign in (waitlist secondary). Logged-in → the ProbaLab System card.
-   13 Dec 2026: one members system. John's Tips, Closing Line Sniper and NFL Totals are owner-only private cards. */
+   18 Dec 2026: ProbaLab Members is the only card, for members and the owner alike. */
 (function () {
   const SB_URL = "https://zwdpsereqicvzbtfrrnd.supabase.co";
   const SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp3ZHBzZXJlcWljdnpidGZycm5kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwNDM4MjYsImV4cCI6MjEwNzYxOTgyNn0.c19K-qMceIR0Jp2HpyO_FCL3rE2AWcP_YbGcYi-8iBg";
@@ -15,15 +15,9 @@
 
   let sb, memberSession = null, memberRole = null, isOwner = false;
 
-  function johnCardStats(payload) {
-    const rows = (payload.results || []).filter((r) => M.visible(r) && (r.result === "W" || r.result === "L"));
-    return M.stats(rows);
-  }
-
-  function sniperCardStats(payload, sniperPayload) {
-    const block = sniperPayload
-      || ((payload.tipsters && payload.tipsters.sniper) || {});
-    const rows = (block.results || []).filter((r) => M.valid(r) && (r.result === "W" || r.result === "L"));
+  // Settled W–L / units / ROI for the ProbaLab card (results rows only; unpriced games are not in results).
+  function cardStats(payload) {
+    const rows = ((payload && payload.results) || []).filter((r) => M.valid(r) && (r.result === "W" || r.result === "L"));
     return M.stats(rows);
   }
 
@@ -68,15 +62,12 @@
       + '<span class="tipster-cta">Open props →</span></a>';
   }
 
-  function renderLobby(payload, sniperPayload, plPayload, weatherPayload, gapPayload, nhlPayload) {
-    const john = johnCardStats(payload);
-    const sniper = sniperCardStats(payload, sniperPayload);
-    const probalab = sniperCardStats({}, plPayload || { results: [] });
-    const weather = sniperCardStats({}, weatherPayload || { results: [], open_bets: [] });
-    const gap = sniperCardStats({}, gapPayload || { results: [] });
-    const nhl = sniperCardStats({}, nhlPayload || { results: [] });
-    const gen = payload.generated_at
-      ? new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZoneName: "short" }).format(new Date(payload.generated_at))
+  // 18 Dec 2026: the ProbaLab Members card only, for members and the owner alike.
+  function renderLobby(plPayload) {
+    const probalab = cardStats(plPayload || { results: [] });
+    const genAt = plPayload && plPayload.generated_at;
+    const gen = genAt
+      ? new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZoneName: "short" }).format(new Date(genAt))
       : "—";
     $("lobbyMeta").textContent = "Updated " + gen;
     $("tipsterCards").innerHTML =
@@ -84,43 +75,13 @@
         id: "probalab",
         name: "ProbaLab Members",
         focus: "The ProbaLab System · NBA · NFL · NHL",
-        pitch: "The model's green and Best value picks, taken on price across NBA, NFL & NHL. One system, one record.",
-        footnote: "Every settled pick counts, 1 unit at the price taken, wins and losses both.",
+        pitch: "Qualified ProbaLab picks across NBA, NFL, and NHL, graded at real Australian bookmaker odds.",
+        footnote: "Every settled pick counts, 1 unit at real bookmaker odds, wins and losses both.",
         href: "/members/tips/probalab",
         stats: probalab,
         roi: true,
       })
       + propsCard();
-    if (isOwner) {
-      // Retired from the members site on 13 Dec 2026; pipelines still run, so the owner keeps a private view.
-      const priv = "Private — retired from the members site. Pipeline still runs; only you can see this desk.";
-      $("tipsterCards").innerHTML +=
-        liveCard({ id: "john", name: "John's Tips", focus: "NBA · NFL · NHL", pitch: "Sports betting with laser-focused, data-driven analysis.", footnote: priv, href: "/members/tips/john", stats: john, badge: "Private", badgeClass: "warn" })
-        + liveCard({ id: "sniper", name: "Closing Line Sniper", focus: "", pitch: "Flat 1u head-to-head value backs: 65%+ model chance in NBA, NFL & NHL, with at least a 3-point model edge.", footnote: priv, href: "/members/tips/sniper", stats: sniper, badge: "Private", badgeClass: "warn" })
-        + liveCard({ id: "nfl-weather", name: "NFL Totals", focus: "NFL totals · Unders only · early sample", pitch: "NFL game totals, unders only. Flat 1u.", footnote: priv, href: "/members/tips/nfl-weather", stats: weather, badge: "Private", badgeClass: "warn" })
-        + liveCard({
-          id: "nba-price-gap",
-          name: "NBA Price Gap",
-          focus: "NBA moneylines",
-          pitch: "Doesn't try to pick the winner. It treats Pinnacle as the best read on each team's chance, and flags when an Australian book is still offering a better price, usually on the underdog.",
-          footnote: "Private — members cannot see this desk. Flat 1 unit at the alerted price.",
-          href: "/members/tips/nba-price-gap",
-          stats: gap,
-          badge: "Private",
-          badgeClass: "warn",
-        })
-        + liveCard({
-          id: "nhl-value",
-          name: "NHL Value",
-          focus: "NHL moneylines",
-          pitch: "Doesn't just pick the favourite. It takes ProbaLab NHL v3's win chance for each team, sets a minimum price of 1.06 ÷ chance, and flags when the best Australian book is still at or above that price. At most one side per game.",
-          footnote: "Private — members cannot see this desk. Flat 1 unit.",
-          href: "/members/tips/nhl-value",
-          stats: nhl,
-          badge: "Private",
-          badgeClass: "warn",
-        });
-    }
   }
 
   async function ensureProfile(session) {
@@ -133,55 +94,13 @@
     return true;
   }
 
+  // 18 Dec 2026: everyone (owner included) reads only tips_page_snapshot id=probalab. No other desk rows, no static files.
   async function loadSnapshot() {
-    const { data: row, error } = await sb.from("tips_page_snapshot").select("payload, generated_at").eq("id", "latest").maybeSingle();
+    const { data: row, error } = await sb.from("tips_page_snapshot").select("payload, generated_at").eq("id", "probalab").maybeSingle();
     if (error) throw error;
-    if (!row) throw new Error("No tips snapshot yet");
-    const payload = row.payload || {};
-    if (M.bindJohnDocument) M.bindJohnDocument(payload);
-    if (row.generated_at && !payload.generated_at) payload.generated_at = row.generated_at;
-    let sniperPayload = null;
-    const { data: snRow } = await sb.from("tips_page_snapshot").select("payload").eq("id", "sniper").maybeSingle();
-    if (snRow && snRow.payload && (Array.isArray(snRow.payload.results) || Array.isArray(snRow.payload.open_bets))) {
-      sniperPayload = snRow.payload;
-    }
-    let plPayload = null;
-    const { data: plRow } = await sb.from("tips_page_snapshot").select("payload").eq("id", "probalab").maybeSingle();
-    if (plRow && plRow.payload) plPayload = plRow.payload;
-    let weatherPayload = null, gapPayload = null, nhlPayload = null;
-    // NFL Totals is a member desk (29 Nov 2026): its snapshot row is readable by every active member (RLS).
-    for (const snapId of ["nfl-totals", "nfl-weather"]) {
-      const { data: wxRow } = await sb.from("tips_page_snapshot").select("payload").eq("id", snapId).maybeSingle();
-      if (wxRow && wxRow.payload) { weatherPayload = wxRow.payload; break; }
-    }
-    if (isOwner) {
-      const hiddenFetch = (url) => (window.MembersOwner
-        ? MembersOwner.authFetch(url, { cache: "no-store" }, memberSession)
-        : fetch(url, { cache: "no-store" }));
-      if (!weatherPayload) { // owner-only static file fallback
-        try {
-          const j = await (await hiddenFetch("/data/tipsters/nfl-weather.json")).json();
-          if (j && (Array.isArray(j.open_bets) || Array.isArray(j.results))) weatherPayload = j;
-        } catch (_) {}
-      }
-      const { data: gapRow } = await sb.from("tips_page_snapshot").select("payload").eq("id", "nba-price-gap").maybeSingle();
-      if (gapRow && gapRow.payload) gapPayload = gapRow.payload;
-      if (!gapPayload) {
-        try {
-          const j = await (await hiddenFetch("/data/tipsters/nba-price-gap.json")).json();
-          if (j && (Array.isArray(j.open_bets) || Array.isArray(j.results))) gapPayload = j;
-        } catch (_) {}
-      }
-      const { data: nhlRow } = await sb.from("tips_page_snapshot").select("payload").eq("id", "nhl-value").maybeSingle();
-      if (nhlRow && nhlRow.payload) nhlPayload = nhlRow.payload;
-      if (!nhlPayload) {
-        try {
-          const j = await (await hiddenFetch("/data/tipsters/nhl-value.json")).json();
-          if (j && (Array.isArray(j.open_bets) || Array.isArray(j.results))) nhlPayload = j;
-        } catch (_) {}
-      }
-    }
-    renderLobby(payload, sniperPayload, plPayload, weatherPayload, gapPayload, nhlPayload);
+    const payload = (row && row.payload) || null;
+    if (payload && !payload.generated_at && row.generated_at) payload.generated_at = row.generated_at;
+    renderLobby(payload);
   }
 
   function show(mode) {
@@ -355,7 +274,7 @@
     } catch (err) {
       $("lobbyMsg").textContent = "Could not load the members record: " + (err.message || err);
       // Still show coming-soon + empty live shells so the lobby is usable
-      renderLobby({ results: [], tipsters: { sniper: { results: [] } } });
+      renderLobby(null);
     }
   }
   boot();

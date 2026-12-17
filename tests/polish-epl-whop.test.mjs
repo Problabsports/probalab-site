@@ -23,8 +23,9 @@ for (const k of ["focus", "pitch", "blurb", "countNote", "openNote"]) {
   assert.ok(!EPL.test(String(pl[k] || "")), `ProbaLab tipster ${k} must not mention EPL: ${pl[k]}`);
 }
 assert.equal(pl.focus, "NBA, NFL & NHL");
-assert.match(pl.pitch, /across NBA, NFL & NHL\./);
-assert.match(pl.blurb, /across NBA, NFL & NHL\./);
+// 18 Dec 2026 wording (real bookmaker odds): "across NBA, NFL, and NHL, graded at ..."
+assert.match(pl.pitch, /across NBA, NFL, and NHL, graded at real Australian bookmaker odds\./);
+assert.match(pl.blurb, /across NBA, NFL, and NHL, graded at real Australian bookmaker odds\./);
 assert.ok(!EPL.test(JSON.stringify(M.tipsterMeta("probalab"))), "tipsterMeta(probalab) has no EPL");
 
 // lobby card (members-lobby.js): the liveCard({ id: "probalab", ... }) block
@@ -34,7 +35,7 @@ assert.ok(plCardStart > 0, "ProbaLab lobby card found");
 const plCard = lobby.slice(plCardStart, lobby.indexOf("})", plCardStart));
 assert.ok(!EPL.test(plCard), "ProbaLab lobby card must not mention EPL");
 assert.match(plCard, /focus: "The ProbaLab System · NBA · NFL · NHL",/);
-assert.match(plCard, /across NBA, NFL & NHL\./);
+assert.match(plCard, /across NBA, NFL, and NHL, graded at real Australian bookmaker odds\./);
 
 // public system panel on /members (13 Dec 2026: one members system, no desk list)
 const page = await (await membersGet()).text();

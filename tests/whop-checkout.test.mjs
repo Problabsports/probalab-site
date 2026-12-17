@@ -34,22 +34,17 @@ assert.ok(pub.includes('id="memberPassword"'), "password sign-in unchanged");
 assert.ok(!/US\$24|US\$240|US\$39|data-offer-line|membership-offer|href="\/join"/.test(page), "no Stripe offer on /members");
 assert.match(pub, /<section class="panel" id="probalabSystem">[\s\S]*The ProbaLab System[\s\S]*units and ROI live here/, "single system panel");
 assert.ok((page.match(new RegExp(WHOP.replace(/[.\/]/g, "\\$&"), "g")) || []).length >= 3, "every join CTA points at Whop");
-// lobby: members see one ProbaLab Members card; John's Tips, Sniper and NFL Totals are owner-only private cards
+// lobby: 18 Dec 2026: one ProbaLab Members card for everyone, owner included; no private desk cards
 const lobbySrc = read("members-lobby.js");
-const ownerBlock = lobbySrc.indexOf("if (isOwner) {");
-assert.ok(lobbySrc.indexOf('name: "ProbaLab Members"') > 0 && lobbySrc.indexOf('name: "ProbaLab Members"') < ownerBlock, "ProbaLab Members card for every member");
-for (const id of ["john", "sniper", "nfl-weather"]) assert.ok(lobbySrc.indexOf(`id: "${id}"`) > ownerBlock, `${id} card is owner-only`);
-// lobby + desk copy matches the live pipelines
-assert.match(lobbySrc, /id: "nfl-weather", name: "NFL Totals", focus: "NFL totals · Unders only · early sample"/);
+assert.ok(lobbySrc.indexOf('name: "ProbaLab Members"') > 0, "ProbaLab Members card for every member");
+assert.ok(!lobbySrc.includes("if (isOwner) {"), "no owner-only card block");
+for (const id of ["john", "sniper", "nfl-weather", "nba-price-gap", "nhl-value"]) assert.ok(!lobbySrc.includes(`id: "${id}"`), `${id} card is gone`);
 const modelSrc = read("members-tips-model.js");
 for (const [f, src] of [["members-lobby.js", lobbySrc], ["members-tips-model.js", modelSrc]]) {
-  assert.ok(!/green and super|crosshair|mostly unders/i.test(src), `${f}: no outdated desk wording`);
-  assert.match(src, /Flat 1u head-to-head value backs: 65%\+ model chance in NBA, NFL & NHL, with at least a 3-point model edge\./, `${f}: Sniper described as h2h value backs`);
-  assert.ok(!/55%\+ in EPL/.test(src), `${f}: Sniper copy is NBA/NFL/NHL only`);
-  assert.match(src, /green and Best value picks/, `${f}: ProbaLab uses Best value`);
+  assert.ok(!/green and super|crosshair|mostly unders|Closing Line Sniper|NFL Totals|NBA Price Gap|NHL Value|Pinnacle/i.test(src), `${f}: no retired desk wording`);
+  // 18 Dec 2026: the ProbaLab card and desk are graded at real bookmaker odds (tests/probalab-real-odds.test.mjs)
+  assert.match(src, /Qualified ProbaLab picks across NBA, NFL, and NHL, graded at real Australian bookmaker odds\./, `${f}: ProbaLab real-odds pitch`);
 }
-assert.match(read("functions/_shared/members-tips-desk.js"), /safe === "nfl-weather" \|\| safe === "nfl-totals" \? ' <span class="badge taken">Beta<\/span>'/, "desk header Beta badge");
-assert.match(read("members-tips-app.js"), /tipsterId === "nfl-weather"\) \{[\s\S]{0,120}b\.textContent = "Beta"/, "desk app keeps the Beta badge on re-render");
 
 // lobby: password sign-in unchanged; setup link goes through /api/password-setup; inactive rows are not members
 const lobby = read("members-lobby.js");
