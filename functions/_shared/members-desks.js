@@ -1,13 +1,13 @@
 // Visibility for members desks.
 // 13 Dec 2026: ONE members system. ProbaLab Members (The ProbaLab System, desk id "probalab") is the only member desk.
-// John's Tips, Closing Line Sniper and NFL Totals are retired from the public site: their pipelines keep running on the
-// mini and the owner can still open them, but members and visitors are sent to /members (301, no broken links).
-// Flip a desk from OWNER_ONLY_DESKS to MEMBER_DESKS to show it to members again.
+// 18 Dec 2026: ProbaLab Members is the only desk for everyone, owner included. John's Tips, Closing Line Sniper,
+// NFL Totals, NBA Price Gap and NHL Value are retired from the site: their old URLs 301 to /members and their static
+// JSON files 404. Their Supabase snapshot rows are kept (RLS lets members read only 'probalab').
 export const MEMBER_DESKS = ["probalab"];
-export const RETIRED_DESKS = ["john", "sniper", "nfl-weather"];
-export const OWNER_ONLY_DESKS = ["john", "sniper", "nfl-weather", "nhl-value", "nba-price-gap"];
+export const RETIRED_DESKS = ["john", "sniper", "nfl-weather", "nhl-value", "nba-price-gap"];
+export const OWNER_ONLY_DESKS = [];
 export const OWNER_EMAILS = ["jwcobley@gmail.com"];
-export const HIDDEN_SNAPSHOT_FILES = ["nhl-value.json", "nba-price-gap.json", "nfl-weather.json"];
+export const HIDDEN_SNAPSHOT_FILES = ["nhl-value.json", "nba-price-gap.json", "nfl-weather.json", "sniper.json"];
 export const OWNER_COOKIE = "pl_owner_session";
 
 export function canonicalDeskId(id) {
@@ -15,9 +15,10 @@ export function canonicalDeskId(id) {
   return t === "nfl-totals" ? "nfl-weather" : t;
 }
 
+/** A desk the site knows: the live desk or a retired one (retired ids redirect, they never serve). */
 export function isKnownDesk(id) {
   const t = canonicalDeskId(id);
-  return MEMBER_DESKS.includes(t) || OWNER_ONLY_DESKS.includes(t);
+  return MEMBER_DESKS.includes(t) || RETIRED_DESKS.includes(t) || OWNER_ONLY_DESKS.includes(t);
 }
 
 export function isRetiredDesk(id) {
@@ -46,12 +47,11 @@ export function isOwnerAccount(email, role) {
   return isOwnerEmail(email) || r === "owner" || r === "admin";
 }
 
-export function canViewDesk(id, isOwner) {
-  const t = canonicalDeskId(id);
-  if (isMemberDesk(t)) return true;
-  return !!(isOwner && isOwnerOnlyDesk(t));
+/** Only the ProbaLab desk, for members and the owner alike. */
+export function canViewDesk(id, _isOwner) {
+  return isMemberDesk(id);
 }
 
-export function desksFor(isOwner) {
-  return isOwner ? MEMBER_DESKS.concat(OWNER_ONLY_DESKS) : MEMBER_DESKS.slice();
+export function desksFor(_isOwner) {
+  return MEMBER_DESKS.slice();
 }

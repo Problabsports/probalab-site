@@ -688,7 +688,7 @@
   var HOME_TILES_FREE = [
     ["today", "/today", "Today's games", "Every game, next 24 hours"],
     ["results", "/results", "Results", "Every pick, wins and losses"],
-    ["tipsters", "/members#foundingPass", "Member desks", "4 live desks · $29/mo"],
+    ["tipsters", "/members#foundingPass", "ProbaLab Members", "The ProbaLab System · $29/mo"],
     ["members", "/members", "Sign in", "Already a member"],
   ];
 

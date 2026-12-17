@@ -17,10 +17,10 @@ assert.equal(M.stats([]).units,null);
 console.log('Tips model: 15 assertions passed');
 assert.equal(M.visibleFor('john', {...base, tag:'CL'}), false);
 assert.equal(M.visibleFor('sniper', {...base, tag:'CL'}), true);
-assert.equal(M.tipsterMeta('sniper').name, 'Closing Line Sniper');
-assert.equal(M.tipsterMeta('john').name, "John's Tips");
-assert.equal(M.tipsterMeta('nhl-value').name, 'NHL Value');
-assert.equal(M.tipsterMeta('nhl-value').focus, 'NHL moneylines');
+// 18 Dec 2026: ProbaLab Members is the only desk; any other id falls back to its meta
+assert.deepEqual(Object.keys(M.TIPSTERS), ['probalab']);
+for (const id of ['john', 'sniper', 'nhl-value', 'nba-price-gap', 'nfl-totals', '', undefined]) assert.equal(M.tipsterMeta(id).name, 'ProbaLab Members');
+assert.equal(M.canonicalDeskId(undefined), 'probalab');
 assert.equal(M.visibleFor('nhl-value', {...base, sport:'NHL', tag:'CL'}), true);
 assert.equal(M.visibleFor('john', {...base, tag:'CL'}), false);
 const DAY = 24 * 60 * 60 * 1000;
@@ -50,15 +50,19 @@ assert.match(snap.source, /External NHL Value scanner publishes alerts/);
 console.log('Tips model tipster helpers: ok');
 
 assert.equal(M.canonicalDeskId('nfl-totals'), 'nfl-weather');
-// 13 Dec 2026: one members system. John's Tips, Sniper and NFL Totals are owner-only.
-assert.equal(M.canViewDesk('john', false), false);
-assert.equal(M.canViewDesk('john', true), true);
+// 18 Dec 2026: ProbaLab Members is the only desk for everyone, owner included (= functions/_shared/members-desks.js).
+assert.deepEqual(M.MEMBER_DESKS, ['probalab']);
+assert.deepEqual(M.OWNER_ONLY_DESKS, []);
+assert.deepEqual(M.RETIRED_DESKS, ['john', 'sniper', 'nfl-weather', 'nhl-value', 'nba-price-gap']);
 assert.equal(M.canViewDesk('probalab', false), true);
-assert.equal(M.canViewDesk('nhl-value', false), false);
-assert.equal(M.canViewDesk('nhl-value', true), true);
+assert.equal(M.canViewDesk('probalab', true), true);
+for (const id of ['john', 'sniper', 'nfl-weather', 'nfl-totals', 'nba-price-gap', 'nhl-value']) {
+  assert.equal(M.canViewDesk(id, false), false, id + ' (member)');
+  assert.equal(M.canViewDesk(id, true), false, id + ' (owner)');
+  assert.equal(M.isRetiredDesk(id), true, id + ' is retired');
+}
 assert.equal(M.isOwnerAccount('jwcobley@gmail.com', 'member'), true);
 assert.equal(M.isOwnerAccount('other@example.com', 'member'), false);
 assert.deepEqual(M.desksFor(false), ['probalab']);
-assert.equal(M.canViewDesk('nfl-totals', false), false, 'NFL Totals is retired to owner-only (13 Dec 2026)');
-assert.equal(M.canViewDesk('nba-price-gap', false), false);
+assert.deepEqual(M.desksFor(true), ['probalab']);
 console.log('Tips model visibility helpers: ok');

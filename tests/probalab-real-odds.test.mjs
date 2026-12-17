@@ -48,12 +48,11 @@ assert.ok(!/\$?1\.46\b/.test(sys + card), "no price floor in members copy");
 
 // ---------------------------------------------------------------- B. sports
 assert.equal(sportOptions("probalab"), '<option value="">All</option><option>NBA</option><option>NFL</option><option>NHL</option>');
-assert.match(sportOptions("john"), /<option>EPL<\/option>.*Championship.*Tennis/);
 const plDesk = tipsDeskBody("probalab");
 assert.ok(!/EPL|Championship|Tennis/.test(plDesk.match(/<select id="fSport">[\s\S]*?<\/select>/)[0]), "ProbaLab sport filter: NBA, NFL, NHL only");
-assert.match(tipsDeskBody("john").match(/<select id="fSport">[\s\S]*?<\/select>/)[0], /EPL/, "owner-only desks keep EPL");
+assert.equal(tipsDeskBody("john"), plDesk, "18 Dec 2026: the desk body is always the ProbaLab desk");
 const app = read("members-tips-app.js");
-assert.match(app, /const sports = tipsterId === "probalab" \? \["NBA", "NFL", "NHL"\] : \["NBA", "NFL", "NHL", "EPL", "CHAMP", "TENNIS"\];/);
+assert.match(app, /const sports = \["NBA", "NFL", "NHL"\];/);
 assert.match(app, /const summarySports = new Set\(sports\);/);
 assert.equal((app.match(/const sports =/g) || []).length, 1, "one sports list");
 
@@ -77,23 +76,22 @@ const snap = {
 const rows = M.deskRows("probalab", snap.results, { colours: M.colours, sports: ["NBA", "NFL", "NHL"], allSports: true });
 assert.equal(M.stats(rows).units.toFixed(2), snap.summary.units.toFixed(2), "headline units == payload.summary.units");
 
-// ---------------------------------------------------------------- D. non-owners read only 'probalab'
+// ---------------------------------------------------------------- D. everyone (owner included) reads only 'probalab'
+const OTHER_IDS = ["latest", "sniper", "nfl-totals", "nfl-weather", "nba-price-gap", "nhl-value"];
 const lobbyLoad = lobby.slice(lobby.indexOf("async function loadSnapshot()"), lobby.indexOf("function show(mode)"));
-const memberBranch = lobbyLoad.slice(0, lobbyLoad.indexOf('.eq("id", "latest")'));
-assert.match(memberBranch, /if \(!isOwner\) \{[\s\S]*\.eq\("id", "probalab"\)[\s\S]*return;\s*\}/, "lobby: members read probalab, then stop");
-for (const id of ["latest", "sniper", "nfl-totals", "nfl-weather", "nba-price-gap", "nhl-value"]) {
-  assert.ok(!memberBranch.includes(`"${id}"`), `lobby member branch must not read ${id}`);
-}
+assert.match(lobbyLoad, /\.eq\("id", "probalab"\)/, "lobby reads probalab");
+assert.equal((lobby.match(/from\("tips_page_snapshot"\)/g) || []).length, 1, "lobby: one snapshot read");
+for (const id of OTHER_IDS) assert.ok(!lobby.includes(`"${id}"`), `lobby must not read ${id}`);
+assert.ok(!/\/data\/tipsters\/|hiddenFetch|if \(isOwner\) \{/.test(lobby), "lobby: no owner-only fetches or cards");
+assert.equal((app.match(/from\("tips_page_snapshot"\)/g) || []).length, 1, "desk: one snapshot read (loadIsolatedBlock)");
 const deskLoad = app.slice(app.indexOf("async function loadTips()"), app.indexOf("function setAuthed("));
-const deskMember = deskLoad.slice(deskLoad.indexOf('if (tipsterId === "probalab" && !isOwner)'), deskLoad.indexOf('.eq("id", "latest")'));
-assert.match(deskMember, /loadIsolatedBlock\("probalab"\)[\s\S]*renderAll\(\);\s*return;/, "desk: members read probalab only");
-assert.ok(!/bindJohnDocument|"latest"|"sniper"|nfl-totals|nfl-weather/.test(deskMember), "desk member branch: no John document");
-assert.ok(deskLoad.indexOf('if (tipsterId === "probalab" && !isOwner)') < deskLoad.indexOf('.eq("id", "latest")'), "member branch runs before the latest read");
-assert.match(app, /if \(isOwner && window\.JohnMultis\) window\.JohnMultis\.setUpcoming/);
-assert.match(app, /if \(tipsterId !== "john" \|\| !isOwner \|\| !window\.JohnMultis\) return;/);
-// no price rule or minimum price on the ProbaLab desk
-assert.match(app, /if \(tipsterId === "probalab"\) return r\.result === "open" \|\| r\.result == null \? warnTag\(r\) : "";/);
-assert.match(app, /const noMin = tipsterId === "probalab";/);
+assert.match(deskLoad, /await loadInjuries\(\);\s*tipsterData = await loadIsolatedBlock\("probalab"\);/, "desk: everyone reads probalab only");
+for (const id of OTHER_IDS) assert.ok(!app.includes(`"${id}"`) && !app.includes(`'${id}'`), `desk must not reference ${id}`);
+assert.ok(!/bindJohnDocument|JohnMultis|john_multis|wireJohnMultis|\/data\/tipsters\//.test(app), "desk: no John document, multis or static files");
+assert.match(app, /if \(tipsterId !== "probalab"\) \{ location\.replace\("\/members"\); return; \}/, "desk: any other id goes to /members");
+// no price rule, minimum price or bookmaker names on the ProbaLab desk
+assert.ok(!/QUALIFIES|min_price|UNDER_MIN|rule_flags/.test(app), "no price rule on the desk");
+assert.ok(!/sportsbet|ladbrokes|pointsbet|\bneds\b|bet365|unibet|pinnacle|betfair|bookie|Sniper/i.test(app), "no bookmaker names or retired desk text in the desk app");
 
 // ---------------------------------------------------------------- F. rounding: 64.9% shows 64% (Orange), 65.0% shows 65% (Green)
 assert.equal(LT.chanceText(0.649), "64%");

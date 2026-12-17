@@ -153,27 +153,8 @@
     let total=0;
     return [...daily].sort(([a],[b])=>a.localeCompare(b)).map(([d,p])=>({date:d, units:(total+=p)}));
   }
+  // 18 Dec 2026: ProbaLab Members is the only desk (owner included); the retired desks' meta is gone.
   const TIPSTERS = {
-    john: {
-      id: 'john',
-      name: "John's Tips",
-      shortLabel: 'Tips',
-      focus: '',
-      pitch: 'Sports betting with laser-focused, data-driven analysis.',
-      blurb: 'Sports betting with laser-focused, data-driven analysis.',
-      countNote: '',
-      openNote: 'Tips already placed, awaiting settlement — not tips to make.',
-    },
-    sniper: {
-      id: 'sniper',
-      name: 'Closing Line Sniper',
-      shortLabel: 'Tips',
-      focus: '',
-      pitch: 'Flat 1u head-to-head value backs: 65%+ model chance in NBA, NFL & NHL, with at least a 3-point model edge.',
-      blurb: 'Flat 1u head-to-head value backs: 65%+ model chance in NBA, NFL & NHL, with at least a 3-point model edge. Every sent tip counts, including ones John did not take.',
-      countNote: 'Every Closing Line tip that was sent counts here, including tips John did not take. This is the system’s public record.',
-      openNote: 'Sent Closing Line tips still open (or awaiting tip-off), including tips John did not take.',
-    },
     probalab: {
       id: 'probalab',
       name: 'ProbaLab Members',
@@ -184,36 +165,6 @@
       blurb: 'Qualified ProbaLab picks across NBA, NFL, and NHL, graded at real Australian bookmaker odds.',
       countNote: 'Every settled pick counts, wins and losses both, 1 unit each at real bookmaker odds. Games with no price on file are left out of the units and listed.',
       openNote: 'Green and Best value site picks awaiting tip-off or settlement.',
-    },
-    'nfl-weather': {
-      id: 'nfl-weather',
-      name: 'NFL Totals',
-      shortLabel: 'Tips',
-      focus: 'Unders only · early sample',
-      pitch: 'NFL game totals, flat 1u.',
-      blurb: 'NFL game totals, unders only. A beta desk on an early, small sample. Flat 1 unit.',
-      countNote: 'Every tip is recorded as it is sent — no backfill. Flat 1u.',
-      openNote: 'Tips appear here in the last 4 hours before kickoff. Until then they stay on Upcoming.',
-    },
-    'nba-price-gap': {
-      id: 'nba-price-gap',
-      name: 'NBA Price Gap',
-      shortLabel: 'Price Gap',
-      focus: 'NBA moneylines',
-      pitch: "Doesn't try to pick the winner. It treats Pinnacle as the best read on each team's chance, and flags when an Australian book is still offering a better price, usually on the underdog.",
-      blurb: "NBA moneylines where an Australian book still beats Pinnacle's fair read — usually the underdog. Flat 1 unit.",
-      countNote: 'Flat 1 unit at the alerted price. Favourites (Pinnacle fair chance 50% or higher) are tagged separately from underdogs.',
-      openNote: 'Qualified price-gap alerts. They show here as soon as they qualify.',
-    },
-    'nhl-value': {
-      id: 'nhl-value',
-      name: 'NHL Value',
-      shortLabel: 'NHL Value',
-      focus: 'NHL moneylines',
-      pitch: "Doesn't just pick the favourite. It takes ProbaLab NHL v3's win chance for each team, sets a minimum price of 1.06 ÷ chance, and flags when the best Australian book is still at or above that price. At most one side per game.",
-      blurb: "NHL moneylines at or above ProbaLab's model fair price (minimum 1.06 ÷ chance). At most one side per game. Flat 1 unit.",
-      countNote: 'Flat 1 unit per tip, wins and losses both.',
-      openNote: 'Qualified NHL Value alerts only. Empty until the scanner publishes them.',
     },
   };
   // Upcoming window: games inside the next `windowMs` when any exist, otherwise the next slate of the same length.
@@ -229,15 +180,14 @@
     const first = startOf(future[0]);
     return { games: future.filter((g) => startOf(g) <= first + windowMs), limited: false };
   }
-  // Visibility: members see MEMBER_DESKS only. OWNER_ONLY_DESKS stay on for John.
-  // Move a desk id from OWNER_ONLY_DESKS into MEMBER_DESKS to show it to members again.
-  // 29 Nov 2026: NFL Totals is a member desk (same as functions/_shared/members-desks.js and Supabase RLS).
-  // 13 Dec 2026: one members system (ProbaLab Members). The retired desks stay owner-only (= members-desks.js).
+  // Visibility (same as functions/_shared/members-desks.js and Supabase RLS).
+  // 18 Dec 2026: ProbaLab Members is the only desk for everyone, owner included. The retired desks redirect to /members.
   const MEMBER_DESKS = ['probalab'];
-  const OWNER_ONLY_DESKS = ['john', 'sniper', 'nfl-weather', 'nhl-value', 'nba-price-gap'];
+  const RETIRED_DESKS = ['john', 'sniper', 'nfl-weather', 'nhl-value', 'nba-price-gap'];
+  const OWNER_ONLY_DESKS = [];
   const OWNER_EMAILS = ['jwcobley@gmail.com'];
   function canonicalDeskId(id) {
-    const t = String(id || 'john').toLowerCase();
+    const t = String(id || 'probalab').toLowerCase();
     return t === 'nfl-totals' ? 'nfl-weather' : t;
   }
   function isOwnerOnlyDesk(id) { return OWNER_ONLY_DESKS.includes(canonicalDeskId(id)); }
@@ -247,18 +197,14 @@
     const r = String(role || '').trim().toLowerCase();
     return isOwnerEmail(email) || r === 'owner' || r === 'admin';
   }
-  function canViewDesk(id, isOwner) {
-    const t = canonicalDeskId(id);
-    if (isMemberDesk(t)) return true;
-    return !!(isOwner && isOwnerOnlyDesk(t));
-  }
-  function desksFor(isOwner) {
-    return isOwner ? MEMBER_DESKS.concat(OWNER_ONLY_DESKS) : MEMBER_DESKS.slice();
-  }
+  function isRetiredDesk(id) { return RETIRED_DESKS.includes(canonicalDeskId(id)); }
+  // Only the ProbaLab desk, for members and the owner alike.
+  function canViewDesk(id, _isOwner) { return isMemberDesk(id); }
+  function desksFor(_isOwner) { return MEMBER_DESKS.slice(); }
   function tipsterMeta(id) {
-    return TIPSTERS[canonicalDeskId(id)] || TIPSTERS.john;
+    return TIPSTERS[canonicalDeskId(id)] || TIPSTERS.probalab;
   }
-  const api = {number, colours, colour, displayLight, settled, valid, visible, visibleFor, day, date, pnl, stats, series, bindJohnDocument, tipsterMeta, deskRows, headline, unpricedLine, toCsv, csvFilename, fmtUnits, fmtPct, TIPSTERS, comingWindow, MEMBER_DESKS, OWNER_ONLY_DESKS, OWNER_EMAILS, canonicalDeskId, isOwnerOnlyDesk, isMemberDesk, isOwnerEmail, isOwnerAccount, canViewDesk, desksFor};
+  const api = {number, colours, colour, displayLight, settled, valid, visible, visibleFor, day, date, pnl, stats, series, bindJohnDocument, tipsterMeta, deskRows, headline, unpricedLine, toCsv, csvFilename, fmtUnits, fmtPct, TIPSTERS, comingWindow, MEMBER_DESKS, RETIRED_DESKS, OWNER_ONLY_DESKS, OWNER_EMAILS, canonicalDeskId, isOwnerOnlyDesk, isRetiredDesk, isMemberDesk, isOwnerEmail, isOwnerAccount, canViewDesk, desksFor};
   if (typeof module !== 'undefined' && module.exports) module.exports=api;
   root.TipsModel=api;
 })(typeof window !== 'undefined' ? window : globalThis);

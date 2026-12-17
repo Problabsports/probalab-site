@@ -289,9 +289,10 @@ assert.ok(propsFn.includes('href="/props/nba"') && propsFn.includes('<span class
 assert.ok(propsFn.includes("Every NBA player: points, rebounds, assists and threes, with the line, our predictions. Updated every morning."));
 assert.ok(propsFn.includes("Open props →") && !/W–L|units|stat-grid/i.test(propsFn), "no W-L or units on the props card");
 const lobbyAll = fs.readFileSync(new URL("../members-lobby.js", import.meta.url), "utf8");
-// 13 Dec 2026: one members system: ProbaLab Members, then the (paused) props card, then the owner-only private desks
-const deskOrder = ['id: "probalab"', "+ propsCard()", "if (isOwner) {", 'id: "john"', 'id: "sniper"', 'id: "nfl-weather"', 'name: "NBA Price Gap"'].map((k) => lobbyAll.indexOf(k));
-assert.ok(deskOrder.every((i) => i > 0) && deskOrder.every((v, i) => i === 0 || v > deskOrder[i - 1]), "desk order: ProbaLab Members, props card, then owner-only desks");
+// 18 Dec 2026: ProbaLab Members, then the (paused) props card. No private desks, owner included.
+const deskOrder = ['id: "probalab"', "+ propsCard()"].map((k) => lobbyAll.indexOf(k));
+assert.ok(deskOrder.every((i) => i > 0) && deskOrder[1] > deskOrder[0], "desk order: ProbaLab Members, then the props card");
+assert.ok(!/id: "(john|sniper|nfl-weather|nba-price-gap|nhl-value)"/.test(lobbyAll), "no retired desk cards");
 
 // members-lobby next= guard: same-site paths only
 const lobbySrc = fs.readFileSync(new URL("../members-lobby.js", import.meta.url), "utf8");
