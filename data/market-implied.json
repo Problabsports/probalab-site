@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-18T01:55:03Z",
+  "generated_utc": "2026-12-18T02:55:03Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -36,8 +36,8 @@
       "away_name": "Atlanta Hawks",
       "home_name": "Denver Nuggets",
       "start_utc": "2026-12-18T02:10:00Z",
-      "market_home": 0.601,
-      "market_away": 0.399
+      "market_home": 0.5985,
+      "market_away": 0.4015
     },
     {
       "sport": "nba",
@@ -179,8 +179,8 @@
       "away_name": "San Francisco 49ers",
       "home_name": "Los Angeles Chargers",
       "start_utc": "2026-12-18T01:16:15Z",
-      "market_home": 0.1192,
-      "market_away": 0.8808
+      "market_home": 0.0491,
+      "market_away": 0.9509
     },
     {
       "sport": "nfl",
@@ -190,8 +190,8 @@
       "away_name": "Seattle Seahawks",
       "home_name": "Philadelphia Eagles",
       "start_utc": "2026-12-19T22:00:00Z",
-      "market_home": 0.1741,
-      "market_away": 0.8259
+      "market_home": 0.1916,
+      "market_away": 0.8084
     },
     {
       "sport": "nfl",
