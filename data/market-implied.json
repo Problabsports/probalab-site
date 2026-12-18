@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-18T21:55:03Z",
+  "generated_utc": "2026-12-18T22:55:04Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -146,8 +146,8 @@
       "away_name": "Seattle Seahawks",
       "home_name": "Philadelphia Eagles",
       "start_utc": "2026-12-19T22:00:00Z",
-      "market_home": 0.1818,
-      "market_away": 0.8182
+      "market_home": 0.1813,
+      "market_away": 0.8187
     },
     {
       "sport": "nfl",
@@ -179,8 +179,8 @@
       "away_name": "Baltimore Ravens",
       "home_name": "Pittsburgh Steelers",
       "start_utc": "2026-12-20T18:00:00Z",
-      "market_home": 0.5682,
-      "market_away": 0.4318
+      "market_home": 0.5707,
+      "market_away": 0.4293
     },
     {
       "sport": "nfl",
@@ -212,8 +212,8 @@
       "away_name": "Miami Dolphins",
       "home_name": "Green Bay Packers",
       "start_utc": "2026-12-20T18:00:00Z",
-      "market_home": 0.8667,
-      "market_away": 0.1333
+      "market_home": 0.8679,
+      "market_away": 0.1321
     },
     {
       "sport": "nfl",
@@ -278,8 +278,8 @@
       "away_name": "Denver Broncos",
       "home_name": "Las Vegas Raiders",
       "start_utc": "2026-12-20T21:25:00Z",
-      "market_home": 0.2725,
-      "market_away": 0.7275
+      "market_home": 0.2742,
+      "market_away": 0.7258
     },
     {
       "sport": "nfl",
@@ -322,8 +322,19 @@
       "away_name": "Green Bay Packers",
       "home_name": "Chicago Bears",
       "start_utc": "2026-12-25T18:00:00Z",
-      "market_home": 0.6711,
-      "market_away": 0.3289
+      "market_home": 0.6695,
+      "market_away": 0.3305
+    },
+    {
+      "sport": "nfl",
+      "game_id": "126f27c71e8130ef87de0d137e833d9b",
+      "away": "BUF",
+      "home": "DEN",
+      "away_name": "Buffalo Bills",
+      "home_name": "Denver Broncos",
+      "start_utc": "2026-12-25T21:30:00Z",
+      "market_home": 0.4214,
+      "market_away": 0.5786
     },
     {
       "sport": "epl",
