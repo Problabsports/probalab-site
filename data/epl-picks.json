@@ -1550,5 +1550,53 @@
     "home_score": null,
     "away_score": null,
     "result": null
+  },
+  {
+    "game_id": "401878736",
+    "round": 17,
+    "start_utc": "2026-12-27T14:00:00Z",
+    "home": "Coventry City",
+    "away": "Chelsea",
+    "p_home": 0.227,
+    "p_draw": 0.203,
+    "p_away": 0.57,
+    "pick": "away",
+    "light": "ORANGE",
+    "status": "pre",
+    "home_score": null,
+    "away_score": null,
+    "result": null
+  },
+  {
+    "game_id": "401879195",
+    "round": 17,
+    "start_utc": "2026-12-27T16:30:00Z",
+    "home": "Manchester United",
+    "away": "Nottingham Forest",
+    "p_home": 0.43,
+    "p_draw": 0.242,
+    "p_away": 0.328,
+    "pick": "home",
+    "light": "RED",
+    "status": "pre",
+    "home_score": null,
+    "away_score": null,
+    "result": null
+  },
+  {
+    "game_id": "401878735",
+    "round": 17,
+    "start_utc": "2026-12-27T19:00:00Z",
+    "home": "Crystal Palace",
+    "away": "Arsenal",
+    "p_home": 0.13,
+    "p_draw": 0.193,
+    "p_away": 0.677,
+    "pick": "away",
+    "light": "GREEN",
+    "status": "pre",
+    "home_score": null,
+    "away_score": null,
+    "result": null
   }
 ]
