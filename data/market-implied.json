@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-20T01:55:04Z",
+  "generated_utc": "2026-12-20T02:55:04Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -47,8 +47,8 @@
       "away_name": "Los Angeles Lakers",
       "home_name": "Denver Nuggets",
       "start_utc": "2026-12-20T02:10:00Z",
-      "market_home": 0.6948,
-      "market_away": 0.3052
+      "market_home": 0.6829,
+      "market_away": 0.3171
     },
     {
       "sport": "nfl",
@@ -58,8 +58,8 @@
       "away_name": "Chicago Bears",
       "home_name": "Buffalo Bills",
       "start_utc": "2026-12-20T01:20:31Z",
-      "market_home": 0.4373,
-      "market_away": 0.5627
+      "market_home": 0.4793,
+      "market_away": 0.5207
     },
     {
       "sport": "nfl",
@@ -91,8 +91,8 @@
       "away_name": "Cincinnati Bengals",
       "home_name": "Carolina Panthers",
       "start_utc": "2026-12-20T18:00:00Z",
-      "market_home": 0.3786,
-      "market_away": 0.6214
+      "market_home": 0.3854,
+      "market_away": 0.6146
     },
     {
       "sport": "nfl",
@@ -102,8 +102,8 @@
       "away_name": "Cleveland Browns",
       "home_name": "New York Giants",
       "start_utc": "2026-12-20T18:00:00Z",
-      "market_home": 0.5885,
-      "market_away": 0.4115
+      "market_home": 0.5779,
+      "market_away": 0.4221
     },
     {
       "sport": "nfl",
@@ -135,8 +135,8 @@
       "away_name": "Indianapolis Colts",
       "home_name": "Tennessee Titans",
       "start_utc": "2026-12-20T18:00:00Z",
-      "market_home": 0.509,
-      "market_away": 0.491
+      "market_home": 0.4974,
+      "market_away": 0.5026
     },
     {
       "sport": "nfl",
@@ -168,8 +168,8 @@
       "away_name": "Dallas Cowboys",
       "home_name": "Los Angeles Rams",
       "start_utc": "2026-12-20T21:25:00Z",
-      "market_home": 0.6422,
-      "market_away": 0.3578
+      "market_home": 0.643,
+      "market_away": 0.357
     },
     {
       "sport": "nfl",
