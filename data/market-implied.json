@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-21T11:55:05Z",
+  "generated_utc": "2026-12-21T12:55:04Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -179,8 +179,8 @@
       "away_name": "Cincinnati Bengals",
       "home_name": "Indianapolis Colts",
       "start_utc": "2026-12-26T21:30:00Z",
-      "market_home": 0.2554,
-      "market_away": 0.7446
+      "market_home": 0.2539,
+      "market_away": 0.7461
     },
     {
       "sport": "nfl",
@@ -190,8 +190,8 @@
       "away_name": "Washington Commanders",
       "home_name": "Minnesota Vikings",
       "start_utc": "2026-12-27T01:00:00Z",
-      "market_home": 0.7106,
-      "market_away": 0.2894
+      "market_home": 0.7126,
+      "market_away": 0.2874
     },
     {
       "sport": "nfl",
@@ -234,8 +234,8 @@
       "away_name": "Carolina Panthers",
       "home_name": "Pittsburgh Steelers",
       "start_utc": "2026-12-27T18:00:00Z",
-      "market_home": 0.4641,
-      "market_away": 0.5359
+      "market_home": 0.4629,
+      "market_away": 0.5371
     },
     {
       "sport": "nfl",
@@ -267,8 +267,8 @@
       "away_name": "New England Patriots",
       "home_name": "New York Jets",
       "start_utc": "2026-12-27T18:00:00Z",
-      "market_home": 0.5958,
-      "market_away": 0.4042
+      "market_home": 0.5951,
+      "market_away": 0.4049
     },
     {
       "sport": "nfl",
@@ -278,8 +278,8 @@
       "away_name": "San Francisco 49ers",
       "home_name": "Kansas City Chiefs",
       "start_utc": "2026-12-27T21:25:00Z",
-      "market_home": 0.43,
-      "market_away": 0.57
+      "market_home": 0.4414,
+      "market_away": 0.5586
     },
     {
       "sport": "nfl",
