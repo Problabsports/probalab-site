@@ -1598,5 +1598,53 @@
     "home_score": null,
     "away_score": null,
     "result": null
+  },
+  {
+    "game_id": "401879186",
+    "round": 18,
+    "start_utc": "2026-12-29T19:30:00Z",
+    "home": "Tottenham Hotspur",
+    "away": "Brighton & Hove Albion",
+    "p_home": 0.306,
+    "p_draw": 0.277,
+    "p_away": 0.417,
+    "pick": "away",
+    "light": "RED",
+    "status": "pre",
+    "home_score": null,
+    "away_score": null,
+    "result": null
+  },
+  {
+    "game_id": "401879190",
+    "round": 18,
+    "start_utc": "2026-12-29T19:30:00Z",
+    "home": "Hull City",
+    "away": "Leeds United",
+    "p_home": 0.328,
+    "p_draw": 0.277,
+    "p_away": 0.395,
+    "pick": "away",
+    "light": "RED",
+    "status": "pre",
+    "home_score": null,
+    "away_score": null,
+    "result": null
+  },
+  {
+    "game_id": "401879192",
+    "round": 18,
+    "start_utc": "2026-12-29T20:15:00Z",
+    "home": "Everton",
+    "away": "Manchester City",
+    "p_home": 0.255,
+    "p_draw": 0.241,
+    "p_away": 0.504,
+    "pick": "away",
+    "light": "ORANGE",
+    "status": "pre",
+    "home_score": null,
+    "away_score": null,
+    "result": null
   }
 ]
