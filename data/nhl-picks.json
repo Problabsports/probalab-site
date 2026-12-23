@@ -7243,5 +7243,50 @@
     "home_score": null,
     "away_score": null,
     "result": null
+  },
+  {
+    "id": "2026020637",
+    "date": "2026-12-30T21:00:00Z",
+    "home": "NYI",
+    "away": "WSH",
+    "home_pct": 42.73,
+    "away_pct": 57.27,
+    "pick": "away",
+    "pick_pct": 57.27,
+    "created_at": "2026-12-23T00:53:04Z",
+    "status": "pre",
+    "home_score": null,
+    "away_score": null,
+    "result": null
+  },
+  {
+    "id": "2026020638",
+    "date": "2026-12-31T00:00:00Z",
+    "home": "FLA",
+    "away": "BUF",
+    "home_pct": 50.9,
+    "away_pct": 49.1,
+    "pick": "home",
+    "pick_pct": 50.9,
+    "created_at": "2026-12-23T00:53:04Z",
+    "status": "pre",
+    "home_score": null,
+    "away_score": null,
+    "result": null
+  },
+  {
+    "id": "2026020639",
+    "date": "2026-12-31T00:30:00Z",
+    "home": "BOS",
+    "away": "EDM",
+    "home_pct": 41.85,
+    "away_pct": 58.15,
+    "pick": "away",
+    "pick_pct": 58.15,
+    "created_at": "2026-12-23T00:53:04Z",
+    "status": "pre",
+    "home_score": null,
+    "away_score": null,
+    "result": null
   }
 ]
