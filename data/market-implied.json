@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-22T23:55:03Z",
+  "generated_utc": "2026-12-23T00:55:03Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -69,8 +69,8 @@
       "away_name": "Toronto Raptors",
       "home_name": "Washington Wizards",
       "start_utc": "2026-12-23T00:10:00Z",
-      "market_home": 0.5077,
-      "market_away": 0.4923
+      "market_home": 0.4707,
+      "market_away": 0.5293
     },
     {
       "sport": "nba",
