@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T15:55:03Z",
+  "generated_utc": "2026-12-23T16:55:03Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -14,8 +14,8 @@
       "away_name": "San Antonio Spurs",
       "home_name": "New York Knicks",
       "start_utc": "2026-12-25T17:00:00Z",
-      "market_home": 0.4096,
-      "market_away": 0.5904
+      "market_home": 0.405,
+      "market_away": 0.595
     },
     {
       "sport": "nba",
@@ -47,8 +47,8 @@
       "away_name": "Oklahoma City Thunder",
       "home_name": "Minnesota Timberwolves",
       "start_utc": "2026-12-26T01:00:00Z",
-      "market_home": 0.5928,
-      "market_away": 0.4072
+      "market_home": 0.5989,
+      "market_away": 0.4011
     },
     {
       "sport": "nba",
@@ -69,8 +69,8 @@
       "away_name": "Charlotte Hornets",
       "home_name": "Orlando Magic",
       "start_utc": "2026-12-24T00:10:00Z",
-      "market_home": 0.5815,
-      "market_away": 0.4185
+      "market_home": 0.5951,
+      "market_away": 0.4049
     },
     {
       "sport": "nba",
@@ -80,8 +80,8 @@
       "away_name": "Portland Trail Blazers",
       "home_name": "Boston Celtics",
       "start_utc": "2026-12-24T00:40:00Z",
-      "market_home": 0.7671,
-      "market_away": 0.2329
+      "market_home": 0.7946,
+      "market_away": 0.2054
     },
     {
       "sport": "nba",
@@ -91,8 +91,8 @@
       "away_name": "San Antonio Spurs",
       "home_name": "Brooklyn Nets",
       "start_utc": "2026-12-24T00:40:00Z",
-      "market_home": 0.2034,
-      "market_away": 0.7966
+      "market_home": 0.2003,
+      "market_away": 0.7997
     },
     {
       "sport": "nba",
@@ -102,8 +102,8 @@
       "away_name": "Chicago Bulls",
       "home_name": "Miami Heat",
       "start_utc": "2026-12-24T00:40:00Z",
-      "market_home": 0.7431,
-      "market_away": 0.2569
+      "market_home": 0.7461,
+      "market_away": 0.2539
     },
     {
       "sport": "nba",
@@ -113,8 +113,8 @@
       "away_name": "Houston Rockets",
       "home_name": "Philadelphia 76ers",
       "start_utc": "2026-12-24T00:40:00Z",
-      "market_home": 0.3184,
-      "market_away": 0.6816
+      "market_home": 0.3426,
+      "market_away": 0.6574
     },
     {
       "sport": "nba",
@@ -124,8 +124,8 @@
       "away_name": "Utah Jazz",
       "home_name": "New York Knicks",
       "start_utc": "2026-12-24T00:40:00Z",
-      "market_home": 0.714,
-      "market_away": 0.286
+      "market_home": 0.6896,
+      "market_away": 0.3104
     },
     {
       "sport": "nba",
@@ -135,8 +135,8 @@
       "away_name": "Minnesota Timberwolves",
       "home_name": "Milwaukee Bucks",
       "start_utc": "2026-12-24T01:10:00Z",
-      "market_home": 0.215,
-      "market_away": 0.785
+      "market_home": 0.2202,
+      "market_away": 0.7798
     },
     {
       "sport": "nba",
@@ -146,8 +146,8 @@
       "away_name": "Indiana Pacers",
       "home_name": "Phoenix Suns",
       "start_utc": "2026-12-24T02:10:00Z",
-      "market_home": 0.5595,
-      "market_away": 0.4405
+      "market_home": 0.5581,
+      "market_away": 0.4419
     },
     {
       "sport": "nba",
@@ -157,8 +157,8 @@
       "away_name": "Denver Nuggets",
       "home_name": "Los Angeles Lakers",
       "start_utc": "2026-12-24T03:10:00Z",
-      "market_home": 0.6289,
-      "market_away": 0.3711
+      "market_home": 0.602,
+      "market_away": 0.398
     },
     {
       "sport": "nba",
@@ -168,8 +168,8 @@
       "away_name": "Detroit Pistons",
       "home_name": "Atlanta Hawks",
       "start_utc": "2026-12-24T00:10:00Z",
-      "market_home": 0.5308,
-      "market_away": 0.4692
+      "market_home": 0.5584,
+      "market_away": 0.4416
     },
     {
       "sport": "nba",
@@ -179,8 +179,8 @@
       "away_name": "Cleveland Cavaliers",
       "home_name": "Washington Wizards",
       "start_utc": "2026-12-24T00:10:00Z",
-      "market_home": 0.2786,
-      "market_away": 0.7214
+      "market_home": 0.2909,
+      "market_away": 0.7091
     },
     {
       "sport": "nba",
@@ -190,8 +190,8 @@
       "away_name": "Toronto Raptors",
       "home_name": "Memphis Grizzlies",
       "start_utc": "2026-12-24T01:10:00Z",
-      "market_home": 0.7,
-      "market_away": 0.3
+      "market_home": 0.6991,
+      "market_away": 0.3009
     },
     {
       "sport": "nba",
@@ -201,8 +201,8 @@
       "away_name": "Oklahoma City Thunder",
       "home_name": "New Orleans Pelicans",
       "start_utc": "2026-12-24T01:10:00Z",
-      "market_home": 0.5167,
-      "market_away": 0.4833
+      "market_home": 0.509,
+      "market_away": 0.491
     },
     {
       "sport": "nba",
@@ -212,8 +212,8 @@
       "away_name": "Dallas Mavericks",
       "home_name": "Sacramento Kings",
       "start_utc": "2026-12-24T03:10:00Z",
-      "market_home": 0.3356,
-      "market_away": 0.6644
+      "market_home": 0.2807,
+      "market_away": 0.7193
     },
     {
       "sport": "nba",
@@ -223,8 +223,8 @@
       "away_name": "Golden State Warriors",
       "home_name": "Los Angeles Clippers",
       "start_utc": "2026-12-24T03:40:00Z",
-      "market_home": 0.3619,
-      "market_away": 0.6381
+      "market_home": 0.3922,
+      "market_away": 0.6078
     },
     {
       "sport": "nfl",
@@ -245,8 +245,8 @@
       "away_name": "Green Bay Packers",
       "home_name": "Chicago Bears",
       "start_utc": "2026-12-25T18:00:00Z",
-      "market_home": 0.6256,
-      "market_away": 0.3744
+      "market_home": 0.6265,
+      "market_away": 0.3735
     },
     {
       "sport": "nfl",
@@ -256,8 +256,8 @@
       "away_name": "Buffalo Bills",
       "home_name": "Denver Broncos",
       "start_utc": "2026-12-25T21:30:00Z",
-      "market_home": 0.3863,
-      "market_away": 0.6137
+      "market_home": 0.3854,
+      "market_away": 0.6146
     },
     {
       "sport": "nfl",
@@ -267,8 +267,8 @@
       "away_name": "Los Angeles Rams",
       "home_name": "Seattle Seahawks",
       "start_utc": "2026-12-26T01:15:00Z",
-      "market_home": 0.6331,
-      "market_away": 0.3669
+      "market_home": 0.6307,
+      "market_away": 0.3693
     },
     {
       "sport": "nfl",
@@ -278,8 +278,8 @@
       "away_name": "Cincinnati Bengals",
       "home_name": "Indianapolis Colts",
       "start_utc": "2026-12-26T21:30:00Z",
-      "market_home": 0.262,
-      "market_away": 0.738
+      "market_home": 0.2631,
+      "market_away": 0.7369
     },
     {
       "sport": "nfl",
@@ -300,8 +300,8 @@
       "away_name": "Arizona Cardinals",
       "home_name": "New Orleans Saints",
       "start_utc": "2026-12-27T18:00:00Z",
-      "market_home": 0.7088,
-      "market_away": 0.2912
+      "market_home": 0.706,
+      "market_away": 0.294
     },
     {
       "sport": "nfl",
@@ -311,8 +311,8 @@
       "away_name": "Tampa Bay Buccaneers",
       "home_name": "Atlanta Falcons",
       "start_utc": "2026-12-27T18:00:00Z",
-      "market_home": 0.4125,
-      "market_away": 0.5875
+      "market_home": 0.4185,
+      "market_away": 0.5815
     },
     {
       "sport": "nfl",
@@ -322,8 +322,8 @@
       "away_name": "Cleveland Browns",
       "home_name": "Baltimore Ravens",
       "start_utc": "2026-12-27T18:00:00Z",
-      "market_home": 0.5789,
-      "market_away": 0.4211
+      "market_home": 0.584,
+      "market_away": 0.416
     },
     {
       "sport": "nfl",
@@ -388,8 +388,8 @@
       "away_name": "Jacksonville Jaguars",
       "home_name": "Dallas Cowboys",
       "start_utc": "2026-12-28T01:20:00Z",
-      "market_home": 0.3538,
-      "market_away": 0.6462
+      "market_home": 0.3546,
+      "market_away": 0.6454
     },
     {
       "sport": "nfl",
@@ -399,8 +399,8 @@
       "away_name": "New York Giants",
       "home_name": "Detroit Lions",
       "start_utc": "2026-12-29T01:15:00Z",
-      "market_home": 0.6896,
-      "market_away": 0.3104
+      "market_home": 0.6958,
+      "market_away": 0.3042
     },
     {
       "sport": "epl",
