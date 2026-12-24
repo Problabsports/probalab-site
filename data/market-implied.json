@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24T18:55:04Z",
+  "generated_utc": "2026-12-24T19:55:04Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -223,8 +223,8 @@
       "away_name": "Jacksonville Jaguars",
       "home_name": "Dallas Cowboys",
       "start_utc": "2026-12-28T01:20:00Z",
-      "market_home": 0.3587,
-      "market_away": 0.6413
+      "market_home": 0.3538,
+      "market_away": 0.6462
     },
     {
       "sport": "nfl",
