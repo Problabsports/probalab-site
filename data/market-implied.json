@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24T02:55:04Z",
+  "generated_utc": "2026-12-24T03:55:03Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -157,8 +157,8 @@
       "away_name": "Dallas Mavericks",
       "home_name": "Sacramento Kings",
       "start_utc": "2026-12-24T03:10:00Z",
-      "market_home": 0.2909,
-      "market_away": 0.7091
+      "market_home": 0.2869,
+      "market_away": 0.7131
     },
     {
       "sport": "nba",
@@ -168,8 +168,8 @@
       "away_name": "Golden State Warriors",
       "home_name": "Los Angeles Clippers",
       "start_utc": "2026-12-24T03:40:00Z",
-      "market_home": 0.3966,
-      "market_away": 0.6034
+      "market_home": 0.3497,
+      "market_away": 0.6503
     },
     {
       "sport": "nfl",
@@ -179,8 +179,8 @@
       "away_name": "Houston Texans",
       "home_name": "Philadelphia Eagles",
       "start_utc": "2026-12-25T01:15:00Z",
-      "market_home": 0.2534,
-      "market_away": 0.7466
+      "market_home": 0.2569,
+      "market_away": 0.7431
     },
     {
       "sport": "nfl",
