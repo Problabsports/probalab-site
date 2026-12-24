@@ -1758,5 +1758,21 @@
     "home_score": null,
     "away_score": null,
     "result": null
+  },
+  {
+    "game_id": "401879182",
+    "round": 19,
+    "start_utc": "2027-01-01T20:00:00Z",
+    "home": "Leeds United",
+    "away": "Everton",
+    "p_home": 0.483,
+    "p_draw": 0.263,
+    "p_away": 0.254,
+    "pick": "home",
+    "light": "RED",
+    "status": "pre",
+    "home_score": null,
+    "away_score": null,
+    "result": null
   }
 ]
