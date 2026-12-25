@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-25T18:55:09Z",
+  "generated_utc": "2026-12-25T19:55:03Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -25,8 +25,8 @@
       "away_name": "Miami Heat",
       "home_name": "Boston Celtics",
       "start_utc": "2026-12-25T19:30:00Z",
-      "market_home": 0.6697,
-      "market_away": 0.3303
+      "market_home": 0.6644,
+      "market_away": 0.3356
     },
     {
       "sport": "nba",
@@ -69,8 +69,8 @@
       "away_name": "Green Bay Packers",
       "home_name": "Chicago Bears",
       "start_utc": "2026-12-25T18:03:23Z",
-      "market_home": 0.7128,
-      "market_away": 0.2872
+      "market_home": 0.5,
+      "market_away": 0.5
     },
     {
       "sport": "nfl",
@@ -80,8 +80,8 @@
       "away_name": "Buffalo Bills",
       "home_name": "Denver Broncos",
       "start_utc": "2026-12-25T21:30:00Z",
-      "market_home": 0.3956,
-      "market_away": 0.6044
+      "market_home": 0.3946,
+      "market_away": 0.6054
     },
     {
       "sport": "nfl",
@@ -91,8 +91,8 @@
       "away_name": "Los Angeles Rams",
       "home_name": "Seattle Seahawks",
       "start_utc": "2026-12-26T01:15:00Z",
-      "market_home": 0.6357,
-      "market_away": 0.3643
+      "market_home": 0.6366,
+      "market_away": 0.3634
     },
     {
       "sport": "nfl",
@@ -190,8 +190,8 @@
       "away_name": "New England Patriots",
       "home_name": "New York Jets",
       "start_utc": "2026-12-27T18:00:00Z",
-      "market_home": 0.5945,
-      "market_away": 0.4055
+      "market_home": 0.592,
+      "market_away": 0.408
     },
     {
       "sport": "nfl",
@@ -234,8 +234,8 @@
       "away_name": "Baltimore Ravens",
       "home_name": "Cincinnati Bengals",
       "start_utc": "2027-01-01T01:15:00Z",
-      "market_home": 0.7276,
-      "market_away": 0.2724
+      "market_home": 0.7262,
+      "market_away": 0.2738
     },
     {
       "sport": "epl",
