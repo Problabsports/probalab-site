@@ -1886,5 +1886,37 @@
     "home_score": null,
     "away_score": null,
     "result": null
+  },
+  {
+    "game_id": "401879183",
+    "round": 19,
+    "start_utc": "2027-01-03T14:00:00Z",
+    "home": "Chelsea",
+    "away": "Newcastle United",
+    "p_home": 0.451,
+    "p_draw": 0.227,
+    "p_away": 0.321,
+    "pick": "home",
+    "light": "RED",
+    "status": "pre",
+    "home_score": null,
+    "away_score": null,
+    "result": null
+  },
+  {
+    "game_id": "401879180",
+    "round": 19,
+    "start_utc": "2027-01-03T16:30:00Z",
+    "home": "Manchester City",
+    "away": "Tottenham Hotspur",
+    "p_home": 0.578,
+    "p_draw": 0.227,
+    "p_away": 0.195,
+    "pick": "home",
+    "light": "ORANGE",
+    "status": "pre",
+    "home_score": null,
+    "away_score": null,
+    "result": null
   }
 ]
