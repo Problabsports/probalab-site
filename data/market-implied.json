@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-27T15:55:03Z",
+  "generated_utc": "2026-12-27T16:55:03Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -146,8 +146,8 @@
       "away_name": "Arizona Cardinals",
       "home_name": "New Orleans Saints",
       "start_utc": "2026-12-27T18:00:00Z",
-      "market_home": 0.7451,
-      "market_away": 0.2549
+      "market_home": 0.7519,
+      "market_away": 0.2481
     },
     {
       "sport": "nfl",
@@ -168,8 +168,8 @@
       "away_name": "Cleveland Browns",
       "home_name": "Baltimore Ravens",
       "start_utc": "2026-12-27T18:00:00Z",
-      "market_home": 0.602,
-      "market_away": 0.398
+      "market_home": 0.5951,
+      "market_away": 0.4049
     },
     {
       "sport": "nfl",
@@ -179,8 +179,8 @@
       "away_name": "Carolina Panthers",
       "home_name": "Pittsburgh Steelers",
       "start_utc": "2026-12-27T18:00:00Z",
-      "market_home": 0.3835,
-      "market_away": 0.6165
+      "market_home": 0.3792,
+      "market_away": 0.6208
     },
     {
       "sport": "nfl",
@@ -190,8 +190,8 @@
       "away_name": "Tennessee Titans",
       "home_name": "Las Vegas Raiders",
       "start_utc": "2026-12-27T21:05:00Z",
-      "market_home": 0.5916,
-      "market_away": 0.4084
+      "market_home": 0.5871,
+      "market_away": 0.4129
     },
     {
       "sport": "nfl",
@@ -212,8 +212,8 @@
       "away_name": "New England Patriots",
       "home_name": "New York Jets",
       "start_utc": "2026-12-27T18:00:00Z",
-      "market_home": 0.5581,
-      "market_away": 0.4419
+      "market_home": 0.5606,
+      "market_away": 0.4394
     },
     {
       "sport": "nfl",
@@ -223,8 +223,8 @@
       "away_name": "San Francisco 49ers",
       "home_name": "Kansas City Chiefs",
       "start_utc": "2026-12-27T21:25:00Z",
-      "market_home": 0.4165,
-      "market_away": 0.5835
+      "market_home": 0.4225,
+      "market_away": 0.5775
     },
     {
       "sport": "nfl",
@@ -267,8 +267,8 @@
       "away_name": "Washington Commanders",
       "home_name": "Jacksonville Jaguars",
       "start_utc": "2027-01-02T21:30:00Z",
-      "market_home": 0.7736,
-      "market_away": 0.2264
+      "market_home": 0.7717,
+      "market_away": 0.2283
     },
     {
       "sport": "nfl",
