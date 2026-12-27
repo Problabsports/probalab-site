@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-26T23:55:05Z",
+  "generated_utc": "2026-12-27T00:55:04Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -85,25 +85,14 @@
     },
     {
       "sport": "nfl",
-      "game_id": "ca8982dccb6c3ae01525800317287f02",
-      "away": "CIN",
-      "home": "IND",
-      "away_name": "Cincinnati Bengals",
-      "home_name": "Indianapolis Colts",
-      "start_utc": "2026-12-26T21:32:44Z",
-      "market_home": 0.1014,
-      "market_away": 0.8986
-    },
-    {
-      "sport": "nfl",
       "game_id": "cf5cefa5556bcd0156bd394171ef6c8e",
       "away": "WSH",
       "home": "MIN",
       "away_name": "Washington Commanders",
       "home_name": "Minnesota Vikings",
-      "start_utc": "2026-12-27T01:00:00Z",
-      "market_home": 0.736,
-      "market_away": 0.264
+      "start_utc": "2026-12-27T01:05:00Z",
+      "market_home": 0.7456,
+      "market_away": 0.2544
     },
     {
       "sport": "nfl",
@@ -135,8 +124,8 @@
       "away_name": "Cleveland Browns",
       "home_name": "Baltimore Ravens",
       "start_utc": "2026-12-27T18:00:00Z",
-      "market_home": 0.6,
-      "market_away": 0.4
+      "market_home": 0.599,
+      "market_away": 0.401
     },
     {
       "sport": "nfl",
