@@ -7738,5 +7738,35 @@
     "home_score": null,
     "away_score": null,
     "result": null
+  },
+  {
+    "id": "2026020670",
+    "date": "2027-01-03T23:00:00Z",
+    "home": "NYR",
+    "away": "CBJ",
+    "home_pct": 58.27,
+    "away_pct": 41.73,
+    "pick": "home",
+    "pick_pct": 58.27,
+    "created_at": "2026-12-27T00:53:02Z",
+    "status": "pre",
+    "home_score": null,
+    "away_score": null,
+    "result": null
+  },
+  {
+    "id": "2026020671",
+    "date": "2027-01-04T00:00:00Z",
+    "home": "STL",
+    "away": "CGY",
+    "home_pct": 62.42,
+    "away_pct": 37.58,
+    "pick": "home",
+    "pick_pct": 62.42,
+    "created_at": "2026-12-27T00:53:02Z",
+    "status": "pre",
+    "home_score": null,
+    "away_score": null,
+    "result": null
   }
 ]
