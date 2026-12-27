@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-27T05:55:04Z",
+  "generated_utc": "2026-12-27T06:55:04Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -190,8 +190,8 @@
       "away_name": "Carolina Panthers",
       "home_name": "Pittsburgh Steelers",
       "start_utc": "2026-12-27T18:00:00Z",
-      "market_home": 0.4104,
-      "market_away": 0.5896
+      "market_home": 0.409,
+      "market_away": 0.591
     },
     {
       "sport": "nfl",
@@ -245,8 +245,8 @@
       "away_name": "Jacksonville Jaguars",
       "home_name": "Dallas Cowboys",
       "start_utc": "2026-12-28T01:20:00Z",
-      "market_home": 0.3702,
-      "market_away": 0.6298
+      "market_home": 0.3693,
+      "market_away": 0.6307
     },
     {
       "sport": "nfl",
