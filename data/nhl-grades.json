@@ -3253,5 +3253,12 @@
   "away_score": 3,
   "result": "home",
   "correct": false
+ },
+ "2026020619": {
+  "graded": true,
+  "home_score": 4,
+  "away_score": 3,
+  "result": "home",
+  "correct": true
  }
 }
