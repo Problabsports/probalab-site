@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-28T05:55:03Z",
+  "generated_utc": "2026-12-28T06:55:03Z",
   "note": "Market chances only (no book names or prices). Built from local comparison CSVs and Odds API caches; no new Odds API call.",
   "gaps": [
     "nba: comparison_today.csv not updated since 2026-11-14; using the Odds API cache",
@@ -69,8 +69,8 @@
       "away_name": "Washington Commanders",
       "home_name": "Jacksonville Jaguars",
       "start_utc": "2027-01-02T21:30:00Z",
-      "market_home": 0.7568,
-      "market_away": 0.2432
+      "market_home": 0.7492,
+      "market_away": 0.2508
     },
     {
       "sport": "nfl",
@@ -80,8 +80,8 @@
       "away_name": "Kansas City Chiefs",
       "home_name": "Los Angeles Chargers",
       "start_utc": "2027-01-03T01:00:00Z",
-      "market_home": 0.2387,
-      "market_away": 0.7613
+      "market_home": 0.2392,
+      "market_away": 0.7608
     },
     {
       "sport": "nfl",
@@ -91,8 +91,8 @@
       "away_name": "Seattle Seahawks",
       "home_name": "Carolina Panthers",
       "start_utc": "2027-01-03T18:00:00Z",
-      "market_home": 0.3829,
-      "market_away": 0.6171
+      "market_home": 0.3811,
+      "market_away": 0.6189
     },
     {
       "sport": "nfl",
@@ -102,8 +102,8 @@
       "away_name": "Indianapolis Colts",
       "home_name": "Cleveland Browns",
       "start_utc": "2027-01-03T18:00:00Z",
-      "market_home": 0.6909,
-      "market_away": 0.3091
+      "market_home": 0.693,
+      "market_away": 0.307
     },
     {
       "sport": "nfl",
@@ -113,8 +113,8 @@
       "away_name": "New York Giants",
       "home_name": "Dallas Cowboys",
       "start_utc": "2027-01-03T18:00:00Z",
-      "market_home": 0.5406,
-      "market_away": 0.4594
+      "market_home": 0.5419,
+      "market_away": 0.4581
     },
     {
       "sport": "nfl",
@@ -124,8 +124,8 @@
       "away_name": "Los Angeles Rams",
       "home_name": "Tampa Bay Buccaneers",
       "start_utc": "2027-01-03T18:00:00Z",
-      "market_home": 0.361,
-      "market_away": 0.639
+      "market_home": 0.3587,
+      "market_away": 0.6413
     },
     {
       "sport": "nfl",
@@ -135,8 +135,8 @@
       "away_name": "Minnesota Vikings",
       "home_name": "New York Jets",
       "start_utc": "2027-01-03T18:00:00Z",
-      "market_home": 0.366,
-      "market_away": 0.634
+      "market_home": 0.3652,
+      "market_away": 0.6348
     },
     {
       "sport": "nfl",
@@ -157,8 +157,8 @@
       "away_name": "New Orleans Saints",
       "home_name": "Atlanta Falcons",
       "start_utc": "2027-01-03T18:00:00Z",
-      "market_home": 0.402,
-      "market_away": 0.598
+      "market_home": 0.3985,
+      "market_away": 0.6015
     },
     {
       "sport": "nfl",
@@ -190,8 +190,8 @@
       "away_name": "Las Vegas Raiders",
       "home_name": "Arizona Cardinals",
       "start_utc": "2027-01-03T21:05:00Z",
-      "market_home": 0.2981,
-      "market_away": 0.7019
+      "market_home": 0.2987,
+      "market_away": 0.7013
     },
     {
       "sport": "nfl",
@@ -212,8 +212,8 @@
       "away_name": "Denver Broncos",
       "home_name": "New England Patriots",
       "start_utc": "2027-01-04T01:20:00Z",
-      "market_home": 0.3854,
-      "market_away": 0.6146
+      "market_home": 0.4,
+      "market_away": 0.6
     },
     {
       "sport": "epl",
