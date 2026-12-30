@@ -1,6 +1,6 @@
 {
  "note": "NHL pre-puck-drop records. Pick and chance as frozen at puck drop (same values as pretip_snapshots), lights GREEN 65%+, ORANGE 55-65%, RED under 55%; result from the official NHL API. Auto-updated hourly by the box job export_nhl_pretip.py; rows are locked once written.",
- "exported_utc": "2026-12-29T05:55:53Z",
+ "exported_utc": "2026-12-30T00:55:50Z",
  "games": {
   "2026020154": {
    "pick": "BOS",
@@ -2833,6 +2833,36 @@
    "pick_p": 0.6727,
    "light": "GREEN",
    "won": true
+  },
+  "2026020626": {
+   "pick": "MTL",
+   "pick_p": 0.5443,
+   "light": "RED",
+   "won": null
+  },
+  "2026020627": {
+   "pick": "OTT",
+   "pick_p": 0.5354,
+   "light": "RED",
+   "won": null
+  },
+  "2026020628": {
+   "pick": "TBL",
+   "pick_p": 0.5077,
+   "light": "RED",
+   "won": null
+  },
+  "2026020629": {
+   "pick": "NYR",
+   "pick_p": 0.5811,
+   "light": "ORANGE",
+   "won": null
+  },
+  "2026020630": {
+   "pick": "CAR",
+   "pick_p": 0.6817,
+   "light": "GREEN",
+   "won": null
   }
  }
 }
