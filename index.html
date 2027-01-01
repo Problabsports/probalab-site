@@ -992,16 +992,45 @@ document.addEventListener("submit", (e) => {
     if (j.ok) f.email.value = ""; else if (j.field) f.email.focus();
   });
 });
-// NBA/NFL feeds come only through /api/feed (functions/api/feed.js, 90s Cloudflare edge cache),
-// so Supabase sees at most one request per sport per cache window. No direct Supabase fallback.
+// NBA/NFL feeds come only through /api/feed (functions/api/feed.js). Live/upcoming games refresh
+// every 12 minutes; finished-game history is reused for 6 hours. No direct Supabase fallback.
 const FEED_EDGE = "/api/feed";
-function getFeedJson(sport) {
-  const url = `${FEED_EDGE}?sport=${sport}`;
+const HISTORY_MS = 6 * 3600e3;
+const HIST = { nba: { at: 0, data: null }, nfl: { at: 0, data: null } };
+function fetchFeedPart(sport, part) {
+  const url = `${FEED_EDGE}?sport=${sport}&part=${part}`;
   const get = () => fetch(url, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
-  // One retry for a blip at the edge; still the cached endpoint, never Supabase.
   return get().catch(() => new Promise((res) => setTimeout(res, 1500)).then(get));
 }
-const REFRESH_MS = 120000; // background refresh while the page is open
+function mergeFeedParts(live, history) {
+  const byId = new Map();
+  for (const g of history?.games ?? []) byId.set(String(g.game_id), g);
+  for (const g of live?.games ?? []) byId.set(String(g.game_id), g);
+  return {
+    ...(history ?? {}),
+    ...(live ?? {}),
+    games: [...byId.values()],
+    players: live?.players ?? history?.players,
+    teams: live?.teams ?? history?.teams,
+    season: live?.season ?? history?.season,
+    generated_at: live?.generated_at ?? history?.generated_at,
+  };
+}
+async function getFeedJson(sport) {
+  const liveP = fetchFeedPart(sport, "live");
+  const histFresh = HIST[sport].data && Date.now() - HIST[sport].at < HISTORY_MS;
+  const historyP = histFresh ? Promise.resolve(HIST[sport].data) : fetchFeedPart(sport, "history");
+  const [live, history] = await Promise.all([liveP, historyP]);
+  if (!histFresh) HIST[sport] = { at: Date.now(), data: history };
+  // If a just-finished game is missing from stale history, pull history again once.
+  const liveIds = new Set((live.games ?? []).filter((g) => g.status === "post").map((g) => String(g.game_id)));
+  const histIds = new Set((HIST[sport].data?.games ?? []).map((g) => String(g.game_id)));
+  if ([...liveIds].some((id) => !histIds.has(id))) {
+    HIST[sport] = { at: Date.now(), data: await fetchFeedPart(sport, "history") };
+  }
+  return mergeFeedParts(live, HIST[sport].data);
+}
+const REFRESH_MS = 720000; // 12 minutes: background refresh while the page is open
 let SOFT = false; // true while re-rendering after a background refresh
 let SP = "nba"; // sport section being shown
 const PAST_SEASONS = [2026]; // finished seasons served as static files: data/nba-<season>.json
@@ -2295,11 +2324,21 @@ async function refreshNfl() {
     NFL = next; initNflState(); return true;
   } catch { return false; }
 }
+function refreshSports() {
+  const h = location.hash.slice(1);
+  if (!h || h === "home") return { nba: true, nfl: true }; // home tiles use both sports
+  if (h === "about") return { nba: false, nfl: false };
+  if (h.startsWith("nfl-") || (h.startsWith("game-") && NFL?.byId[h.slice(5)])) return { nba: false, nfl: true };
+  return { nba: true, nfl: false };
+}
 async function refresh() {
   if (document.visibilityState !== "visible") return;
-  const nflChanged = await refreshNfl();
-  if (nflChanged && (SP === "nfl" || !location.hash)) { const y = window.scrollY; SOFT = true; route(); renderTopPick(); SOFT = false; window.scrollTo(0, y); }
-  if (USE_SAMPLE || !DATA) return;
+  const need = refreshSports();
+  if (need.nfl) {
+    const nflChanged = await refreshNfl();
+    if (nflChanged && (SP === "nfl" || !location.hash)) { const y = window.scrollY; SOFT = true; route(); renderTopPick(); SOFT = false; window.scrollTo(0, y); }
+  }
+  if (!need.nba || USE_SAMPLE || !DATA) return;
   try {
     const next = buildData(await fetchLive(), PASTS);
     if (sig(next) === sig(DATA)) return;

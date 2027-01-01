@@ -20,7 +20,8 @@ jobs:
       - name: Fetch picks
         run: |
           set -euo pipefail
-          curl -fsS --retry 3 --max-time 30 https://zwdpsereqicvzbtfrrnd.supabase.co/functions/v1/nhl-picks-feed -o /tmp/nhl-new.json
+          # Read the site cache, not Supabase. /api/nhl-picks-feed is the same JSON array.
+          curl -fsS --retry 3 --max-time 30 https://probalabsports.com/api/nhl-picks-feed -o /tmp/nhl-new.json
           # only accept a non-empty array of picks with the expected fields
           jq -e 'type == "array" and length > 0 and all(.[]; has("id") and has("date") and has("home") and has("away") and has("home_pct")
             and has("away_pct") and (.pick == "home" or .pick == "away") and has("pick_pct") and has("created_at") and .status == "pre")' /tmp/nhl-new.json > /dev/null
