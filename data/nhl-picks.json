@@ -8323,5 +8323,20 @@
     "home_score": null,
     "away_score": null,
     "result": null
+  },
+  {
+    "id": "2026020709",
+    "date": "2027-01-09T17:00:00Z",
+    "home": "NJD",
+    "away": "CHI",
+    "home_pct": 73.02,
+    "away_pct": 26.98,
+    "pick": "home",
+    "pick_pct": 73.02,
+    "created_at": "2027-01-01T18:53:03Z",
+    "status": "pre",
+    "home_score": null,
+    "away_score": null,
+    "result": null
   }
 ]
