@@ -1,10 +1,11 @@
-// Cloudflare Pages Function: /api/feed[?sport=nba|nfl]
-// Serves the ProbaLab prediction feeds through Cloudflare's edge cache (180s), so Supabase gets at most
-// one request per sport per cache window no matter how many people have the site open.
-// The browser (index.html, members pages) reads feeds only from here; never from Supabase directly.
-import { cachedFeedText, FEED_SPORTS } from "../_shared/site.js";
+// Cloudflare Pages Function: /api/feed[?sport=nba|nfl][&part=full|live|history]
+// Serves the ProbaLab prediction feeds from the global KV copy (when FEED_KV is bound) plus a
+// 12-minute cache in each data centre. The browser reads feeds only from here; never from Supabase.
+// part=live is upcoming plus games finished in the last 48 hours; part=history is finished games.
+// No part (or part=full) still returns the merged season feed so existing readers keep working.
+import { cachedFeedText, FEED_SPORTS, partTtl } from "../_shared/feed-cache.js";
 
-const TTL = 180; // seconds; same as the edge copy in cachedFeedText (EGRESS-20261202: was 90)
+const PARTS = new Set(["full", "live", "history"]);
 
 const json = (body, status, cacheControl) => new Response(body, {
   status,
@@ -12,10 +13,13 @@ const json = (body, status, cacheControl) => new Response(body, {
 });
 
 export async function onRequestGet(ctx) {
-  const sport = (new URL(ctx.request.url).searchParams.get("sport") || "nba").toLowerCase();
+  const url = new URL(ctx.request.url);
+  const sport = (url.searchParams.get("sport") || "nba").toLowerCase();
+  const part = (url.searchParams.get("part") || "full").toLowerCase();
   if (!FEED_SPORTS.has(sport)) return json(JSON.stringify({ error: "unknown sport" }), 400, "no-store");
+  if (!PARTS.has(part)) return json(JSON.stringify({ error: "unknown part" }), 400, "no-store");
   try {
-    return json(await cachedFeedText(ctx, sport), 200, `public, max-age=${TTL}`);
+    return json(await cachedFeedText(ctx, sport, part), 200, `public, max-age=${partTtl(part)}`);
   } catch (_) {
     return json(JSON.stringify({ error: "feed unavailable" }), 502, "no-store");
   }

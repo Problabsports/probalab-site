@@ -1,0 +1,19 @@
+# Scheduled Worker that keeps one global copy of each ProbaLab feed in KV.
+# Fill in the KV namespace id after: npx wrangler kv namespace create FEED_KV
+# Then: npx wrangler secret put FEED_REFRESH_SECRET --config workers/feed-refresh/wrangler.toml
+# Deploy: npx wrangler deploy --config workers/feed-refresh/wrangler.toml
+name = "probalab-feed-refresh"
+main = "index.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[triggers]
+crons = ["*/12 * * * *"]
+
+[[kv_namespaces]]
+binding = "FEED_KV"
+id = "REPLACE_WITH_NAMESPACE_ID"
+
+[vars]
+# Set to "1" only after public_feed_live/history (and the matching edge function) are applied.
+FEED_SPLIT = "0"

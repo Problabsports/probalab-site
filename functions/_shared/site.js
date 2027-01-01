@@ -15,33 +15,18 @@ import { labelLong, scaleText, shownLight, bestValueTag, isTip as isTipLight, ch
 import { enrichGamesWithInjuries } from "./injury-enrich.js";
 import { discordJoin, discordNavLink, socialFooterStack, discordCta } from "./discord.js";
 import { marketIndex, cardFromFeedGame, sportBoard, sportPageHref, lightsDisclosure, groupLabel } from "./matchup-card.js";
+import { cachedFeedText, FEED_TTL, FEED_SPORTS } from "./feed-cache.js";
+export { cachedFeedText, FEED_TTL, FEED_SPORTS };
 export const ORIGIN = "https://probalabsports.com";
-const FEED = "https://zwdpsereqicvzbtfrrnd.supabase.co/functions/v1/probalab-feed";
-const TTL = 180; // EGRESS-20261202: was 90. Seconds a data centre reuses one copy of each feed.
 
 export const NBA_TEAMS = { ATL: "Atlanta Hawks", BOS: "Boston Celtics", BKN: "Brooklyn Nets", CHA: "Charlotte Hornets", CHI: "Chicago Bulls", CLE: "Cleveland Cavaliers", DAL: "Dallas Mavericks", DEN: "Denver Nuggets", DET: "Detroit Pistons", GS: "Golden State Warriors", HOU: "Houston Rockets", IND: "Indiana Pacers", LAC: "LA Clippers", LAL: "Los Angeles Lakers", MEM: "Memphis Grizzlies", MIA: "Miami Heat", MIL: "Milwaukee Bucks", MIN: "Minnesota Timberwolves", NO: "New Orleans Pelicans", NY: "New York Knicks", OKC: "Oklahoma City Thunder", ORL: "Orlando Magic", PHI: "Philadelphia 76ers", PHX: "Phoenix Suns", POR: "Portland Trail Blazers", SAC: "Sacramento Kings", SA: "San Antonio Spurs", TOR: "Toronto Raptors", UTAH: "Utah Jazz", WSH: "Washington Wizards" };
 
 // ------------------------------------------------------------------ data
-// The one place that talks to Supabase probalab-feed. /api/feed and every server-rendered page go
-// through here, sharing one edge cache entry per sport (key /api/feed?sport=…, TTL 180s).
-// EGRESS-20261202: the upstream fetch also carries cf.cacheTtl so a miss here can be served by Cloudflare's own
-// (tiered) cache before reaching Supabase. caches.default alone is per data centre and never tiered.
-export const FEED_SPORTS = new Set(["nba", "nfl"]);
-export async function cachedFeedText(ctx, sport) {
-  const cache = caches.default;
-  const key = new Request(new URL(`/api/feed?sport=${sport}`, ctx.request.url).toString(), { method: "GET" });
-  const hit = await cache.match(key);
-  if (hit) return hit.text();
-  const base = ctx.env?.FEED_BASE || FEED;
-  const up = await fetch(`${base}?sport=${sport}`, { headers: { accept: "application/json" }, cf: { cacheTtl: TTL, cacheEverything: true } });
-  if (!up.ok) throw new Error(`feed ${sport} ${up.status}`);
-  const body = await up.text();
-  ctx.waitUntil(cache.put(key, new Response(body, { headers: { "content-type": "application/json", "cache-control": `public, max-age=${TTL}` } })));
-  return body;
-}
-
+// /api/feed and every server-rendered page go through cachedFeedText. After the owner binds
+// FEED_KV, that helper reads the global KV copy written by workers/feed-refresh (every 12 min)
+// and never calls Supabase. Each data centre still keeps a 12-minute Cache API copy on top.
 export async function getFeed(ctx, sport) {
-  const feed = JSON.parse(await cachedFeedText(ctx, sport));
+  const feed = JSON.parse(await cachedFeedText(ctx, sport, "full"));
   try { feed.__hostname = new URL(ctx.request.url).hostname; } catch (_) {}
   // Attach injury_warning/note for sports the feed does not yet ship (NFL now; NBA keeps feed fields).
   try {
