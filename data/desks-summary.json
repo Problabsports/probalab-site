@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T14:56:46+00:00",
+ "generated_at": "2027-01-01T15:56:48+00:00",
  "note": "Aggregate desk records only (open tips, W-L, units at 1u flat). Full records are on /members.",
  "desks": [
   {
@@ -11,7 +11,7 @@
    "l": 45,
    "units": 19.51,
    "roi_pct": 10.2,
-   "updated": "2027-01-02T01:56:01+11:00"
+   "updated": "2027-01-02T02:56:01+11:00"
   },
   {
    "id": "john",
@@ -21,7 +21,7 @@
    "l": 91,
    "units": -3.98,
    "roi_pct": -1.4,
-   "updated": "2027-01-02T01:30:03+11:00"
+   "updated": "2027-01-02T02:15:02+11:00"
   },
   {
    "id": "sniper",
@@ -31,7 +31,7 @@
    "l": 1,
    "units": 4.82,
    "roi_pct": 60.2,
-   "updated": "2027-01-02T01:30:10+11:00"
+   "updated": "2027-01-02T02:15:10+11:00"
   },
   {
    "id": "nfl-totals",
